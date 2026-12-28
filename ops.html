@@ -1,0 +1,417 @@
+<!DOCTYPE html>
+<html lang="fi" data-theme="dark">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src data:; font-src data:;"/>
+<title>CARIO Intelligence Oy — Tietoturva- ja operaatiotiimin hallintanäkymä | CARIO Shield</title>
+<style>
+:root {
+  --bg: #0b1120; --surface: #111827; --surface-2: #1e293b; --border: #263449;
+  --text: #f1f5f9; --muted: #94a3b8; --accent: #38bdf8; --accent-2: #818cf8;
+  --good: #22c55e; --warn: #f59e0b; --high: #f97316; --crit: #ef4444;
+  --shadow: 0 6px 24px rgba(0,0,0,0.35);
+}
+[data-theme="light"] {
+  --bg: #f4f6fa; --surface: #ffffff; --surface-2: #f8fafc; --border: #dde3ee;
+  --text: #0f172a; --muted: #475569; --accent: #0284c7; --accent-2: #4f46e5;
+  --good: #15803d; --warn: #b45309; --high: #c2410c; --crit: #b91c1c;
+  --shadow: 0 2px 12px rgba(15,23,42,0.07);
+}
+* { box-sizing: border-box; }
+body { margin: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, "Helvetica Neue", Arial, sans-serif; background: var(--bg); color: var(--text); line-height: 1.5; font-size: 14px; }
+.wrap { max-width: 1360px; margin: 0 auto; padding: 20px 24px 48px; }
+header.topbar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px; padding: 18px 22px; margin-bottom: 22px; background: linear-gradient(135deg, var(--surface) 0%, var(--surface-2) 100%); border: 1px solid var(--border); border-radius: 14px; box-shadow: var(--shadow); }
+.brand { display: flex; align-items: center; gap: 14px; }
+.brand-mark { width: 42px; height: 42px; border-radius: 10px; background: linear-gradient(135deg, var(--accent), var(--accent-2)); display: grid; place-items: center; font-weight: 800; color: #fff; font-size: 16px; letter-spacing: 0.5px; flex-shrink: 0; }
+.brand h1 { margin: 0; font-size: 19px; font-weight: 700; letter-spacing: -0.01em; }
+.brand .sub { font-size: 12.5px; color: var(--muted); margin-top: 2px; }
+.meta-pills { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 6px; }
+.pill { display: inline-flex; align-items: center; gap: 6px; padding: 3px 10px; border-radius: 999px; font-size: 11.5px; font-weight: 600; background: var(--surface-2); border: 1px solid var(--border); color: var(--text); }
+.pill.tier { border-color: var(--accent); color: var(--accent); }
+.pill.crit { background: rgba(239,68,68,0.14); border-color: var(--crit); color: var(--crit); }
+.pill.high { background: rgba(249,115,22,0.14); border-color: var(--high); color: var(--high); }
+.pill.med, .pill.warn { background: rgba(245,158,11,0.14); border-color: var(--warn); color: var(--warn); }
+.pill.low, .pill.good, .pill.pass { background: rgba(34,197,94,0.14); border-color: var(--good); color: var(--good); }
+.pill.muted { color: var(--muted); }
+.toolbar { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+.btn { display: inline-flex; align-items: center; gap: 6px; padding: 8px 13px; border-radius: 8px; font-size: 12.5px; font-weight: 600; border: 1px solid var(--border); background: var(--surface); color: var(--text); cursor: pointer; text-decoration: none; transition: border-color 0.15s, background 0.15s; }
+.btn:hover { border-color: var(--accent); background: var(--surface-2); }
+.btn.primary { background: var(--accent); color: #06121f; border-color: var(--accent); }
+.grid { display: grid; gap: 18px; }
+.grid-kpi { grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); margin-bottom: 20px; }
+.grid-2 { grid-template-columns: repeat(auto-fit, minmax(460px, 1fr)); margin-bottom: 20px; }
+.card { background: var(--surface); border: 1px solid var(--border); border-radius: 14px; padding: 18px 20px; box-shadow: var(--shadow); }
+.card h2 { margin: 0 0 4px; font-size: 15.5px; font-weight: 700; }
+.card .card-sub { margin: 0 0 14px; font-size: 12.5px; color: var(--muted); }
+.kpi-card { display: flex; flex-direction: column; justify-content: space-between; min-height: 118px; }
+.kpi-lbl { font-size: 12px; font-weight: 600; color: var(--muted); text-transform: uppercase; letter-spacing: 0.04em; }
+.kpi-val { font-size: 28px; font-weight: 800; margin: 6px 0 4px; letter-spacing: -0.02em; }
+.kpi-foot { font-size: 12px; color: var(--muted); }
+.gauge-row { display: flex; align-items: center; gap: 14px; }
+.priority-item { border-left: 4px solid var(--accent); background: var(--surface-2); padding: 12px 14px; border-radius: 8px; margin-bottom: 10px; }
+.priority-item.CRITICAL { border-left-color: var(--crit); }
+.priority-item.HIGH { border-left-color: var(--high); }
+.priority-item.MEDIUM { border-left-color: var(--warn); }
+.priority-item h3 { margin: 0 0 4px; font-size: 14px; }
+.priority-item p { margin: 0; font-size: 12.5px; color: var(--muted); }
+.check-list { list-style: none; padding: 0; margin: 0; }
+.check-list li { display: flex; justify-content: space-between; align-items: center; gap: 10px; padding: 9px 0; border-bottom: 1px solid var(--border); font-size: 13px; }
+.check-list li:last-child { border-bottom: none; }
+.filters { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 14px; align-items: center; }
+.filters input, .filters select { padding: 8px 11px; border-radius: 8px; border: 1px solid var(--border); background: var(--surface-2); color: var(--text); font-size: 13px; }
+.filters input[type="search"] { min-width: 240px; flex: 1; }
+.table-wrap { overflow-x: auto; }
+table { width: 100%; border-collapse: collapse; font-size: 13px; }
+th, td { text-align: left; padding: 10px 11px; border-bottom: 1px solid var(--border); vertical-align: top; }
+th { font-size: 11.5px; text-transform: uppercase; letter-spacing: 0.04em; color: var(--muted); font-weight: 700; white-space: nowrap; }
+tr:hover td { background: rgba(56,189,248,0.04); }
+.drawer { background: var(--surface-2); border: 1px solid var(--border); border-radius: 8px; padding: 12px 14px; margin: 6px 0; }
+.drawer pre, pre.codebox { background: var(--bg); border: 1px solid var(--border); border-radius: 8px; padding: 10px 12px; overflow-x: auto; font-size: 12px; line-height: 1.45; color: var(--text); margin: 8px 0 0; white-space: pre-wrap; word-break: break-word; }
+.sig-pill { display: inline-block; padding: 2px 6px; border-radius: 5px; font-size: 10.5px; font-weight: 700; margin-right: 4px; background: var(--surface-2); border: 1px solid var(--border); color: var(--muted); }
+.sig-pill.on { background: rgba(239,68,68,0.16); border-color: var(--crit); color: var(--crit); }
+.sig-pill.info { background: rgba(56,189,248,0.14); border-color: var(--accent); color: var(--accent); }
+.empty { padding: 22px; text-align: center; color: var(--muted); font-style: italic; background: var(--surface-2); border-radius: 10px; }
+footer.foot { margin-top: 28px; padding-top: 14px; border-top: 1px solid var(--border); font-size: 12px; color: var(--muted); display: flex; flex-wrap: wrap; justify-content: space-between; gap: 10px; }
+.sortable { cursor: pointer; user-select: none; }
+.sortable:hover { color: var(--accent); }
+@media (max-width: 720px) { .grid-2 { grid-template-columns: 1fr; } .wrap { padding: 12px; } }
+@media print { :root, [data-theme="dark"], [data-theme="light"] { --bg: #ffffff; --surface: #ffffff; --surface-2: #f8fafc; --border: #cbd5e1; --text: #0f172a; --muted: #475569; --shadow: none; } .no-print, .toolbar, .filters { display: none !important; } body { font-size: 11.5px; } .card { break-inside: avoid; box-shadow: none; margin-bottom: 12px; } }
+
+/* CARIO Shield Portal Top Navigation */
+.cs-portal-nav {
+  position: sticky;
+  top: 0;
+  z-index: 999;
+  background: var(--surface, #111827);
+  border-bottom: 1px solid var(--border, #263449);
+  padding: 10px 20px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  flex-wrap: wrap;
+}
+.cs-portal-nav-brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-weight: 700;
+  font-size: 14px;
+  color: var(--text, #f1f5f9);
+  text-decoration: none;
+}
+.cs-portal-nav-mark {
+  width: 28px;
+  height: 28px;
+  border-radius: 7px;
+  background: linear-gradient(135deg, #0284c7, #4f46e5);
+  color: #ffffff;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 800;
+  font-size: 12px;
+  letter-spacing: 0.5px;
+}
+.cs-portal-nav-links {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+.cs-portal-nav-links a {
+  color: var(--muted, #94a3b8);
+  text-decoration: none;
+  font-size: 13px;
+  font-weight: 600;
+  padding: 6px 12px;
+  border-radius: 8px;
+  border: 1px solid transparent;
+  transition: background 0.15s, color 0.15s, border-color 0.15s;
+}
+.cs-portal-nav-links a:hover {
+  color: var(--text, #f1f5f9);
+  background: var(--surface-2, #1e293b);
+}
+.cs-portal-nav-links a.active {
+  color: var(--accent, #38bdf8);
+  background: var(--surface-2, #1e293b);
+  border-color: var(--border, #263449);
+}
+@media print {
+  .cs-portal-nav { display: none !important; }
+}
+
+</style>
+</head>
+<body>
+<nav class="cs-portal-nav" aria-label="CARIO Shield -navigaatio"><a class="cs-portal-nav-brand" href="./"><span class="cs-portal-nav-mark">CS</span><span>CARIO Shield · CARIO Intelligence Oy</span></a><div class="cs-portal-nav-links"><a href="./">Etusivu</a><a href="board.html">Hallitusnäkymä</a><a href="ops.html" class="active">Operaationäkymä</a><a href="operator.html">Operaattorikonsoli</a></div></nav>
+
+<div class="wrap">
+<header class="topbar"><div class="brand"><div class="brand-mark">CS</div><div><h1>CARIO Intelligence Oy — Tietoturva- ja operaatiotiimin hallintanäkymä</h1><div class="sub">Operatiivinen hälytysten käsittely, jäljitelmäseuranta ja sähköpostin syväauditointi</div><div class="meta-pills"><span class="pill tier">Advanced / Agent Defense</span><span class="pill">cariointel.com</span><span class="pill muted">Suomi</span></div></div></div><div class="toolbar no-print"><a class="btn" href="board_dashboard.html">Avaa hallitusnäkymä</a><button type="button" class="btn" id="btn-theme">Vaalea / Tumma</button><button type="button" class="btn primary" id="btn-print">Tulosta / Tallenna PDF</button></div></header>
+<section class="card" style="margin-bottom:20px"><div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px"><div><h2>Interaktiivinen hälytysjono <span class="pill muted" id="alert-count">0</span></h2><p class="card-sub">Suodata, hae, tutki todisteet ja vie todennetut hälytykset.</p></div><div class="toolbar no-print"><button type="button" class="btn" id="btn-csv">Vie CSV</button><button type="button" class="btn" id="btn-json">Vie JSON</button></div></div><div class="filters no-print"><input type="search" id="q-search" placeholder="Hae domainia, hälytystyyppiä, todistetta, toimittajaa..."/><select id="q-sev" aria-label="Vakavuus"><option value="ALL">Vakavuus: Kaikki</option><option value="CRITICAL">CRITICAL</option><option value="HIGH">HIGH</option><option value="MEDIUM">MEDIUM</option><option value="LOW">LOW</option></select><select id="q-cat" aria-label="Luokka"><option value="ALL">Luokka: Kaikki</option><option value="lookalike">Jäljitelmä</option><option value="leak">Vuoto</option><option value="vendor">Toimittaja</option></select><select id="q-status" aria-label="Tila"><option value="ALL">Tila: Kaikki</option><option value="open">Avoin</option><option value="acknowledged">Kuitattu</option><option value="resolved">Ratkaistu</option><option value="false_positive">Väärä hälytys</option><option value="superseded">Korvattu</option></select><button type="button" class="btn" id="q-reset">Nollaa suodattimet</button></div><div class="table-wrap"><table><thead><tr><th>Vakavuus</th><th>Luokka</th><th>Hälytystyyppi</th><th>Kohde</th><th>Tila</th><th>Havaittu</th><th>SLA</th><th>Tiedot</th></tr></thead><tbody id="alert-tbody"></tbody></table></div></section>
+<section class="card" style="margin-bottom:20px"><h2>Jäljitelmäverkkotunnusten seurantalista <span class="pill muted" id="wl-count">0</span></h2><p class="card-sub">RDAP/WHOIS-, DNS-, HTTP-, TLS- ja Certificate Transparency -tarkastukset.</p><div class="filters no-print"><input type="search" id="wl-search" placeholder="Suodata jäljitelmädomainia tai tekniikkaa..."/><label style="display:inline-flex;align-items:center;gap:6px;font-size:13px;cursor:pointer"><input type="checkbox" id="wl-reg"/> Vain rekisteröidyt</label></div><div class="table-wrap"><table><thead><tr><th>Jäljitelmädomain</th><th>Tekniikka</th><th>Rekisteröinti</th><th>Aktiiviset signaalit</th><th>Lähde / Rekisterinpitäjä</th><th>Ensimmäinen / Viimeisin</th><th>Vakavuus</th></tr></thead><tbody id="wl-tbody"></tbody></table></div></section>
+<section class="card" style="margin-bottom:20px"><h2>Sähköpostin todennuksen syväauditointi</h2><p class="card-sub">Reaaliaikainen DNS-tila: SPF, DMARC, DKIM, MTA-STS, TLS-RPT, BIMI, CAA ja DNSSEC.</p><div style="margin-bottom:16px"><div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px"><strong>cariointel.com</strong><div><span class="pill crit">Grade F (36/100)</span> <span class="pill muted">2026-12-28 14:49 EET (UTC+2)</span></div></div><div class="table-wrap"><table><thead><tr><th>Control</th><th>Status</th><th>Observed Record / Detail</th></tr></thead><tbody><tr><td><strong>SPF</strong></td><td><span class="pill warn">Huomio</span></td><td style="word-break:break-word">v=spf1 include:_spf.google.com ~all (lookups: 1)</td></tr><tr><td><strong>DMARC</strong></td><td><span class="pill crit">Puute</span></td><td style="word-break:break-word">p=none · sp=— · pct=— — No DMARC record</td></tr><tr><td><strong>DKIM</strong></td><td><span class="pill good">Kunnossa</span></td><td style="word-break:break-word">google</td></tr><tr><td><strong>MTA-STS</strong></td><td><span class="pill warn">Huomio</span></td><td style="word-break:break-word">Not published</td></tr><tr><td><strong>TLS-RPT</strong></td><td><span class="pill warn">Huomio</span></td><td style="word-break:break-word">Not published</td></tr><tr><td><strong>BIMI</strong></td><td><span class="pill muted">Ei tarkastettu</span></td><td style="word-break:break-word">Not published / not audited</td></tr><tr><td><strong>CAA</strong></td><td><span class="pill muted">Ei tarkastettu</span></td><td style="word-break:break-word">Not audited in baseline</td></tr><tr><td><strong>DNSSEC</strong></td><td><span class="pill muted">Ei tarkastettu</span></td><td style="word-break:break-word">Not audited in baseline</td></tr></tbody></table></div><div style="margin-top:12px"><strong style="font-size:12.5px">Suositellut DNS-tarkastus- ja korjauskomennot</strong><pre class="codebox"># Verify &amp; enforce DMARC p=reject for cariointel.com
+dig +short TXT _dmarc.cariointel.com
+# Target TXT record at _dmarc.cariointel.com:
+v=DMARC1; p=reject; sp=reject; pct=100; adkim=s; aspf=s; rua=mailto:dmarc@cariointel.com;
+# Publish MTA-STS policy DNS TXT at _mta-sts.cariointel.com
+v=STSv1; id=20261228T000000;
+# Publish TLS-RPT DNS TXT at _smtp._tls.cariointel.com
+v=TLSRPTv1; rua=mailto:tls-rpt@cariointel.com;</pre></div></div></section>
+<section class="grid grid-2"><div class="card"><h2>Toimittajariskimatriisi</h2><p class="card-sub">Seurattujen toimittajien sähköpostin todennus, jäljitelmät ja maksutietosignaalit.</p><div class="table-wrap"><table><thead><tr><th>Toimittaja</th><th>Verkkotunnus</th><th>DMARC / SPF</th><th>Aktiiviset jäljitelmät</th><th>Maksu- / Web-havainnot</th><th>Tarkastettu</th></tr></thead><tbody><tr><td><strong>Resend</strong></td><td>resend.com</td><td><span class="pill good">DMARC: reject</span> <span class="pill muted">SPF: ~all</span></td><td>0</td><td>—</td><td>2026-12-28 14:56 EET (UTC+2)</td></tr><tr><td><strong>Stripe</strong></td><td>stripe.com</td><td><span class="pill good">DMARC: reject</span> <span class="pill muted">SPF: ~all</span></td><td>0</td><td>—</td><td>2026-12-28 14:55 EET (UTC+2)</td></tr><tr><td><strong>Vercel</strong></td><td>vercel.com</td><td><span class="pill warn">DMARC: quarantine</span> <span class="pill muted">SPF: ~all</span></td><td>0</td><td>—</td><td>2026-12-28 14:55 EET (UTC+2)</td></tr><tr><td><strong>Google Workspace</strong></td><td>google.com</td><td><span class="pill good">DMARC: reject</span> <span class="pill muted">SPF: ~all</span></td><td>0</td><td>—</td><td>2026-12-28 14:55 EET (UTC+2)</td></tr></tbody></table></div></div><div class="card"><h2>Tunnus- ja tietovuotohavainnot</h2><p class="card-sub">Julkisten stealer-lokien ja vuotoluetteloiden havainnot sekä avoin lähdekattavuus.</p><div class="table-wrap"><table><thead><tr><th>Subject</th><th>Severity</th><th>Findings</th><th>Hudson Rock Stealer Logs</th><th>Answered Sources</th><th>Observed</th></tr></thead><tbody><tr><td><strong>general@cariointel.com</strong> <span class="pill muted">email</span></td><td><span class="pill good">LOW</span></td><td>0</td><td>Total: 0 (Emp: 0, Usr: 0)</td><td>hudsonrock_email, xposedornot_email</td><td>2026-12-28 14:54 EET (UTC+2)</td></tr><tr><td><strong>cariointel.com</strong> <span class="pill muted">domain</span></td><td><span class="pill good">LOW</span></td><td>0</td><td>Total: 0 (Emp: 0, Usr: 0)</td><td>hudsonrock_domain, xposedornot_catalogue, hibp_catalogue</td><td>2026-12-28 14:54 EET (UTC+2)</td></tr></tbody></table></div><div style="margin-top:10px;font-size:12px;color:var(--muted)"><strong>Ei-käytettävissä / API-avaimen vaativat lähteet (ei tarkastettu ilman avaimia):</strong> psbdmp_paste_search</div></div></section>
+<section class="card"><h2>Järjestelmän tila, auditointiketju ja webhook-toimitukset</h2><div style="margin:10px 0 14px"><strong>Auditointilokiketju:</strong> <span class="pill good">Varmennettu (49 entries · head 9e006c39dbce4243)</span></div><div class="grid grid-2" style="margin-bottom:0"><div><h3 style="margin:0 0 8px;font-size:13.5px">Viimeisimmät agenttiajot</h3><ul class="check-list"><li><span><code>20261228T145320-2abd10</code> · 2026-12-28 14:53 EET (UTC+2) (once)</span><span class="pill muted">alerts: 0 · 100.9 MB</span></li><li><span><code>20261228T145045-db6850</code> · 2026-12-28 14:50 EET (UTC+2) (once)</span><span class="pill muted">alerts: 18 · 97.3 MB</span></li></ul></div><div><h3 style="margin:0 0 8px;font-size:13.5px">Webhook-toimitukset (vain peitetty isäntä)</h3><ul class="check-list"><li><span>TEAMS → <code>127.0.0.1:46117</code> (fp:ededa133246b) · vendor:7</span><span class="pill good">HTTP 200 (1x) · 2026-12-28 14:53 EET (UTC+2)</span></li><li><span>SLACK → <code>127.0.0.1:46117</code> (fp:2ec44a77ad2a) · vendor:7</span><span class="pill good">HTTP 200 (1x) · 2026-12-28 14:53 EET (UTC+2)</span></li><li><span>TEAMS → <code>127.0.0.1:46117</code> (fp:ededa133246b) · vendor:6</span><span class="pill good">HTTP 200 (1x) · 2026-12-28 14:53 EET (UTC+2)</span></li><li><span>SLACK → <code>127.0.0.1:46117</code> (fp:2ec44a77ad2a) · vendor:6</span><span class="pill good">HTTP 200 (1x) · 2026-12-28 14:53 EET (UTC+2)</span></li><li><span>TEAMS → <code>127.0.0.1:46117</code> (fp:ededa133246b) · vendor:5</span><span class="pill good">HTTP 200 (1x) · 2026-12-28 14:53 EET (UTC+2)</span></li><li><span>SLACK → <code>127.0.0.1:46117</code> (fp:2ec44a77ad2a) · vendor:5</span><span class="pill good">HTTP 200 (1x) · 2026-12-28 14:53 EET (UTC+2)</span></li><li><span>TEAMS → <code>127.0.0.1:46117</code> (fp:ededa133246b) · vendor:3</span><span class="pill good">HTTP 200 (1x) · 2026-12-28 14:53 EET (UTC+2)</span></li><li><span>SLACK → <code>127.0.0.1:46117</code> (fp:2ec44a77ad2a) · vendor:3</span><span class="pill good">HTTP 200 (1x) · 2026-12-28 14:53 EET (UTC+2)</span></li></ul></div></div></section>
+<footer class="foot"><span>CARIO Shield SecOps -konsoli — 100 % itsenäinen offline-HTML. Salaisuudet ja täydet webhook-URL-osoitteet on rajattu pois.</span><span>2026-12-28 15:02 EET (UTC+2)</span></footer>
+</div>
+<script id="cario-ops-data" type="application/json">{"alerts":[{"uid":"lookalike:2","id":2,"category":"lookalike","severity":"CRITICAL","alert_type":"NEW_REGISTERED_LOOKALIKE","subject":"caiointel.com","primary_domain":"cariointel.com","status":"open","raw_status":"open","created_at_raw":"2026-12-28T12:51:48Z","created_at":"2026-12-28 14:51 EET (UTC+2)","recommended_action":"Treat as an active impersonation risk. Warn finance/AP and executives today: do not reply to, pay, or open links from this domain. Verify any payment or bank-detail request by phone using a previously known number. Record the evidence and consider reporting to the registrar/host and, if mail was received, preserving the message headers.","playbook_ref":"playbooks/lookalike_impersonation_response.md#new_registered_lookalike","sla_due_at":"2026-12-28 15:51 EET (UTC+2)","sla_breached":false,"evidence":{"checked_at":"2026-12-28T12:51:48Z","permutation":{"technique":"typosquat_omission","reason":"character omission 'r' at position 3","priority":26,"unicode_domain":"caiointel.com"},"changes":["first observation: registered"],"registration":{"result":"registered","source":"rdap","created":"2026-07-31T17:02:41Z","expires":"2027-07-31T17:02:41Z","registrar":"Amazon Registrar, Inc.","nameservers":["ns-1312.awsdns-36.org","ns-1906.awsdns-46.co.uk","ns-358.awsdns-44.com","ns-789.awsdns-34.net"],"newly_registered":false,"url":"https://rdap.verisign.com/com/v1/domain/caiointel.com"},"dns":{"rcode_ns":"NOERROR","ns":["ns-1312.awsdns-36.org","ns-1906.awsdns-46.co.uk","ns-358.awsdns-44.com","ns-789.awsdns-34.net"],"a":["13.227.65.27","13.227.65.36","13.227.65.79","13.227.65.89"],"aaaa":[],"mx":[],"spf":[],"dmarc":["v=DMARC1; p=none; rua=mailto:allen@juntdigital.com.br; fo=1"],"source":"doh:cloudflare"},"http":{"live":true,"status":200,"final_url":"https://caiointel.com/","title":"CAIO — Inteligência de custo de IA","parked":false,"parked_markers":[]},"tls":{"reachable":true,"verified":true,"subject":"CN=caiointel.com","issuer":"CN=Amazon RSA 2048 M01,O=Amazon,C=US","not_before":"2026-08-04T00:00:00+00:00","not_after":"2027-02-17T23:59:59+00:00"},"ct":{"status":"ok","source":"certspotter","cert_count":3,"latest_not_before":"2026-08-04T00:00:00Z","currently_valid_certs":3,"names":["*.caiointel.com","caiointel.com","www.caiointel.com"],"url":"https://api.certspotter.com/v1/issuances?domain=caiointel.com\u0026expand=dns_names\u0026expand=issuer"},"severity_reasons":["registered and serves a TLS certificate","registered and website is live (HTTP 200)"],"ownership_hint":{"hint":"no_link_observed","signals":["no shared nameservers, brand mention or redirect observed; may be an unrelated registrant"]}}},{"uid":"lookalike:1","id":1,"category":"lookalike","severity":"CRITICAL","alert_type":"NEW_REGISTERED_LOOKALIKE","subject":"ariointel.com","primary_domain":"cariointel.com","status":"open","raw_status":"open","created_at_raw":"2026-12-28T12:51:48Z","created_at":"2026-12-28 14:51 EET (UTC+2)","recommended_action":"Treat as an active impersonation risk. Warn finance/AP and executives today: do not reply to, pay, or open links from this domain. Verify any payment or bank-detail request by phone using a previously known number. Record the evidence and consider reporting to the registrar/host and, if mail was received, preserving the message headers.","playbook_ref":"playbooks/lookalike_impersonation_response.md#new_registered_lookalike","sla_due_at":"2026-12-28 15:51 EET (UTC+2)","sla_breached":false,"evidence":{"checked_at":"2026-12-28T12:51:48Z","permutation":{"technique":"typosquat_omission","reason":"character omission 'c' at position 1","priority":26,"unicode_domain":"ariointel.com"},"changes":["first observation: registered"],"registration":{"result":"registered","source":"rdap","created":"2024-10-22T08:40:19Z","expires":"2027-10-22T08:40:19Z","registrar":"CSL Computer Service Langenbach GmbH d/b/a joker.com","nameservers":["win62.irandns.com","win63.irandns.com"],"newly_registered":false,"url":"https://rdap.verisign.com/com/v1/domain/ariointel.com"},"dns":{"rcode_ns":"NOERROR","ns":["win62.irandns.com","win63.irandns.com"],"a":["45.159.112.150"],"aaaa":[],"mx":[{"preference":10,"exchange":"mail.ariointel.com"}],"spf":["v=spf1 +a +mx +a:wh031.irandns.com -all"],"dmarc":["v=DMARC1; p=quarantine; adkim=s; aspf=s"],"source":"doh:cloudflare"},"http":{"live":true,"status":200,"final_url":"https://www.ariointel.com/","title":"ArioIntel | Flight Data Analysis \u0026 Aviation Engineering","parked":false,"parked_markers":[]},"tls":{"reachable":true,"verified":true,"subject":"CN=ariointel.com","issuer":"CN=YR2,O=Let's Encrypt,C=US","not_before":"2026-10-24T13:03:12+00:00","not_after":"2027-01-22T13:03:11+00:00"},"ct":{"status":"ok","source":"certspotter","cert_count":1,"latest_not_before":"2026-10-24T13:03:12Z","currently_valid_certs":1,"names":["*.ariointel.com","ariointel.com"],"url":"https://api.certspotter.com/v1/issuances?domain=ariointel.com\u0026expand=dns_names\u0026expand=issuer"},"severity_reasons":["registered with BOTH active MX and SPF record (BEC send/receive ready)","registered and serves a TLS certificate","registered and website is live (HTTP 200)"],"ownership_hint":{"hint":"no_link_observed","signals":["no shared nameservers, brand mention or redirect observed; may be an unrelated registrant"]}}},{"uid":"vendor:16","id":16,"category":"vendor","severity":"CRITICAL","alert_type":"VENDOR_ACTIVE_LOOKALIKE","subject":"resen.com","primary_domain":"cariointel.com","status":"open","raw_status":"open","created_at_raw":"2026-12-28T12:53:17Z","created_at":"2026-12-28 14:53 EET (UTC+2)","recommended_action":"A domain imitating the vendor is active. Warn finance/AP not to pay invoices or accept bank-detail changes that arrive from this domain or mention it. Verify any pending vendor payment with the vendor through a known contact channel, and consider reporting the domain to the registrar.","playbook_ref":"playbooks/vendor_payment_change_response.md#vendor_active_lookalike","sla_due_at":"2026-12-28 15:53 EET (UTC+2)","sla_breached":false,"evidence":{"vendor_name":"Resend","vendor_domain":"resend.com","vendor_country":null,"changes":["active vendor lookalike: resen.com (MX mx1.mailchannels.net, mx2.mailchannels.net; live website)"],"mail_posture":{"mx":["alt1.aspmx.l.google.com","alt2.aspmx.l.google.com","alt3.aspmx.l.google.com","alt4.aspmx.l.google.com","aspmx.l.google.com"],"spf":["v=spf1 include:_spf.google.com ~all"],"spf_all":"~all","dmarc":["v=DMARC1; p=reject; pct=100; rua=mailto:ozsm6m1q@ag.us.dmarcian.com,mailto:dmarcreports@resend.com; ruf=mailto:ozsm6m1q@fr.us.dmarcian.com; fo=1;"],"dmarc_policy":"reject","ns":["ns-1017.awsdns-63.net","ns-1047.awsdns-02.org","ns-1910.awsdns-46.co.uk","ns-399.awsdns-49.com"],"registrar":"Amazon Registrar, Inc.","reg_updated":"2026-07-19T22:49:55Z","reg_expires":"2027-08-23T22:49:39Z","registration_result":"registered","dns_ok":true},"website":{"status":"ok","homepage_url":"https://resend.com/","pages_checked":["https://resend.com/","https://resend.com/support#contact","https://resend.com/legal"],"notice_keys":[],"ibans":[],"notices":[]},"checked_at":"2026-12-28T12:53:17Z","lookalike":{"domain":"resen.com","unicode_domain":"resen.com","technique":"typosquat_omission","reason":"omission of 'd'","registered":"registered","registration_source":"rdap","created":"2004-07-15","registrar":"Domain.com - Network Solutions, LLC","mx":["mx1.mailchannels.net","mx2.mailchannels.net"],"ns":["ns1.inmotionhosting.com","ns2.inmotionhosting.com"],"web_live":true,"web_status":200,"web_final_url":"https://resen.com/","web_title":null,"parked":false,"tls_live":true,"same_owner_signals":[]},"possibly_vendor_owned":false}},{"uid":"vendor:9","id":9,"category":"vendor","severity":"CRITICAL","alert_type":"VENDOR_ACTIVE_LOOKALIKE","subject":"vercel.net","primary_domain":"cariointel.com","status":"open","raw_status":"open","created_at_raw":"2026-12-28T12:52:31Z","created_at":"2026-12-28 14:52 EET (UTC+2)","recommended_action":"A domain imitating the vendor is active. Warn finance/AP not to pay invoices or accept bank-detail changes that arrive from this domain or mention it. Verify any pending vendor payment with the vendor through a known contact channel, and consider reporting the domain to the registrar.","playbook_ref":"playbooks/vendor_payment_change_response.md#vendor_active_lookalike","sla_due_at":"2026-12-28 15:52 EET (UTC+2)","sla_breached":false,"evidence":{"vendor_name":"Vercel","vendor_domain":"vercel.com","vendor_country":null,"changes":["active vendor lookalike: vercel.net (MX mx00.ionos.fr, mx01.ionos.fr; live website)"],"mail_posture":{"mx":["alt1.aspmx.l.google.com","alt2.aspmx.l.google.com","aspmx.l.google.com","aspmx2.googlemail.com","aspmx3.googlemail.com"],"spf":["v=spf1 include:_netblocks.google.com include:_netblocks2.google.com include:_netblocks3.google.com include:mktomail.com include:amazonses.com include:sendgrid.net include:_spf.salesforce.com include:spf.mtasv.net ~all"],"spf_all":"~all","dmarc":["v=DMARC1; p=quarantine; rua=mailto:df9481016e14030@rep.dmarcanalyzer.com; ruf=mailto:df9481016e14030@for.dmarcanalyzer.com; pct=100; fo=1;"],"dmarc_policy":"quarantine","ns":["ns1.vercel-dns.com","ns2.vercel-dns.com"],"registrar":"Amazon Registrar, Inc.","reg_updated":"2026-05-16T15:54:35Z","reg_expires":"2029-10-04T19:30:47Z","registration_result":"registered","dns_ok":true},"website":{"status":"ok","homepage_url":"https://vercel.com/","pages_checked":["https://vercel.com/","https://vercel.com/contact","https://vercel.com/legal"],"notice_keys":[],"ibans":[],"notices":[]},"checked_at":"2026-12-28T12:52:31Z","lookalike":{"domain":"vercel.net","unicode_domain":"vercel.net","technique":"tld_swap","reason":"TLD swap .com -\u003e .net","registered":"registered","registration_source":"rdap","created":"2005-02-05","registrar":"IONOS SE","mx":["mx00.ionos.fr","mx01.ionos.fr"],"ns":["ns1029.ui-dns.biz","ns1029.ui-dns.com","ns1029.ui-dns.de","ns1029.ui-dns.org"],"web_live":true,"web_status":403,"web_final_url":"http://vercel.net/","web_title":"Error 403 - Forbidden","parked":false,"tls_live":false,"same_owner_signals":[]},"possibly_vendor_owned":false}},{"uid":"vendor:8","id":8,"category":"vendor","severity":"CRITICAL","alert_type":"VENDOR_ACTIVE_LOOKALIKE","subject":"vercel.eu","primary_domain":"cariointel.com","status":"open","raw_status":"open","created_at_raw":"2026-12-28T12:52:31Z","created_at":"2026-12-28 14:52 EET (UTC+2)","recommended_action":"A domain imitating the vendor is active. Warn finance/AP not to pay invoices or accept bank-detail changes that arrive from this domain or mention it. Verify any pending vendor payment with the vendor through a known contact channel, and consider reporting the domain to the registrar.","playbook_ref":"playbooks/vendor_payment_change_response.md#vendor_active_lookalike","sla_due_at":"2026-12-28 15:52 EET (UTC+2)","sla_breached":false,"evidence":{"vendor_name":"Vercel","vendor_domain":"vercel.com","vendor_country":null,"changes":["active vendor lookalike: vercel.eu (MX mx00.ionos.de, mx01.ionos.de; live website)"],"mail_posture":{"mx":["alt1.aspmx.l.google.com","alt2.aspmx.l.google.com","aspmx.l.google.com","aspmx2.googlemail.com","aspmx3.googlemail.com"],"spf":["v=spf1 include:_netblocks.google.com include:_netblocks2.google.com include:_netblocks3.google.com include:mktomail.com include:amazonses.com include:sendgrid.net include:_spf.salesforce.com include:spf.mtasv.net ~all"],"spf_all":"~all","dmarc":["v=DMARC1; p=quarantine; rua=mailto:df9481016e14030@rep.dmarcanalyzer.com; ruf=mailto:df9481016e14030@for.dmarcanalyzer.com; pct=100; fo=1;"],"dmarc_policy":"quarantine","ns":["ns1.vercel-dns.com","ns2.vercel-dns.com"],"registrar":"Amazon Registrar, Inc.","reg_updated":"2026-05-16T15:54:35Z","reg_expires":"2029-10-04T19:30:47Z","registration_result":"registered","dns_ok":true},"website":{"status":"ok","homepage_url":"https://vercel.com/","pages_checked":["https://vercel.com/","https://vercel.com/contact","https://vercel.com/legal"],"notice_keys":[],"ibans":[],"notices":[]},"checked_at":"2026-12-28T12:52:31Z","lookalike":{"domain":"vercel.eu","unicode_domain":"vercel.eu","technique":"tld_swap","reason":"TLD swap .com -\u003e .eu","registered":"registered","registration_source":"whois:whois.eu","created":null,"registrar":"Name: IONOS SE","mx":["mx00.ionos.de","mx01.ionos.de"],"ns":["ns1022.ui-dns.biz","ns1023.ui-dns.de","ns1109.ui-dns.org","ns1122.ui-dns.com"],"web_live":true,"web_status":200,"web_final_url":"http://vercel.eu/","web_title":null,"parked":false,"tls_live":false,"same_owner_signals":[]},"possibly_vendor_owned":false}},{"uid":"vendor:15","id":15,"category":"vendor","severity":"HIGH","alert_type":"VENDOR_ACTIVE_LOOKALIKE","subject":"resend.net","primary_domain":"cariointel.com","status":"open","raw_status":"open","created_at_raw":"2026-12-28T12:53:17Z","created_at":"2026-12-28 14:53 EET (UTC+2)","recommended_action":"A domain imitating the vendor is active. Warn finance/AP not to pay invoices or accept bank-detail changes that arrive from this domain or mention it. Verify any pending vendor payment with the vendor through a known contact channel, and consider reporting the domain to the registrar.","playbook_ref":"playbooks/vendor_payment_change_response.md#vendor_active_lookalike","sla_due_at":"2026-12-28 18:53 EET (UTC+2)","sla_breached":false,"evidence":{"vendor_name":"Resend","vendor_domain":"resend.com","vendor_country":null,"changes":["active vendor lookalike: resend.net (live website)"],"mail_posture":{"mx":["alt1.aspmx.l.google.com","alt2.aspmx.l.google.com","alt3.aspmx.l.google.com","alt4.aspmx.l.google.com","aspmx.l.google.com"],"spf":["v=spf1 include:_spf.google.com ~all"],"spf_all":"~all","dmarc":["v=DMARC1; p=reject; pct=100; rua=mailto:ozsm6m1q@ag.us.dmarcian.com,mailto:dmarcreports@resend.com; ruf=mailto:ozsm6m1q@fr.us.dmarcian.com; fo=1;"],"dmarc_policy":"reject","ns":["ns-1017.awsdns-63.net","ns-1047.awsdns-02.org","ns-1910.awsdns-46.co.uk","ns-399.awsdns-49.com"],"registrar":"Amazon Registrar, Inc.","reg_updated":"2026-07-19T22:49:55Z","reg_expires":"2027-08-23T22:49:39Z","registration_result":"registered","dns_ok":true},"website":{"status":"ok","homepage_url":"https://resend.com/","pages_checked":["https://resend.com/","https://resend.com/support#contact","https://resend.com/legal"],"notice_keys":[],"ibans":[],"notices":[]},"checked_at":"2026-12-28T12:53:17Z","lookalike":{"domain":"resend.net","unicode_domain":"resend.net","technique":"tld_swap","reason":"TLD swap .com -\u003e .net","registered":"registered","registration_source":"rdap","created":"2003-06-13","registrar":"GoDaddy.com, LLC","mx":[],"ns":["ns1.namefind.com","ns2.namefind.com"],"web_live":true,"web_status":200,"web_final_url":"https://resend.net/","web_title":null,"parked":false,"tls_live":true,"same_owner_signals":[]},"possibly_vendor_owned":false}},{"uid":"vendor:13","id":13,"category":"vendor","severity":"HIGH","alert_type":"VENDOR_ACTIVE_LOOKALIKE","subject":"strip.com","primary_domain":"cariointel.com","status":"open","raw_status":"open","created_at_raw":"2026-12-28T12:53:09Z","created_at":"2026-12-28 14:53 EET (UTC+2)","recommended_action":"A domain imitating the vendor is active. Warn finance/AP not to pay invoices or accept bank-detail changes that arrive from this domain or mention it. Verify any pending vendor payment with the vendor through a known contact channel, and consider reporting the domain to the registrar.","playbook_ref":"playbooks/vendor_payment_change_response.md#vendor_active_lookalike","sla_due_at":"2026-12-28 18:53 EET (UTC+2)","sla_breached":false,"evidence":{"vendor_name":"Stripe","vendor_domain":"stripe.com","vendor_country":null,"changes":["active vendor lookalike: strip.com (live website)"],"mail_posture":{"mx":["alt1.aspmx.l.google.com","alt2.aspmx.l.google.com","aspmx.l.google.com","aspmx2.googlemail.com","aspmx3.googlemail.com"],"spf":["v=spf1 ip4:198.2.180.60/32 ip4:13.111.2.227/32 include:spf1.stripe.com include:greenhouse-outbound-mail.stripe.com include:_spf.qualtrics.com ~all"],"spf_all":"~all","dmarc":["v=DMARC1; p=reject; pct=100; fo=1; rua=mailto:dmarc-reports@stripe.com; ruf=mailto:dmarc-forensics@stripe.com;"],"dmarc_policy":"reject","ns":["ns-1087.awsdns-07.org","ns-1882.awsdns-43.co.uk","ns-423.awsdns-52.com","ns-705.awsdns-24.net"],"registrar":"SafeNames Ltd.","reg_updated":"2025-10-01T01:39:51Z","reg_expires":"2027-09-11T04:00:00Z","registration_result":"registered","dns_ok":true},"website":{"status":"ok","homepage_url":"https://stripe.com/en-fi","pages_checked":["https://stripe.com/en-fi","https://stripe.com/en-fi/contact","https://stripe.com/impressum","https://stripe.com/en-fi/legal","https://stripe.com/en-fi/billing","https://stripe.com/en-fi/payments"],"notice_keys":[],"ibans":[],"notices":[]},"checked_at":"2026-12-28T12:53:09Z","lookalike":{"domain":"strip.com","unicode_domain":"strip.com","technique":"typosquat_omission","reason":"omission of 'e'","registered":"registered","registration_source":"rdap","created":"1998-05-04","registrar":"NameCheap, Inc.","mx":[],"ns":["emerson.ns.cloudflare.com","laylah.ns.cloudflare.com"],"web_live":true,"web_status":200,"web_final_url":"https://domainventures.com/?domain=strip.com","web_title":"Landing Page","parked":false,"tls_live":true,"same_owner_signals":[]},"possibly_vendor_owned":false}},{"uid":"vendor:4","id":4,"category":"vendor","severity":"HIGH","alert_type":"VENDOR_ACTIVE_LOOKALIKE","subject":"billing-google.com","primary_domain":"cariointel.com","status":"open","raw_status":"open","created_at_raw":"2026-12-28T12:52:24Z","created_at":"2026-12-28 14:52 EET (UTC+2)","recommended_action":"A domain imitating the vendor is active. Warn finance/AP not to pay invoices or accept bank-detail changes that arrive from this domain or mention it. Verify any pending vendor payment with the vendor through a known contact channel, and consider reporting the domain to the registrar.","playbook_ref":"playbooks/vendor_payment_change_response.md#vendor_active_lookalike","sla_due_at":"2026-12-28 18:52 EET (UTC+2)","sla_breached":false,"evidence":{"vendor_name":"Google Workspace","vendor_domain":"google.com","vendor_country":null,"changes":["active vendor lookalike: billing-google.com (live website)"],"mail_posture":{"mx":["smtp.google.com"],"spf":["v=spf1 include:_spf.google.com ~all"],"spf_all":"~all","dmarc":["v=DMARC1; p=reject; rua=mailto:mailauth-reports@google.com"],"dmarc_policy":"reject","ns":["ns1.google.com","ns2.google.com","ns3.google.com","ns4.google.com"],"registrar":"MarkMonitor Inc.","reg_updated":"2019-09-09T15:39:04Z","reg_expires":"2028-09-14T04:00:00Z","registration_result":"registered","dns_ok":true},"website":{"status":"ok","homepage_url":"https://www.google.com/","pages_checked":["https://www.google.com/","https://about.google/company-info/contact-google/","https://payments.google.com/payments/home"],"notice_keys":[],"ibans":[],"notices":[]},"checked_at":"2026-12-28T12:52:24Z","lookalike":{"domain":"billing-google.com","unicode_domain":"billing-google.com","technique":"bec_prefix","reason":"BEC prefix 'billing-'","registered":"registered","registration_source":"rdap","created":"2026-02-05","registrar":"Dynadot Inc","mx":[],"ns":["ns1.dyna-ns.net","ns2.dyna-ns.net"],"web_live":true,"web_status":200,"web_final_url":"https://billing-google.com/","web_title":"Whale Repository","parked":false,"tls_live":true,"same_owner_signals":[]},"possibly_vendor_owned":false}},{"uid":"vendor:14","id":14,"category":"vendor","severity":"MEDIUM","alert_type":"VENDOR_WEAK_SPF","subject":"resend.com","primary_domain":"cariointel.com","status":"open","raw_status":"open","created_at_raw":"2026-12-28T12:53:17Z","created_at":"2026-12-28 14:53 EET (UTC+2)","recommended_action":"The vendor's domain can be spoofed more easily, so fake invoices that appear to come from the vendor are harder to detect by sender domain. Do not rely on the sender address: confirm any bank-detail or payment change with the vendor by phone using a previously known number, and apply dual approval.","playbook_ref":"playbooks/vendor_payment_change_response.md#vendor_weak_spf","sla_due_at":"2026-12-29 14:53 EET (UTC+2)","sla_breached":false,"evidence":{"vendor_name":"Resend","vendor_domain":"resend.com","vendor_country":null,"changes":["vendor SPF uses ~all (softfail)"],"mail_posture":{"mx":["alt1.aspmx.l.google.com","alt2.aspmx.l.google.com","alt3.aspmx.l.google.com","alt4.aspmx.l.google.com","aspmx.l.google.com"],"spf":["v=spf1 include:_spf.google.com ~all"],"spf_all":"~all","dmarc":["v=DMARC1; p=reject; pct=100; rua=mailto:ozsm6m1q@ag.us.dmarcian.com,mailto:dmarcreports@resend.com; ruf=mailto:ozsm6m1q@fr.us.dmarcian.com; fo=1;"],"dmarc_policy":"reject","ns":["ns-1017.awsdns-63.net","ns-1047.awsdns-02.org","ns-1910.awsdns-46.co.uk","ns-399.awsdns-49.com"],"registrar":"Amazon Registrar, Inc.","reg_updated":"2026-07-19T22:49:55Z","reg_expires":"2027-08-23T22:49:39Z","registration_result":"registered","dns_ok":true},"website":{"status":"ok","homepage_url":"https://resend.com/","pages_checked":["https://resend.com/","https://resend.com/support#contact","https://resend.com/legal"],"notice_keys":[],"ibans":[],"notices":[]},"checked_at":"2026-12-28T12:53:17Z"}},{"uid":"vendor:12","id":12,"category":"vendor","severity":"MEDIUM","alert_type":"VENDOR_ACTIVE_LOOKALIKE","subject":"stripe.net","primary_domain":"cariointel.com","status":"open","raw_status":"open","created_at_raw":"2026-12-28T12:53:09Z","created_at":"2026-12-28 14:53 EET (UTC+2)","recommended_action":"The lookalike appears to be linked to the vendor (shared nameservers or redirect). Confirm with the vendor that it belongs to them; until confirmed, treat payment requests from it with caution.","playbook_ref":"playbooks/vendor_payment_change_response.md#vendor_active_lookalike","sla_due_at":"2026-12-29 14:53 EET (UTC+2)","sla_breached":false,"evidence":{"vendor_name":"Stripe","vendor_domain":"stripe.com","vendor_country":null,"changes":["active vendor lookalike: stripe.net (live website) - possibly registered by the vendor itself"],"mail_posture":{"mx":["alt1.aspmx.l.google.com","alt2.aspmx.l.google.com","aspmx.l.google.com","aspmx2.googlemail.com","aspmx3.googlemail.com"],"spf":["v=spf1 ip4:198.2.180.60/32 ip4:13.111.2.227/32 include:spf1.stripe.com include:greenhouse-outbound-mail.stripe.com include:_spf.qualtrics.com ~all"],"spf_all":"~all","dmarc":["v=DMARC1; p=reject; pct=100; fo=1; rua=mailto:dmarc-reports@stripe.com; ruf=mailto:dmarc-forensics@stripe.com;"],"dmarc_policy":"reject","ns":["ns-1087.awsdns-07.org","ns-1882.awsdns-43.co.uk","ns-423.awsdns-52.com","ns-705.awsdns-24.net"],"registrar":"SafeNames Ltd.","reg_updated":"2025-10-01T01:39:51Z","reg_expires":"2027-09-11T04:00:00Z","registration_result":"registered","dns_ok":true},"website":{"status":"ok","homepage_url":"https://stripe.com/en-fi","pages_checked":["https://stripe.com/en-fi","https://stripe.com/en-fi/contact","https://stripe.com/impressum","https://stripe.com/en-fi/legal","https://stripe.com/en-fi/billing","https://stripe.com/en-fi/payments"],"notice_keys":[],"ibans":[],"notices":[]},"checked_at":"2026-12-28T12:53:09Z","lookalike":{"domain":"stripe.net","unicode_domain":"stripe.net","technique":"tld_swap","reason":"TLD swap .com -\u003e .net","registered":"registered","registration_source":"rdap","created":"2004-01-08","registrar":"SafeNames Ltd.","mx":[],"ns":["ns-1087.awsdns-07.org","ns-1882.awsdns-43.co.uk","ns-423.awsdns-52.com","ns-705.awsdns-24.net"],"web_live":true,"web_status":200,"web_final_url":"https://stripe.com/en-fi","web_title":"Stripe | Financial Infrastructure to Grow Your Revenue","parked":false,"tls_live":true,"same_owner_signals":["shares nameserver(s) with vendor: ns-1087.awsdns-07.org, ns-1882.awsdns-43.co.uk, ns-423.awsdns-52.com, ns-705.awsdns-24.net","website redirects to the vendor domain","same registrar as vendor: SafeNames Ltd."]},"possibly_vendor_owned":true}},{"uid":"vendor:11","id":11,"category":"vendor","severity":"MEDIUM","alert_type":"VENDOR_ACTIVE_LOOKALIKE","subject":"stripe.eu","primary_domain":"cariointel.com","status":"open","raw_status":"open","created_at_raw":"2026-12-28T12:53:09Z","created_at":"2026-12-28 14:53 EET (UTC+2)","recommended_action":"The lookalike appears to be linked to the vendor (shared nameservers or redirect). Confirm with the vendor that it belongs to them; until confirmed, treat payment requests from it with caution.","playbook_ref":"playbooks/vendor_payment_change_response.md#vendor_active_lookalike","sla_due_at":"2026-12-29 14:53 EET (UTC+2)","sla_breached":false,"evidence":{"vendor_name":"Stripe","vendor_domain":"stripe.com","vendor_country":null,"changes":["active vendor lookalike: stripe.eu (live website) - possibly registered by the vendor itself"],"mail_posture":{"mx":["alt1.aspmx.l.google.com","alt2.aspmx.l.google.com","aspmx.l.google.com","aspmx2.googlemail.com","aspmx3.googlemail.com"],"spf":["v=spf1 ip4:198.2.180.60/32 ip4:13.111.2.227/32 include:spf1.stripe.com include:greenhouse-outbound-mail.stripe.com include:_spf.qualtrics.com ~all"],"spf_all":"~all","dmarc":["v=DMARC1; p=reject; pct=100; fo=1; rua=mailto:dmarc-reports@stripe.com; ruf=mailto:dmarc-forensics@stripe.com;"],"dmarc_policy":"reject","ns":["ns-1087.awsdns-07.org","ns-1882.awsdns-43.co.uk","ns-423.awsdns-52.com","ns-705.awsdns-24.net"],"registrar":"SafeNames Ltd.","reg_updated":"2025-10-01T01:39:51Z","reg_expires":"2027-09-11T04:00:00Z","registration_result":"registered","dns_ok":true},"website":{"status":"ok","homepage_url":"https://stripe.com/en-fi","pages_checked":["https://stripe.com/en-fi","https://stripe.com/en-fi/contact","https://stripe.com/impressum","https://stripe.com/en-fi/legal","https://stripe.com/en-fi/billing","https://stripe.com/en-fi/payments"],"notice_keys":[],"ibans":[],"notices":[]},"checked_at":"2026-12-28T12:53:09Z","lookalike":{"domain":"stripe.eu","unicode_domain":"stripe.eu","technique":"tld_swap","reason":"TLD swap .com -\u003e .eu","registered":"registered","registration_source":"whois:whois.eu","created":null,"registrar":"Name: Safenames Ltd","mx":[],"ns":["ns-1073.awsdns-06.org","ns-138.awsdns-17.com","ns-1906.awsdns-46.co.uk","ns-996.awsdns-60.net"],"web_live":true,"web_status":200,"web_final_url":"https://stripe.com/en-fi","web_title":"Stripe | Financial Infrastructure to Grow Your Revenue","parked":false,"tls_live":true,"same_owner_signals":["website redirects to the vendor domain"]},"possibly_vendor_owned":true}},{"uid":"vendor:10","id":10,"category":"vendor","severity":"MEDIUM","alert_type":"VENDOR_WEAK_SPF","subject":"stripe.com","primary_domain":"cariointel.com","status":"open","raw_status":"open","created_at_raw":"2026-12-28T12:53:09Z","created_at":"2026-12-28 14:53 EET (UTC+2)","recommended_action":"The vendor's domain can be spoofed more easily, so fake invoices that appear to come from the vendor are harder to detect by sender domain. Do not rely on the sender address: confirm any bank-detail or payment change with the vendor by phone using a previously known number, and apply dual approval.","playbook_ref":"playbooks/vendor_payment_change_response.md#vendor_weak_spf","sla_due_at":"2026-12-29 14:53 EET (UTC+2)","sla_breached":false,"evidence":{"vendor_name":"Stripe","vendor_domain":"stripe.com","vendor_country":null,"changes":["vendor SPF uses ~all (softfail)"],"mail_posture":{"mx":["alt1.aspmx.l.google.com","alt2.aspmx.l.google.com","aspmx.l.google.com","aspmx2.googlemail.com","aspmx3.googlemail.com"],"spf":["v=spf1 ip4:198.2.180.60/32 ip4:13.111.2.227/32 include:spf1.stripe.com include:greenhouse-outbound-mail.stripe.com include:_spf.qualtrics.com ~all"],"spf_all":"~all","dmarc":["v=DMARC1; p=reject; pct=100; fo=1; rua=mailto:dmarc-reports@stripe.com; ruf=mailto:dmarc-forensics@stripe.com;"],"dmarc_policy":"reject","ns":["ns-1087.awsdns-07.org","ns-1882.awsdns-43.co.uk","ns-423.awsdns-52.com","ns-705.awsdns-24.net"],"registrar":"SafeNames Ltd.","reg_updated":"2025-10-01T01:39:51Z","reg_expires":"2027-09-11T04:00:00Z","registration_result":"registered","dns_ok":true},"website":{"status":"ok","homepage_url":"https://stripe.com/en-fi","pages_checked":["https://stripe.com/en-fi","https://stripe.com/en-fi/contact","https://stripe.com/impressum","https://stripe.com/en-fi/legal","https://stripe.com/en-fi/billing","https://stripe.com/en-fi/payments"],"notice_keys":[],"ibans":[],"notices":[]},"checked_at":"2026-12-28T12:53:09Z"}},{"uid":"vendor:7","id":7,"category":"vendor","severity":"MEDIUM","alert_type":"VENDOR_WEAK_SPF","subject":"vercel.com","primary_domain":"cariointel.com","status":"open","raw_status":"open","created_at_raw":"2026-12-28T12:52:31Z","created_at":"2026-12-28 14:52 EET (UTC+2)","recommended_action":"The vendor's domain can be spoofed more easily, so fake invoices that appear to come from the vendor are harder to detect by sender domain. Do not rely on the sender address: confirm any bank-detail or payment change with the vendor by phone using a previously known number, and apply dual approval.","playbook_ref":"playbooks/vendor_payment_change_response.md#vendor_weak_spf","sla_due_at":"2026-12-29 14:52 EET (UTC+2)","sla_breached":false,"evidence":{"vendor_name":"Vercel","vendor_domain":"vercel.com","vendor_country":null,"changes":["vendor SPF uses ~all (softfail)"],"mail_posture":{"mx":["alt1.aspmx.l.google.com","alt2.aspmx.l.google.com","aspmx.l.google.com","aspmx2.googlemail.com","aspmx3.googlemail.com"],"spf":["v=spf1 include:_netblocks.google.com include:_netblocks2.google.com include:_netblocks3.google.com include:mktomail.com include:amazonses.com include:sendgrid.net include:_spf.salesforce.com include:spf.mtasv.net ~all"],"spf_all":"~all","dmarc":["v=DMARC1; p=quarantine; rua=mailto:df9481016e14030@rep.dmarcanalyzer.com; ruf=mailto:df9481016e14030@for.dmarcanalyzer.com; pct=100; fo=1;"],"dmarc_policy":"quarantine","ns":["ns1.vercel-dns.com","ns2.vercel-dns.com"],"registrar":"Amazon Registrar, Inc.","reg_updated":"2026-05-16T15:54:35Z","reg_expires":"2029-10-04T19:30:47Z","registration_result":"registered","dns_ok":true},"website":{"status":"ok","homepage_url":"https://vercel.com/","pages_checked":["https://vercel.com/","https://vercel.com/contact","https://vercel.com/legal"],"notice_keys":[],"ibans":[],"notices":[]},"checked_at":"2026-12-28T12:52:31Z"}},{"uid":"vendor:6","id":6,"category":"vendor","severity":"MEDIUM","alert_type":"VENDOR_ACTIVE_LOOKALIKE","subject":"ogogle.com","primary_domain":"cariointel.com","status":"open","raw_status":"open","created_at_raw":"2026-12-28T12:52:24Z","created_at":"2026-12-28 14:52 EET (UTC+2)","recommended_action":"The lookalike appears to be linked to the vendor (shared nameservers or redirect). Confirm with the vendor that it belongs to them; until confirmed, treat payment requests from it with caution.","playbook_ref":"playbooks/vendor_payment_change_response.md#vendor_active_lookalike","sla_due_at":"2026-12-29 14:52 EET (UTC+2)","sla_breached":false,"evidence":{"vendor_name":"Google Workspace","vendor_domain":"google.com","vendor_country":null,"changes":["active vendor lookalike: ogogle.com (live website) - possibly registered by the vendor itself"],"mail_posture":{"mx":["smtp.google.com"],"spf":["v=spf1 include:_spf.google.com ~all"],"spf_all":"~all","dmarc":["v=DMARC1; p=reject; rua=mailto:mailauth-reports@google.com"],"dmarc_policy":"reject","ns":["ns1.google.com","ns2.google.com","ns3.google.com","ns4.google.com"],"registrar":"MarkMonitor Inc.","reg_updated":"2019-09-09T15:39:04Z","reg_expires":"2028-09-14T04:00:00Z","registration_result":"registered","dns_ok":true},"website":{"status":"ok","homepage_url":"https://www.google.com/","pages_checked":["https://www.google.com/","https://about.google/company-info/contact-google/","https://payments.google.com/payments/home"],"notice_keys":[],"ibans":[],"notices":[]},"checked_at":"2026-12-28T12:52:24Z","lookalike":{"domain":"ogogle.com","unicode_domain":"ogogle.com","technique":"typosquat_transposition","reason":"transposition 'go'","registered":"registered","registration_source":"rdap","created":"2003-08-15","registrar":"MarkMonitor Inc.","mx":[],"ns":["ns1.google.com","ns2.google.com","ns3.google.com","ns4.google.com"],"web_live":true,"web_status":404,"web_final_url":"https://ogogle.com/","web_title":"Error 404 (Not Found)!!1","parked":false,"tls_live":true,"same_owner_signals":["shares nameserver(s) with vendor: ns1.google.com, ns2.google.com, ns3.google.com, ns4.google.com","same registrar as vendor: MarkMonitor Inc."]},"possibly_vendor_owned":true}},{"uid":"vendor:5","id":5,"category":"vendor","severity":"MEDIUM","alert_type":"VENDOR_ACTIVE_LOOKALIKE","subject":"googl.com","primary_domain":"cariointel.com","status":"open","raw_status":"open","created_at_raw":"2026-12-28T12:52:24Z","created_at":"2026-12-28 14:52 EET (UTC+2)","recommended_action":"The lookalike appears to be linked to the vendor (shared nameservers or redirect). Confirm with the vendor that it belongs to them; until confirmed, treat payment requests from it with caution.","playbook_ref":"playbooks/vendor_payment_change_response.md#vendor_active_lookalike","sla_due_at":"2026-12-29 14:52 EET (UTC+2)","sla_breached":false,"evidence":{"vendor_name":"Google Workspace","vendor_domain":"google.com","vendor_country":null,"changes":["active vendor lookalike: googl.com (live website) - possibly registered by the vendor itself"],"mail_posture":{"mx":["smtp.google.com"],"spf":["v=spf1 include:_spf.google.com ~all"],"spf_all":"~all","dmarc":["v=DMARC1; p=reject; rua=mailto:mailauth-reports@google.com"],"dmarc_policy":"reject","ns":["ns1.google.com","ns2.google.com","ns3.google.com","ns4.google.com"],"registrar":"MarkMonitor Inc.","reg_updated":"2019-09-09T15:39:04Z","reg_expires":"2028-09-14T04:00:00Z","registration_result":"registered","dns_ok":true},"website":{"status":"ok","homepage_url":"https://www.google.com/","pages_checked":["https://www.google.com/","https://about.google/company-info/contact-google/","https://payments.google.com/payments/home"],"notice_keys":[],"ibans":[],"notices":[]},"checked_at":"2026-12-28T12:52:24Z","lookalike":{"domain":"googl.com","unicode_domain":"googl.com","technique":"typosquat_omission","reason":"omission of 'e'","registered":"registered","registration_source":"rdap","created":"2001-01-24","registrar":"MarkMonitor Inc.","mx":[],"ns":["ns1.google.com","ns2.google.com","ns3.google.com","ns4.google.com"],"web_live":true,"web_status":200,"web_final_url":"https://www.google.com/","web_title":"Google","parked":false,"tls_live":true,"same_owner_signals":["shares nameserver(s) with vendor: ns1.google.com, ns2.google.com, ns3.google.com, ns4.google.com","website redirects to the vendor domain","same registrar as vendor: MarkMonitor Inc."]},"possibly_vendor_owned":true}},{"uid":"vendor:3","id":3,"category":"vendor","severity":"MEDIUM","alert_type":"VENDOR_ACTIVE_LOOKALIKE","subject":"google.net","primary_domain":"cariointel.com","status":"open","raw_status":"open","created_at_raw":"2026-12-28T12:52:24Z","created_at":"2026-12-28 14:52 EET (UTC+2)","recommended_action":"The lookalike appears to be linked to the vendor (shared nameservers or redirect). Confirm with the vendor that it belongs to them; until confirmed, treat payment requests from it with caution.","playbook_ref":"playbooks/vendor_payment_change_response.md#vendor_active_lookalike","sla_due_at":"2026-12-29 14:52 EET (UTC+2)","sla_breached":false,"evidence":{"vendor_name":"Google Workspace","vendor_domain":"google.com","vendor_country":null,"changes":["active vendor lookalike: google.net (MX smtp.google.com; live website) - possibly registered by the vendor itself"],"mail_posture":{"mx":["smtp.google.com"],"spf":["v=spf1 include:_spf.google.com ~all"],"spf_all":"~all","dmarc":["v=DMARC1; p=reject; rua=mailto:mailauth-reports@google.com"],"dmarc_policy":"reject","ns":["ns1.google.com","ns2.google.com","ns3.google.com","ns4.google.com"],"registrar":"MarkMonitor Inc.","reg_updated":"2019-09-09T15:39:04Z","reg_expires":"2028-09-14T04:00:00Z","registration_result":"registered","dns_ok":true},"website":{"status":"ok","homepage_url":"https://www.google.com/","pages_checked":["https://www.google.com/","https://about.google/company-info/contact-google/","https://payments.google.com/payments/home"],"notice_keys":[],"ibans":[],"notices":[]},"checked_at":"2026-12-28T12:52:24Z","lookalike":{"domain":"google.net","unicode_domain":"google.net","technique":"tld_swap","reason":"TLD swap .com -\u003e .net","registered":"registered","registration_source":"rdap","created":"1999-03-15","registrar":"MarkMonitor Inc.","mx":["smtp.google.com"],"ns":["ns1.google.com","ns2.google.com","ns3.google.com","ns4.google.com"],"web_live":true,"web_status":200,"web_final_url":"https://www.google.com/","web_title":"Google","parked":false,"tls_live":true,"same_owner_signals":["shares nameserver(s) with vendor: ns1.google.com, ns2.google.com, ns3.google.com, ns4.google.com","website redirects to the vendor domain","same registrar as vendor: MarkMonitor Inc."]},"possibly_vendor_owned":true}},{"uid":"vendor:2","id":2,"category":"vendor","severity":"MEDIUM","alert_type":"VENDOR_ACTIVE_LOOKALIKE","subject":"google.eu","primary_domain":"cariointel.com","status":"open","raw_status":"open","created_at_raw":"2026-12-28T12:52:24Z","created_at":"2026-12-28 14:52 EET (UTC+2)","recommended_action":"The lookalike appears to be linked to the vendor (shared nameservers or redirect). Confirm with the vendor that it belongs to them; until confirmed, treat payment requests from it with caution.","playbook_ref":"playbooks/vendor_payment_change_response.md#vendor_active_lookalike","sla_due_at":"2026-12-29 14:52 EET (UTC+2)","sla_breached":false,"evidence":{"vendor_name":"Google Workspace","vendor_domain":"google.com","vendor_country":null,"changes":["active vendor lookalike: google.eu (live website) - possibly registered by the vendor itself"],"mail_posture":{"mx":["smtp.google.com"],"spf":["v=spf1 include:_spf.google.com ~all"],"spf_all":"~all","dmarc":["v=DMARC1; p=reject; rua=mailto:mailauth-reports@google.com"],"dmarc_policy":"reject","ns":["ns1.google.com","ns2.google.com","ns3.google.com","ns4.google.com"],"registrar":"MarkMonitor Inc.","reg_updated":"2019-09-09T15:39:04Z","reg_expires":"2028-09-14T04:00:00Z","registration_result":"registered","dns_ok":true},"website":{"status":"ok","homepage_url":"https://www.google.com/","pages_checked":["https://www.google.com/","https://about.google/company-info/contact-google/","https://payments.google.com/payments/home"],"notice_keys":[],"ibans":[],"notices":[]},"checked_at":"2026-12-28T12:52:24Z","lookalike":{"domain":"google.eu","unicode_domain":"google.eu","technique":"tld_swap","reason":"TLD swap .com -\u003e .eu","registered":"registered","registration_source":"whois:whois.eu","created":null,"registrar":"Name: Markmonitor Inc.","mx":[],"ns":["ns1.google.com","ns2.google.com","ns3.google.com","ns4.google.com"],"web_live":true,"web_status":200,"web_final_url":"https://www.google.com/","web_title":"Google","parked":false,"tls_live":true,"same_owner_signals":["shares nameserver(s) with vendor: ns1.google.com, ns2.google.com, ns3.google.com, ns4.google.com","website redirects to the vendor domain"]},"possibly_vendor_owned":true}},{"uid":"vendor:1","id":1,"category":"vendor","severity":"MEDIUM","alert_type":"VENDOR_WEAK_SPF","subject":"google.com","primary_domain":"cariointel.com","status":"open","raw_status":"open","created_at_raw":"2026-12-28T12:52:24Z","created_at":"2026-12-28 14:52 EET (UTC+2)","recommended_action":"The vendor's domain can be spoofed more easily, so fake invoices that appear to come from the vendor are harder to detect by sender domain. Do not rely on the sender address: confirm any bank-detail or payment change with the vendor by phone using a previously known number, and apply dual approval.","playbook_ref":"playbooks/vendor_payment_change_response.md#vendor_weak_spf","sla_due_at":"2026-12-29 14:52 EET (UTC+2)","sla_breached":false,"evidence":{"vendor_name":"Google Workspace","vendor_domain":"google.com","vendor_country":null,"changes":["vendor SPF uses ~all (softfail)"],"mail_posture":{"mx":["smtp.google.com"],"spf":["v=spf1 include:_spf.google.com ~all"],"spf_all":"~all","dmarc":["v=DMARC1; p=reject; rua=mailto:mailauth-reports@google.com"],"dmarc_policy":"reject","ns":["ns1.google.com","ns2.google.com","ns3.google.com","ns4.google.com"],"registrar":"MarkMonitor Inc.","reg_updated":"2019-09-09T15:39:04Z","reg_expires":"2028-09-14T04:00:00Z","registration_result":"registered","dns_ok":true},"website":{"status":"ok","homepage_url":"https://www.google.com/","pages_checked":["https://www.google.com/","https://about.google/company-info/contact-google/","https://payments.google.com/payments/home"],"notice_keys":[],"ibans":[],"notices":[]},"checked_at":"2026-12-28T12:52:24Z"}}],"watchlist":[{"domain":"ariointel.com","unicode_domain":"ariointel.com","primary_domain":"cariointel.com","technique":"typosquat_omission","reason":"character omission 'c' at position 1","registered":"registered","severity":"CRITICAL","has_mx":true,"has_spf":true,"web_live":true,"tls_live":true,"ct_count":1,"registrar":"whois:whois.verisign-grs.com","first_seen":"2026-12-28 14:51 EET (UTC+2)","last_checked":"2026-12-28 14:53 EET (UTC+2)"},{"domain":"caiointel.com","unicode_domain":"caiointel.com","primary_domain":"cariointel.com","technique":"typosquat_omission","reason":"character omission 'r' at position 3","registered":"registered","severity":"CRITICAL","has_mx":false,"has_spf":false,"web_live":true,"tls_live":true,"ct_count":3,"registrar":"rdap","first_seen":"2026-12-28 14:51 EET (UTC+2)","last_checked":"2026-12-28 14:53 EET (UTC+2)"},{"domain":"cariointel.eu","unicode_domain":"cariointel.eu","primary_domain":"cariointel.com","technique":"tld_swap","reason":"TLD swap .com -\u003e .eu","registered":"not_registered","severity":"LOW","has_mx":false,"has_spf":false,"web_live":false,"tls_live":false,"ct_count":0,"registrar":"whois:whois.eu","first_seen":"2026-12-28 14:50 EET (UTC+2)","last_checked":"2026-12-28 14:53 EET (UTC+2)"},{"domain":"cariointel.ba","unicode_domain":"cariointel.ba","primary_domain":"cariointel.com","technique":"tld_swap","reason":"TLD swap .com -\u003e .ba","registered":"not_registered","severity":"LOW","has_mx":false,"has_spf":false,"web_live":false,"tls_live":false,"ct_count":0,"registrar":"dns_nxdomain","first_seen":"2026-12-28 14:50 EET (UTC+2)","last_checked":"2026-12-28 14:53 EET (UTC+2)"},{"domain":"cariointel.fi","unicode_domain":"cariointel.fi","primary_domain":"cariointel.com","technique":"tld_swap","reason":"TLD swap .com -\u003e .fi","registered":"not_registered","severity":"LOW","has_mx":false,"has_spf":false,"web_live":false,"tls_live":false,"ct_count":0,"registrar":"rdap","first_seen":"2026-12-28 14:50 EET (UTC+2)","last_checked":"2026-12-28 14:53 EET (UTC+2)"},{"domain":"cariointel.pl","unicode_domain":"cariointel.pl","primary_domain":"cariointel.com","technique":"tld_swap","reason":"TLD swap .com -\u003e .pl","registered":"not_registered","severity":"LOW","has_mx":false,"has_spf":false,"web_live":false,"tls_live":false,"ct_count":0,"registrar":"rdap","first_seen":"2026-12-28 14:50 EET (UTC+2)","last_checked":"2026-12-28 14:53 EET (UTC+2)"},{"domain":"cariointel.ro","unicode_domain":"cariointel.ro","primary_domain":"cariointel.com","technique":"tld_swap","reason":"TLD swap .com -\u003e .ro","registered":"not_registered","severity":"LOW","has_mx":false,"has_spf":false,"web_live":false,"tls_live":false,"ct_count":0,"registrar":"whois:whois.rotld.ro","first_seen":"2026-12-28 14:50 EET (UTC+2)","last_checked":"2026-12-28 14:53 EET (UTC+2)"},{"domain":"cariointel.co","unicode_domain":"cariointel.co","primary_domain":"cariointel.com","technique":"tld_swap","reason":"TLD swap .com -\u003e .co","registered":"not_registered","severity":"LOW","has_mx":false,"has_spf":false,"web_live":false,"tls_live":false,"ct_count":0,"registrar":"whois:whois.registry.co","first_seen":"2026-12-28 14:50 EET (UTC+2)","last_checked":"2026-12-28 14:53 EET (UTC+2)"},{"domain":"cariointel.net","unicode_domain":"cariointel.net","primary_domain":"cariointel.com","technique":"tld_swap","reason":"TLD swap .com -\u003e .net","registered":"not_registered","severity":"LOW","has_mx":false,"has_spf":false,"web_live":false,"tls_live":false,"ct_count":0,"registrar":"rdap","first_seen":"2026-12-28 14:50 EET (UTC+2)","last_checked":"2026-12-28 14:53 EET (UTC+2)"},{"domain":"billing-cariointel.com","unicode_domain":"billing-cariointel.com","primary_domain":"cariointel.com","technique":"bec_prefix","reason":"BEC impersonation prefix 'billing-'","registered":"not_registered","severity":"LOW","has_mx":false,"has_spf":false,"web_live":false,"tls_live":false,"ct_count":0,"registrar":"rdap","first_seen":"2026-12-28 14:50 EET (UTC+2)","last_checked":"2026-12-28 14:53 EET (UTC+2)"},{"domain":"finance-cariointel.com","unicode_domain":"finance-cariointel.com","primary_domain":"cariointel.com","technique":"bec_prefix","reason":"BEC impersonation prefix 'finance-'","registered":"not_registered","severity":"LOW","has_mx":false,"has_spf":false,"web_live":false,"tls_live":false,"ct_count":0,"registrar":"rdap","first_seen":"2026-12-28 14:51 EET (UTC+2)","last_checked":"2026-12-28 14:53 EET (UTC+2)"},{"domain":"invoice-cariointel.com","unicode_domain":"invoice-cariointel.com","primary_domain":"cariointel.com","technique":"bec_prefix","reason":"BEC impersonation prefix 'invoice-'","registered":"not_registered","severity":"LOW","has_mx":false,"has_spf":false,"web_live":false,"tls_live":false,"ct_count":0,"registrar":"rdap","first_seen":"2026-12-28 14:51 EET (UTC+2)","last_checked":"2026-12-28 14:53 EET (UTC+2)"},{"domain":"invoices-cariointel.com","unicode_domain":"invoices-cariointel.com","primary_domain":"cariointel.com","technique":"bec_prefix","reason":"BEC impersonation prefix 'invoices-'","registered":"not_registered","severity":"LOW","has_mx":false,"has_spf":false,"web_live":false,"tls_live":false,"ct_count":0,"registrar":"rdap","first_seen":"2026-12-28 14:51 EET (UTC+2)","last_checked":"2026-12-28 14:53 EET (UTC+2)"},{"domain":"pay-cariointel.com","unicode_domain":"pay-cariointel.com","primary_domain":"cariointel.com","technique":"bec_prefix","reason":"BEC impersonation prefix 'pay-'","registered":"not_registered","severity":"LOW","has_mx":false,"has_spf":false,"web_live":false,"tls_live":false,"ct_count":0,"registrar":"whois:whois.verisign-grs.com","first_seen":"2026-12-28 14:51 EET (UTC+2)","last_checked":"2026-12-28 14:53 EET (UTC+2)"},{"domain":"cariointel-eu.com","unicode_domain":"cariointel-eu.com","primary_domain":"cariointel.com","technique":"bec_suffix","reason":"BEC impersonation suffix '-eu'","registered":"not_registered","severity":"LOW","has_mx":false,"has_spf":false,"web_live":false,"tls_live":false,"ct_count":0,"registrar":"rdap","first_seen":"2026-12-28 14:51 EET (UTC+2)","last_checked":"2026-12-28 14:53 EET (UTC+2)"},{"domain":"cari0intel.com","unicode_domain":"cari0intel.com","primary_domain":"cariointel.com","technique":"homoglyph_ascii","reason":"homoglyph 'o' -\u003e '0' at position 5","registered":"not_registered","severity":"LOW","has_mx":false,"has_spf":false,"web_live":false,"tls_live":false,"ct_count":0,"registrar":"rdap","first_seen":"2026-12-28 14:51 EET (UTC+2)","last_checked":"2026-12-28 14:53 EET (UTC+2)"},{"domain":"cariointe1.com","unicode_domain":"cariointe1.com","primary_domain":"cariointel.com","technique":"homoglyph_ascii","reason":"homoglyph 'l' -\u003e '1' at position 10","registered":"not_registered","severity":"LOW","has_mx":false,"has_spf":false,"web_live":false,"tls_live":false,"ct_count":0,"registrar":"rdap","first_seen":"2026-12-28 14:51 EET (UTC+2)","last_checked":"2026-12-28 14:53 EET (UTC+2)"},{"domain":"cariointei.com","unicode_domain":"cariointei.com","primary_domain":"cariointel.com","technique":"homoglyph_ascii","reason":"homoglyph 'l' -\u003e 'i' at position 10","registered":"not_registered","severity":"LOW","has_mx":false,"has_spf":false,"web_live":false,"tls_live":false,"ct_count":0,"registrar":"rdap","first_seen":"2026-12-28 14:51 EET (UTC+2)","last_checked":"2026-12-28 14:53 EET (UTC+2)"},{"domain":"cariolntel.com","unicode_domain":"cariolntel.com","primary_domain":"cariointel.com","technique":"homoglyph_ascii","reason":"homoglyph 'i' -\u003e 'l' at position 6","registered":"not_registered","severity":"LOW","has_mx":false,"has_spf":false,"web_live":false,"tls_live":false,"ct_count":0,"registrar":"rdap","first_seen":"2026-12-28 14:51 EET (UTC+2)","last_checked":"2026-12-28 14:53 EET (UTC+2)"},{"domain":"acriointel.com","unicode_domain":"acriointel.com","primary_domain":"cariointel.com","technique":"typosquat_transposition","reason":"adjacent transposition 'ca' at position 1","registered":"not_registered","severity":"LOW","has_mx":false,"has_spf":false,"web_live":false,"tls_live":false,"ct_count":0,"registrar":"rdap","first_seen":"2026-12-28 14:51 EET (UTC+2)","last_checked":"2026-12-28 14:54 EET (UTC+2)"},{"domain":"c-ariointel.com","unicode_domain":"c-ariointel.com","primary_domain":"cariointel.com","technique":"hyphenation","reason":"hyphen inserted at position 2","registered":"not_registered","severity":"LOW","has_mx":false,"has_spf":false,"web_live":false,"tls_live":false,"ct_count":0,"registrar":"rdap","first_seen":"2026-12-28 14:51 EET (UTC+2)","last_checked":"2026-12-28 14:54 EET (UTC+2)"},{"domain":"ca-riointel.com","unicode_domain":"ca-riointel.com","primary_domain":"cariointel.com","technique":"hyphenation","reason":"hyphen inserted at position 3","registered":"not_registered","severity":"LOW","has_mx":false,"has_spf":false,"web_live":false,"tls_live":false,"ct_count":0,"registrar":"rdap","first_seen":"2026-12-28 14:51 EET (UTC+2)","last_checked":"2026-12-28 14:54 EET (UTC+2)"},{"domain":"cadiointel.com","unicode_domain":"cadiointel.com","primary_domain":"cariointel.com","technique":"typosquat_keyboard","reason":"keyboard adjacency 'r' -\u003e 'd' at position 3","registered":"not_registered","severity":"LOW","has_mx":false,"has_spf":false,"web_live":false,"tls_live":false,"ct_count":0,"registrar":"rdap","first_seen":"2026-12-28 14:51 EET (UTC+2)","last_checked":"2026-12-28 14:54 EET (UTC+2)"},{"domain":"caariointel.com","unicode_domain":"caariointel.com","primary_domain":"cariointel.com","technique":"typosquat_duplication","reason":"character duplication 'a' at position 2","registered":"not_registered","severity":"LOW","has_mx":false,"has_spf":false,"web_live":false,"tls_live":false,"ct_count":0,"registrar":"rdap","first_seen":"2026-12-28 14:51 EET (UTC+2)","last_checked":"2026-12-28 14:54 EET (UTC+2)"},{"domain":"caraointel.com","unicode_domain":"caraointel.com","primary_domain":"cariointel.com","technique":"typosquat_vowel_swap","reason":"vowel swap 'i' -\u003e 'a' at position 4","registered":"not_registered","severity":"LOW","has_mx":false,"has_spf":false,"web_live":false,"tls_live":false,"ct_count":0,"registrar":"whois:whois.verisign-grs.com","first_seen":"2026-12-28 14:51 EET (UTC+2)","last_checked":"2026-12-28 14:54 EET (UTC+2)"}],"labels":{"expand":"Näytä","collapse":"Piilota","no_alerts":"Nykyisillä suodattimilla ei löytynyt hälytyksiä.","no_watchlist":"Tälle asiakkaalle ei ole vielä tallennettu jäljitelmähavaintoja.","lbl_recommended":"Suositeltu toimenpide","lbl_playbook":"Toimintaohjeviite","lbl_evidence":"Todennettu näyttö (JSON)","statuses":{"open":"Avoin","acknowledged":"Kuitattu","resolved":"Ratkaistu","false_positive":"Väärä hälytys","superseded":"Korvattu","pass":"Kunnossa","warn":"Huomio","fail":"Puute","not_audited":"Ei tarkastettu","baseline_pending":"Perustaso puuttuu — ei vielä skannattu","not_yet_scanned":"Ei vielä skannattu","verified":"Varmennettu","uninitialized":"Ei alustettu"},"cats":{"lookalike":"Jäljitelmä","leak":"Vuoto","vendor":"Toimittaja"}},"slug":"cariointel.com"}</script>
+<script>
+(function () {
+  var root = document.documentElement;
+  var dataEl = document.getElementById('cario-ops-data');
+  var payload = dataEl ? JSON.parse(dataEl.textContent || '{}') : { alerts: [], watchlist: [], labels: {} };
+  var alerts = payload.alerts || [];
+  var watchlist = payload.watchlist || [];
+  var L = payload.labels || {};
+
+  function el(tag, cls, txt) {
+    var n = document.createElement(tag);
+    if (cls) n.className = cls;
+    if (txt !== undefined && txt !== null) n.textContent = String(txt);
+    return n;
+  }
+
+  function sevClass(s) {
+    var u = String(s || '').toUpperCase();
+    if (u === 'CRITICAL') return 'pill crit';
+    if (u === 'HIGH') return 'pill high';
+    if (u === 'MEDIUM') return 'pill warn';
+    return 'pill good';
+  }
+
+  var btnTheme = document.getElementById('btn-theme');
+  var btnPrint = document.getElementById('btn-print');
+  if (btnTheme) {
+    btnTheme.addEventListener('click', function () {
+      root.setAttribute('data-theme', (root.getAttribute('data-theme') || 'dark') === 'dark' ? 'light' : 'dark');
+    });
+  }
+  if (btnPrint) {
+    btnPrint.addEventListener('click', function () { window.print(); });
+  }
+
+  var qSearch = document.getElementById('q-search');
+  var qSev = document.getElementById('q-sev');
+  var qCat = document.getElementById('q-cat');
+  var qStatus = document.getElementById('q-status');
+  var qReset = document.getElementById('q-reset');
+  var alertTbody = document.getElementById('alert-tbody');
+  var alertCount = document.getElementById('alert-count');
+  var expanded = {};
+  var currentFiltered = [];
+
+  function filterAlerts() {
+    var term = (qSearch ? qSearch.value : '').trim().toLowerCase();
+    var sev = qSev ? qSev.value : 'ALL';
+    var cat = qCat ? qCat.value : 'ALL';
+    var st = qStatus ? qStatus.value : 'ALL';
+    currentFiltered = alerts.filter(function (a) {
+      if (sev !== 'ALL' && a.severity !== sev) return false;
+      if (cat !== 'ALL' && a.category !== cat) return false;
+      if (st !== 'ALL' && a.status !== st) return false;
+      if (term) {
+        var hay = (a.subject + ' ' + a.alert_type + ' ' + a.recommended_action + ' ' + JSON.stringify(a.evidence || {})).toLowerCase();
+        if (hay.indexOf(term) === -1) return false;
+      }
+      return true;
+    });
+    renderAlerts();
+  }
+
+  function renderAlerts() {
+    if (!alertTbody) return;
+    while (alertTbody.firstChild) alertTbody.removeChild(alertTbody.firstChild);
+    if (alertCount) alertCount.textContent = String(currentFiltered.length) + ' / ' + String(alerts.length);
+    if (!currentFiltered.length) {
+      var tr = el('tr');
+      var td = el('td', 'empty', L.no_alerts || 'No alerts.');
+      td.colSpan = 8;
+      tr.appendChild(td);
+      alertTbody.appendChild(tr);
+      return;
+    }
+    currentFiltered.forEach(function (a) {
+      var tr = el('tr');
+      var tdSev = el('td');
+      tdSev.appendChild(el('span', sevClass(a.severity), a.severity));
+      tr.appendChild(tdSev);
+      var tdCat = el('td');
+      tdCat.appendChild(el('span', 'pill muted', (L.cats && L.cats[a.category]) || a.category));
+      tr.appendChild(tdCat);
+      tr.appendChild(el('td', '', a.alert_type));
+      var tdSubj = el('td');
+      tdSubj.appendChild(el('strong', '', a.subject));
+      tr.appendChild(tdSubj);
+      var tdSt = el('td');
+      tdSt.appendChild(el('span', 'pill ' + (a.status === 'open' ? 'warn' : 'muted'), (L.statuses && L.statuses[a.status]) || a.status));
+      tr.appendChild(tdSt);
+      tr.appendChild(el('td', '', a.created_at));
+      var tdSla = el('td');
+      if (a.sla_breached) {
+        tdSla.appendChild(el('span', 'pill crit', 'SLA BREACHED'));
+      } else if (a.sla_due_at) {
+        tdSla.appendChild(el('span', 'pill muted', a.sla_due_at));
+      } else {
+        tdSla.textContent = '—';
+      }
+      tr.appendChild(tdSla);
+      var tdAct = el('td');
+      var isOpen = Boolean(expanded[a.uid]);
+      var btn = el('button', 'btn', isOpen ? (L.collapse || 'Hide') : (L.expand || 'Inspect'));
+      btn.type = 'button';
+      btn.addEventListener('click', function () {
+        expanded[a.uid] = !expanded[a.uid];
+        renderAlerts();
+      });
+      tdAct.appendChild(btn);
+      tr.appendChild(tdAct);
+      alertTbody.appendChild(tr);
+
+      if (isOpen) {
+        var dtr = el('tr');
+        var dtd = el('td');
+        dtd.colSpan = 8;
+        var box = el('div', 'drawer');
+        box.appendChild(el('strong', '', (L.lbl_recommended || 'Recommended Action') + ': '));
+        box.appendChild(el('span', '', a.recommended_action || '—'));
+        box.appendChild(el('br'));
+        box.appendChild(el('strong', '', (L.lbl_playbook || 'Playbook') + ': '));
+        box.appendChild(el('code', '', a.playbook_ref || '—'));
+        var evLbl = el('div', '', L.lbl_evidence || 'Evidence (JSON)');
+        evLbl.style.marginTop = '8px';
+        evLbl.style.fontWeight = '700';
+        box.appendChild(evLbl);
+        box.appendChild(el('pre', '', JSON.stringify(a.evidence || {}, null, 2)));
+        dtd.appendChild(box);
+        dtr.appendChild(dtd);
+        alertTbody.appendChild(dtr);
+      }
+    });
+  }
+
+  function downloadBlob(filename, mime, content) {
+    var blob = new Blob([content], { type: mime });
+    var url = URL.createObjectURL(blob);
+    var a = document.createElement('a');
+    a.href = url;
+    a.download = filename;
+    document.body.appendChild(a);
+    a.click();
+    document.body.removeChild(a);
+    setTimeout(function () { URL.revokeObjectURL(url); }, 1000);
+  }
+
+  function csvCell(v) {
+    var s = String(v === undefined || v === null ? '' : v);
+    if (s.indexOf('"') !== -1 || s.indexOf(',') !== -1 || s.indexOf('\n') !== -1) {
+      return '"' + s.replace(/"/g, '""') + '"';
+    }
+    return s;
+  }
+
+  var btnCsv = document.getElementById('btn-csv');
+  var btnJson = document.getElementById('btn-json');
+  if (btnCsv) {
+    btnCsv.addEventListener('click', function () {
+      var cols = ['uid', 'severity', 'category', 'alert_type', 'subject', 'status', 'created_at', 'playbook_ref', 'recommended_action'];
+      var lines = [cols.join(',')];
+      currentFiltered.forEach(function (a) {
+        lines.push(cols.map(function (k) { return csvCell(a[k]); }).join(','));
+      });
+      downloadBlob((payload.slug || 'cario') + '_alerts.csv', 'text/csv;charset=utf-8', lines.join('\n'));
+    });
+  }
+  if (btnJson) {
+    btnJson.addEventListener('click', function () {
+      downloadBlob((payload.slug || 'cario') + '_alerts.json', 'application/json;charset=utf-8', JSON.stringify(currentFiltered, null, 2));
+    });
+  }
+
+  if (qSearch) qSearch.addEventListener('input', filterAlerts);
+  if (qSev) qSev.addEventListener('change', filterAlerts);
+  if (qCat) qCat.addEventListener('change', filterAlerts);
+  if (qStatus) qStatus.addEventListener('change', filterAlerts);
+  if (qReset) {
+    qReset.addEventListener('click', function () {
+      if (qSearch) qSearch.value = '';
+      if (qSev) qSev.value = 'ALL';
+      if (qCat) qCat.value = 'ALL';
+      if (qStatus) qStatus.value = 'ALL';
+      filterAlerts();
+    });
+  }
+
+  var wlSearch = document.getElementById('wl-search');
+  var wlRegOnly = document.getElementById('wl-reg');
+  var wlTbody = document.getElementById('wl-tbody');
+  var wlCount = document.getElementById('wl-count');
+
+  function renderWatchlist() {
+    if (!wlTbody) return;
+    var term = (wlSearch ? wlSearch.value : '').trim().toLowerCase();
+    var regOnly = wlRegOnly ? wlRegOnly.checked : false;
+    var rows = watchlist.filter(function (w) {
+      if (regOnly && w.registered !== 'registered') return false;
+      if (term) {
+        var hay = (w.domain + ' ' + w.unicode_domain + ' ' + w.technique + ' ' + w.registrar).toLowerCase();
+        if (hay.indexOf(term) === -1) return false;
+      }
+      return true;
+    });
+    while (wlTbody.firstChild) wlTbody.removeChild(wlTbody.firstChild);
+    if (wlCount) wlCount.textContent = String(rows.length) + ' / ' + String(watchlist.length);
+    if (!rows.length) {
+      var tr = el('tr');
+      var td = el('td', 'empty', L.no_watchlist || 'No watchlist entries.');
+      td.colSpan = 7;
+      tr.appendChild(td);
+      wlTbody.appendChild(tr);
+      return;
+    }
+    rows.forEach(function (w) {
+      var tr = el('tr');
+      var tdDom = el('td');
+      tdDom.appendChild(el('strong', '', w.unicode_domain || w.domain));
+      if (w.unicode_domain && w.unicode_domain !== w.domain) {
+        tdDom.appendChild(el('div', 'kpi-foot', w.domain));
+      }
+      tr.appendChild(tdDom);
+      tr.appendChild(el('td', '', w.technique));
+      var tdReg = el('td');
+      tdReg.appendChild(el('span', 'pill ' + (w.registered === 'registered' ? 'high' : 'muted'), w.registered));
+      tr.appendChild(tdReg);
+      var tdSig = el('td');
+      tdSig.appendChild(el('span', 'sig-pill' + (w.has_mx ? ' on' : ''), 'MX'));
+      tdSig.appendChild(el('span', 'sig-pill' + (w.has_spf ? ' info' : ''), 'SPF'));
+      tdSig.appendChild(el('span', 'sig-pill' + (w.web_live ? ' on' : ''), 'WEB'));
+      tdSig.appendChild(el('span', 'sig-pill' + (w.tls_live ? ' on' : ''), 'TLS'));
+      tdSig.appendChild(el('span', 'sig-pill' + (w.ct_count > 0 ? ' on' : ''), 'CT:' + String(w.ct_count || 0)));
+      tr.appendChild(tdSig);
+      tr.appendChild(el('td', '', w.registrar || '—'));
+      tr.appendChild(el('td', '', (w.first_seen || '—') + ' / ' + (w.last_checked || '—')));
+      var tdSev = el('td');
+      tdSev.appendChild(el('span', sevClass(w.severity), w.severity));
+      tr.appendChild(tdSev);
+      wlTbody.appendChild(tr);
+    });
+  }
+
+  if (wlSearch) wlSearch.addEventListener('input', renderWatchlist);
+  if (wlRegOnly) wlRegOnly.addEventListener('change', renderWatchlist);
+
+  filterAlerts();
+  renderWatchlist();
+})();
+</script>
+</body>
+</html>

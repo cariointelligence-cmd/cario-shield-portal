@@ -1,0 +1,48 @@
+name: Deploy CARIO Shield Portal to GitHub Pages
+
+on:
+  push:
+    branches: ["main"]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: "pages"
+  cancel-in-progress: true
+
+jobs:
+  deploy:
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+      - name: Assemble static site and decode PDF deliverables
+        run: |
+          mkdir -p _site/docs
+          cp index.html board.html ops.html operator.html .nojekyll _site/
+          if [ -d docs_b64 ]; then
+            for f in docs_b64/*.pdf.b64; do
+              [ -f "$f" ] || continue
+              base="$(basename "$f" .b64)"
+              base64 -d "$f" > "_site/docs/$base"
+            done
+          fi
+          ls -la _site _site/docs
+      - name: Setup Pages
+        uses: actions/configure-pages@v5
+        with:
+          enablement: true
+      - name: Upload artifact
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: "_site"
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4

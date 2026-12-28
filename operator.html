@@ -1,0 +1,322 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src data:; font-src data:;"/>
+<title>CARIO Shield — Operator Multi-Client Fleet Console</title>
+<style>
+:root {
+  --bg: #0b1120; --surface: #111827; --surface-2: #1e293b; --border: #263449;
+  --text: #f1f5f9; --muted: #94a3b8; --accent: #38bdf8; --accent-2: #818cf8;
+  --good: #22c55e; --warn: #f59e0b; --high: #f97316; --crit: #ef4444;
+  --shadow: 0 6px 24px rgba(0,0,0,0.35);
+}
+[data-theme="light"] {
+  --bg: #f4f6fa; --surface: #ffffff; --surface-2: #f8fafc; --border: #dde3ee;
+  --text: #0f172a; --muted: #475569; --accent: #0284c7; --accent-2: #4f46e5;
+  --good: #15803d; --warn: #b45309; --high: #c2410c; --crit: #b91c1c;
+  --shadow: 0 2px 12px rgba(15,23,42,0.07);
+}
+* { box-sizing: border-box; }
+body { margin: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, "Helvetica Neue", Arial, sans-serif; background: var(--bg); color: var(--text); line-height: 1.5; font-size: 14px; }
+.wrap { max-width: 1360px; margin: 0 auto; padding: 20px 24px 48px; }
+header.topbar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px; padding: 18px 22px; margin-bottom: 22px; background: linear-gradient(135deg, var(--surface) 0%, var(--surface-2) 100%); border: 1px solid var(--border); border-radius: 14px; box-shadow: var(--shadow); }
+.brand { display: flex; align-items: center; gap: 14px; }
+.brand-mark { width: 42px; height: 42px; border-radius: 10px; background: linear-gradient(135deg, var(--accent), var(--accent-2)); display: grid; place-items: center; font-weight: 800; color: #fff; font-size: 16px; letter-spacing: 0.5px; flex-shrink: 0; }
+.brand h1 { margin: 0; font-size: 19px; font-weight: 700; letter-spacing: -0.01em; }
+.brand .sub { font-size: 12.5px; color: var(--muted); margin-top: 2px; }
+.meta-pills { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 6px; }
+.pill { display: inline-flex; align-items: center; gap: 6px; padding: 3px 10px; border-radius: 999px; font-size: 11.5px; font-weight: 600; background: var(--surface-2); border: 1px solid var(--border); color: var(--text); }
+.pill.tier { border-color: var(--accent); color: var(--accent); }
+.pill.crit { background: rgba(239,68,68,0.14); border-color: var(--crit); color: var(--crit); }
+.pill.high { background: rgba(249,115,22,0.14); border-color: var(--high); color: var(--high); }
+.pill.med, .pill.warn { background: rgba(245,158,11,0.14); border-color: var(--warn); color: var(--warn); }
+.pill.low, .pill.good, .pill.pass { background: rgba(34,197,94,0.14); border-color: var(--good); color: var(--good); }
+.pill.muted { color: var(--muted); }
+.toolbar { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+.btn { display: inline-flex; align-items: center; gap: 6px; padding: 8px 13px; border-radius: 8px; font-size: 12.5px; font-weight: 600; border: 1px solid var(--border); background: var(--surface); color: var(--text); cursor: pointer; text-decoration: none; transition: border-color 0.15s, background 0.15s; }
+.btn:hover { border-color: var(--accent); background: var(--surface-2); }
+.btn.primary { background: var(--accent); color: #06121f; border-color: var(--accent); }
+.grid { display: grid; gap: 18px; }
+.grid-kpi { grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); margin-bottom: 20px; }
+.grid-2 { grid-template-columns: repeat(auto-fit, minmax(460px, 1fr)); margin-bottom: 20px; }
+.card { background: var(--surface); border: 1px solid var(--border); border-radius: 14px; padding: 18px 20px; box-shadow: var(--shadow); }
+.card h2 { margin: 0 0 4px; font-size: 15.5px; font-weight: 700; }
+.card .card-sub { margin: 0 0 14px; font-size: 12.5px; color: var(--muted); }
+.kpi-card { display: flex; flex-direction: column; justify-content: space-between; min-height: 118px; }
+.kpi-lbl { font-size: 12px; font-weight: 600; color: var(--muted); text-transform: uppercase; letter-spacing: 0.04em; }
+.kpi-val { font-size: 28px; font-weight: 800; margin: 6px 0 4px; letter-spacing: -0.02em; }
+.kpi-foot { font-size: 12px; color: var(--muted); }
+.gauge-row { display: flex; align-items: center; gap: 14px; }
+.priority-item { border-left: 4px solid var(--accent); background: var(--surface-2); padding: 12px 14px; border-radius: 8px; margin-bottom: 10px; }
+.priority-item.CRITICAL { border-left-color: var(--crit); }
+.priority-item.HIGH { border-left-color: var(--high); }
+.priority-item.MEDIUM { border-left-color: var(--warn); }
+.priority-item h3 { margin: 0 0 4px; font-size: 14px; }
+.priority-item p { margin: 0; font-size: 12.5px; color: var(--muted); }
+.check-list { list-style: none; padding: 0; margin: 0; }
+.check-list li { display: flex; justify-content: space-between; align-items: center; gap: 10px; padding: 9px 0; border-bottom: 1px solid var(--border); font-size: 13px; }
+.check-list li:last-child { border-bottom: none; }
+.filters { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 14px; align-items: center; }
+.filters input, .filters select { padding: 8px 11px; border-radius: 8px; border: 1px solid var(--border); background: var(--surface-2); color: var(--text); font-size: 13px; }
+.filters input[type="search"] { min-width: 240px; flex: 1; }
+.table-wrap { overflow-x: auto; }
+table { width: 100%; border-collapse: collapse; font-size: 13px; }
+th, td { text-align: left; padding: 10px 11px; border-bottom: 1px solid var(--border); vertical-align: top; }
+th { font-size: 11.5px; text-transform: uppercase; letter-spacing: 0.04em; color: var(--muted); font-weight: 700; white-space: nowrap; }
+tr:hover td { background: rgba(56,189,248,0.04); }
+.drawer { background: var(--surface-2); border: 1px solid var(--border); border-radius: 8px; padding: 12px 14px; margin: 6px 0; }
+.drawer pre, pre.codebox { background: var(--bg); border: 1px solid var(--border); border-radius: 8px; padding: 10px 12px; overflow-x: auto; font-size: 12px; line-height: 1.45; color: var(--text); margin: 8px 0 0; white-space: pre-wrap; word-break: break-word; }
+.sig-pill { display: inline-block; padding: 2px 6px; border-radius: 5px; font-size: 10.5px; font-weight: 700; margin-right: 4px; background: var(--surface-2); border: 1px solid var(--border); color: var(--muted); }
+.sig-pill.on { background: rgba(239,68,68,0.16); border-color: var(--crit); color: var(--crit); }
+.sig-pill.info { background: rgba(56,189,248,0.14); border-color: var(--accent); color: var(--accent); }
+.empty { padding: 22px; text-align: center; color: var(--muted); font-style: italic; background: var(--surface-2); border-radius: 10px; }
+footer.foot { margin-top: 28px; padding-top: 14px; border-top: 1px solid var(--border); font-size: 12px; color: var(--muted); display: flex; flex-wrap: wrap; justify-content: space-between; gap: 10px; }
+.sortable { cursor: pointer; user-select: none; }
+.sortable:hover { color: var(--accent); }
+@media (max-width: 720px) { .grid-2 { grid-template-columns: 1fr; } .wrap { padding: 12px; } }
+@media print { :root, [data-theme="dark"], [data-theme="light"] { --bg: #ffffff; --surface: #ffffff; --surface-2: #f8fafc; --border: #cbd5e1; --text: #0f172a; --muted: #475569; --shadow: none; } .no-print, .toolbar, .filters { display: none !important; } body { font-size: 11.5px; } .card { break-inside: avoid; box-shadow: none; margin-bottom: 12px; } }
+
+/* CARIO Shield Portal Top Navigation */
+.cs-portal-nav {
+  position: sticky;
+  top: 0;
+  z-index: 999;
+  background: var(--surface, #111827);
+  border-bottom: 1px solid var(--border, #263449);
+  padding: 10px 20px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  flex-wrap: wrap;
+}
+.cs-portal-nav-brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-weight: 700;
+  font-size: 14px;
+  color: var(--text, #f1f5f9);
+  text-decoration: none;
+}
+.cs-portal-nav-mark {
+  width: 28px;
+  height: 28px;
+  border-radius: 7px;
+  background: linear-gradient(135deg, #0284c7, #4f46e5);
+  color: #ffffff;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 800;
+  font-size: 12px;
+  letter-spacing: 0.5px;
+}
+.cs-portal-nav-links {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+.cs-portal-nav-links a {
+  color: var(--muted, #94a3b8);
+  text-decoration: none;
+  font-size: 13px;
+  font-weight: 600;
+  padding: 6px 12px;
+  border-radius: 8px;
+  border: 1px solid transparent;
+  transition: background 0.15s, color 0.15s, border-color 0.15s;
+}
+.cs-portal-nav-links a:hover {
+  color: var(--text, #f1f5f9);
+  background: var(--surface-2, #1e293b);
+}
+.cs-portal-nav-links a.active {
+  color: var(--accent, #38bdf8);
+  background: var(--surface-2, #1e293b);
+  border-color: var(--border, #263449);
+}
+@media print {
+  .cs-portal-nav { display: none !important; }
+}
+
+</style>
+</head>
+<body>
+<nav class="cs-portal-nav" aria-label="CARIO Shield -navigaatio"><a class="cs-portal-nav-brand" href="./"><span class="cs-portal-nav-mark">CS</span><span>CARIO Shield · CARIO Intelligence Oy</span></a><div class="cs-portal-nav-links"><a href="./">Etusivu</a><a href="board.html">Hallitusnäkymä</a><a href="ops.html">Operaationäkymä</a><a href="operator.html" class="active">Operaattorikonsoli</a></div></nav>
+
+<div class="wrap">
+<header class="topbar"><div class="brand"><div class="brand-mark">CS</div><div><h1>CARIO Shield — Operator Fleet Console</h1><div class="sub">Unified Multi-Client AI BEC Defense Telemetry for CARIO Shield Agent &amp; Leadership</div><div class="meta-pills"><span class="pill tier">Fleet Bundles: 16</span><span class="pill muted">Starter: 5 · Professional: 5 · Advanced: 6</span></div></div></div><div class="toolbar no-print"><button type="button" class="btn" id="btn-theme">Light / Dark</button><button type="button" class="btn primary" id="btn-print">Print / Save PDF</button></div></header>
+<section class="grid grid-kpi"><div class="card kpi-card"><div class="kpi-lbl">Active Client Bundles</div><div class="kpi-val">16</div><div class="kpi-foot">Adv 6 · Pro 5 · Starter 5</div></div><div class="card kpi-card"><div class="kpi-lbl">Fleet Open Critical / High</div><div class="kpi-val"><span class="pill crit" style="font-size:22px;padding:4px 14px">21</span></div><div class="kpi-foot">Across all monitored bundles</div></div><div class="card kpi-card"><div class="kpi-lbl">Avg Defense Readiness</div><div class="kpi-val">65%</div><div class="kpi-foot">5-pillar weighted fleet average</div></div><div class="card kpi-card"><div class="kpi-lbl">Registered Lookalikes</div><div class="kpi-val">10</div><div class="kpi-foot">Active watchlist detections</div></div><div class="card kpi-card"><div class="kpi-lbl">Daemon Health &amp; Peak RAM</div><div class="kpi-val" style="font-size:22px">100.9 MB</div><div class="kpi-foot">Runs: 4 · Webhooks OK: 100.0%</div></div></section>
+<section class="card" style="margin-bottom:20px"><h2>Client Fleet Matrix <span class="pill muted" id="fleet-count">0</span></h2><p class="card-sub">Click column headers to sort. Open any client's localized Board or SecOps dashboard directly.</p><div class="filters no-print"><input type="search" id="f-search" placeholder="Search company, domain, bundle, country..."/><select id="f-tier" aria-label="Tier"><option value="ALL">Tier: All</option><option value="advanced">Advanced / Agent Defense</option><option value="professional">Professional / Guard</option><option value="starter">Starter / Shield</option></select><select id="f-lang" aria-label="Language"><option value="ALL">Language: All</option><option value="pl">PL (Polski)</option><option value="fi">FI (Suomi)</option><option value="ro">RO (Română)</option><option value="bs">BS (Bosanski)</option><option value="en">EN (English)</option></select></div><div class="table-wrap"><table><thead><tr><th class="sortable" data-sort="company">Company</th><th class="sortable" data-sort="primary_domain">Primary Domain</th><th class="sortable" data-sort="package">Tier</th><th class="sortable" data-sort="language">Country / Lang</th><th class="sortable" data-sort="risk_score">Risk / Readiness</th><th class="sortable" data-sort="open_critical">Open C / H</th><th class="sortable" data-sort="email_grade">Email Grade</th><th>Last Scan</th><th>Dashboards</th></tr></thead><tbody id="fleet-tbody"></tbody></table></div></section>
+<section class="grid grid-2"><div class="card"><h2>Cross-Client Priority Triage Feed</h2><p class="card-sub">Top open CRITICAL and HIGH alerts across all monitored clients.</p><div class="table-wrap"><table><thead><tr><th>Severity</th><th>Client</th><th>Category</th><th>Alert Type</th><th>Subject</th><th>Action</th></tr></thead><tbody id="triage-tbody"></tbody></table></div></div><div class="card"><h2>Real-World Benchmark &amp; Operations Telemetry</h2><p class="card-sub">Verified runtime, memory footprint, webhook reliability, and threat-intel freshness.</p><ul class="check-list"><li><span>Total Autonomous Daemon Runs</span><strong>4</strong></li><li><span>Last Daemon Run</span><strong>2026-12-28 14:53 EET (UTC+2)</strong></li><li><span>Average Run Duration</span><strong>133.1 s</strong></li><li><span>Observed Peak RSS (limit 200 MB)</span><strong>100.9 MB</strong></li><li><span>Webhook Delivery Success</span><strong>36 / 36 (100.0%)</strong></li><li><span>Threat Intelligence Cache Freshness</span><strong>2026-12-28 14:42 EET (UTC+2)</strong></li></ul></div></section>
+<footer class="foot"><span>CARIO Shield Operator Fleet Console — 100% self-contained offline HTML. Zero external CDNs, zero leaked credentials.</span><span>2026-12-28 15:02 EET (UTC+2)</span></footer>
+</div>
+<script id="cario-fleet-data" type="application/json">{"generated_at":"2026-12-28 15:02 EET (UTC+2)","kpis":{"total_clients":16,"tiers":{"starter":5,"professional":5,"advanced":6},"open_crit_high":21,"avg_defense_score":65,"total_registered_lookalikes":10},"telemetry":{"daemon_runs":4,"last_run_at":"2026-12-28 14:53 EET (UTC+2)","avg_scan_s":133.1,"max_rss_mb":100.9,"webhooks_total":36,"webhooks_ok":36,"webhook_success_pct":100.0,"threat_intel_updated":"2026-12-28 14:42 EET (UTC+2)"},"clients":[{"dir_name":"adv-cario-intelligence-oy","company":"CARIO Intelligence Oy","primary_domain":"cariointel.com","package":"advanced","language":"fi","country":"FI","risk_score":59,"defense_score":41,"risk_band":"elevated","email_grade":"F","open_critical":5,"open_high":3,"open_total":18,"watchlist_registered":2,"last_scan":"2026-12-28 14:56 EET (UTC+2)","board_href":"board.html","ops_href":"ops.html"},{"dir_name":"adv-test-bs-gs-tmt","company":"GS-TMT d.o.o. Travnik","primary_domain":"gs-tmt.com","package":"advanced","language":"bs","country":"BA","risk_score":24,"defense_score":76,"risk_band":"low","email_grade":"D","open_critical":1,"open_high":0,"open_total":9,"watchlist_registered":0,"last_scan":"2026-12-28 13:43 EET (UTC+2)","board_href":"adv-test-bs-gs-tmt/dashboards/board_dashboard.html","ops_href":"adv-test-bs-gs-tmt/dashboards/ops_dashboard.html"},{"dir_name":"adv-test-en-konecranes","company":"Konecranes Oyj","primary_domain":"konecranes.com","package":"advanced","language":"en","country":"FI","risk_score":28,"defense_score":72,"risk_band":"moderate","email_grade":"C","open_critical":1,"open_high":0,"open_total":9,"watchlist_registered":0,"last_scan":"2026-12-28 13:40 EET (UTC+2)","board_href":"adv-test-en-konecranes/dashboards/board_dashboard.html","ops_href":"adv-test-en-konecranes/dashboards/ops_dashboard.html"},{"dir_name":"adv-test-fi-konecranes","company":"Konecranes Oyj","primary_domain":"konecranes.com","package":"advanced","language":"fi","country":"FI","risk_score":45,"defense_score":55,"risk_band":"moderate","email_grade":"C","open_critical":5,"open_high":0,"open_total":12,"watchlist_registered":2,"last_scan":"2026-12-28 14:07 EET (UTC+2)","board_href":"adv-test-fi-konecranes/dashboards/board_dashboard.html","ops_href":"adv-test-fi-konecranes/dashboards/ops_dashboard.html"},{"dir_name":"adv-test-pl-press-glass","company":"PRESS GLASS HOLDING S.A.","primary_domain":"pressglass.com","package":"advanced","language":"pl","country":"PL","risk_score":27,"defense_score":73,"risk_band":"moderate","email_grade":"D","open_critical":0,"open_high":1,"open_total":8,"watchlist_registered":0,"last_scan":"2026-12-28 13:45 EET (UTC+2)","board_href":"adv-test-pl-press-glass/dashboards/board_dashboard.html","ops_href":"adv-test-pl-press-glass/dashboards/ops_dashboard.html"},{"dir_name":"adv-test-ro-teraplast","company":"TeraPlast S.A.","primary_domain":"teraplast.ro","package":"advanced","language":"ro","country":"RO","risk_score":42,"defense_score":58,"risk_band":"moderate","email_grade":"C","open_critical":4,"open_high":1,"open_total":15,"watchlist_registered":6,"last_scan":"2026-12-28 13:46 EET (UTC+2)","board_href":"adv-test-ro-teraplast/dashboards/board_dashboard.html","ops_href":"adv-test-ro-teraplast/dashboards/ops_dashboard.html"},{"dir_name":"pro-test-bs-gs-tmt","company":"GS-TMT d.o.o. Travnik","primary_domain":"gs-tmt.com","package":"professional","language":"bs","country":"BA","risk_score":32,"defense_score":68,"risk_band":"moderate","email_grade":"D","open_critical":0,"open_high":0,"open_total":0,"watchlist_registered":0,"last_scan":"Not yet scanned","board_href":null,"ops_href":null},{"dir_name":"pro-test-en-konecranes","company":"Konecranes Oyj","primary_domain":"konecranes.com","package":"professional","language":"en","country":"FI","risk_score":26,"defense_score":74,"risk_band":"moderate","email_grade":"C","open_critical":0,"open_high":0,"open_total":0,"watchlist_registered":0,"last_scan":"Not yet scanned","board_href":null,"ops_href":null},{"dir_name":"pro-test-fi-konecranes","company":"Konecranes Oyj","primary_domain":"konecranes.com","package":"professional","language":"fi","country":"FI","risk_score":26,"defense_score":74,"risk_band":"moderate","email_grade":"C","open_critical":0,"open_high":0,"open_total":0,"watchlist_registered":0,"last_scan":"Not yet scanned","board_href":null,"ops_href":null},{"dir_name":"pro-test-pl-press-glass","company":"PRESS GLASS HOLDING S.A.","primary_domain":"pressglass.com","package":"professional","language":"pl","country":"PL","risk_score":41,"defense_score":59,"risk_band":"moderate","email_grade":"D","open_critical":0,"open_high":0,"open_total":0,"watchlist_registered":0,"last_scan":"Not yet scanned","board_href":null,"ops_href":null},{"dir_name":"pro-test-ro-teraplast","company":"TeraPlast S.A.","primary_domain":"teraplast.ro","package":"professional","language":"ro","country":"RO","risk_score":29,"defense_score":71,"risk_band":"moderate","email_grade":"C","open_critical":0,"open_high":0,"open_total":0,"watchlist_registered":0,"last_scan":"Not yet scanned","board_href":null,"ops_href":null},{"dir_name":"test-bs-gs-tmt","company":"GS-TMT d.o.o. Travnik","primary_domain":"gs-tmt.com","package":"starter","language":"bs","country":"BA","risk_score":37,"defense_score":63,"risk_band":"moderate","email_grade":"D","open_critical":0,"open_high":0,"open_total":0,"watchlist_registered":0,"last_scan":"Not yet scanned","board_href":null,"ops_href":null},{"dir_name":"test-en-konecranes","company":"Konecranes Oyj","primary_domain":"konecranes.com","package":"starter","language":"en","country":"FI","risk_score":31,"defense_score":69,"risk_band":"moderate","email_grade":"C","open_critical":0,"open_high":0,"open_total":0,"watchlist_registered":0,"last_scan":"Not yet scanned","board_href":null,"ops_href":null},{"dir_name":"test-fi-konecranes","company":"Konecranes Oyj","primary_domain":"konecranes.com","package":"starter","language":"fi","country":"FI","risk_score":31,"defense_score":69,"risk_band":"moderate","email_grade":"C","open_critical":0,"open_high":0,"open_total":0,"watchlist_registered":0,"last_scan":"Not yet scanned","board_href":null,"ops_href":null},{"dir_name":"test-pl-press-glass","company":"PRESS GLASS HOLDING S.A.","primary_domain":"pressglass.com","package":"starter","language":"pl","country":"PL","risk_score":46,"defense_score":54,"risk_band":"moderate","email_grade":"D","open_critical":0,"open_high":0,"open_total":0,"watchlist_registered":0,"last_scan":"Not yet scanned","board_href":null,"ops_href":null},{"dir_name":"test-ro-teraplast","company":"TeraPlast S.A.","primary_domain":"teraplast.ro","package":"starter","language":"ro","country":"RO","risk_score":34,"defense_score":66,"risk_band":"moderate","email_grade":"C","open_critical":0,"open_high":0,"open_total":0,"watchlist_registered":0,"last_scan":"Not yet scanned","board_href":null,"ops_href":null}],"triage_feed":[{"client_dir":"adv-test-ro-teraplast","company":"TeraPlast S.A.","package":"advanced","severity":"CRITICAL","category":"lookalike","alert_type":"NEW_REGISTERED_LOOKALIKE","subject":"teraplast.co","created_at":"2026-12-28 12:34 EET (UTC+2)","created_at_raw":"2026-12-28T10:34:04Z","ops_href":"adv-test-ro-teraplast/dashboards/ops_dashboard.html"},{"client_dir":"adv-test-ro-teraplast","company":"TeraPlast S.A.","package":"advanced","severity":"CRITICAL","category":"lookalike","alert_type":"NEW_REGISTERED_LOOKALIKE","subject":"teraplast.pl","created_at":"2026-12-28 12:34 EET (UTC+2)","created_at_raw":"2026-12-28T10:34:04Z","ops_href":"adv-test-ro-teraplast/dashboards/ops_dashboard.html"},{"client_dir":"adv-test-ro-teraplast","company":"TeraPlast S.A.","package":"advanced","severity":"CRITICAL","category":"lookalike","alert_type":"NEW_REGISTERED_LOOKALIKE","subject":"teraplast.com","created_at":"2026-12-28 12:34 EET (UTC+2)","created_at_raw":"2026-12-28T10:34:04Z","ops_href":"adv-test-ro-teraplast/dashboards/ops_dashboard.html"},{"client_dir":"adv-test-ro-teraplast","company":"TeraPlast S.A.","package":"advanced","severity":"CRITICAL","category":"leak","alert_type":"LEAK_EXPOSURE_DETECTED","subject":"teraplast.ro","created_at":"2026-12-28 13:20 EET (UTC+2)","created_at_raw":"2026-12-28T11:20:11Z","ops_href":"adv-test-ro-teraplast/dashboards/ops_dashboard.html"},{"client_dir":"adv-test-en-konecranes","company":"Konecranes Oyj","package":"advanced","severity":"CRITICAL","category":"leak","alert_type":"LEAK_EXPOSURE_DETECTED","subject":"konecranes.com","created_at":"2026-12-28 13:21 EET (UTC+2)","created_at_raw":"2026-12-28T11:21:58Z","ops_href":"adv-test-en-konecranes/dashboards/ops_dashboard.html"},{"client_dir":"adv-test-bs-gs-tmt","company":"GS-TMT d.o.o. Travnik","package":"advanced","severity":"CRITICAL","category":"leak","alert_type":"LEAK_EXPOSURE_DETECTED","subject":"gs-tmt.com","created_at":"2026-12-28 13:22 EET (UTC+2)","created_at_raw":"2026-12-28T11:22:03Z","ops_href":"adv-test-bs-gs-tmt/dashboards/ops_dashboard.html"},{"client_dir":"adv-test-fi-konecranes","company":"Konecranes Oyj","package":"advanced","severity":"CRITICAL","category":"lookalike","alert_type":"NEW_REGISTERED_LOOKALIKE","subject":"konecranes.fi","created_at":"2026-12-28 13:56 EET (UTC+2)","created_at_raw":"2026-12-28T11:56:40Z","ops_href":"adv-test-fi-konecranes/dashboards/ops_dashboard.html"},{"client_dir":"adv-test-fi-konecranes","company":"Konecranes Oyj","package":"advanced","severity":"CRITICAL","category":"lookalike","alert_type":"NEW_REGISTERED_LOOKALIKE","subject":"konecranes.eu","created_at":"2026-12-28 13:56 EET (UTC+2)","created_at_raw":"2026-12-28T11:56:40Z","ops_href":"adv-test-fi-konecranes/dashboards/ops_dashboard.html"},{"client_dir":"adv-test-fi-konecranes","company":"Konecranes Oyj","package":"advanced","severity":"CRITICAL","category":"leak","alert_type":"LEAK_EXPOSURE_DETECTED","subject":"konecranes.com","created_at":"2026-12-28 13:59 EET (UTC+2)","created_at_raw":"2026-12-28T11:59:51Z","ops_href":"adv-test-fi-konecranes/dashboards/ops_dashboard.html"},{"client_dir":"adv-test-fi-konecranes","company":"Konecranes Oyj","package":"advanced","severity":"CRITICAL","category":"lookalike","alert_type":"NEW_CT_CERTIFICATE","subject":"konecranes.fi","created_at":"2026-12-28 14:04 EET (UTC+2)","created_at_raw":"2026-12-28T12:04:03Z","ops_href":"adv-test-fi-konecranes/dashboards/ops_dashboard.html"},{"client_dir":"adv-test-fi-konecranes","company":"Konecranes Oyj","package":"advanced","severity":"CRITICAL","category":"lookalike","alert_type":"NEW_CT_CERTIFICATE","subject":"konecranes.eu","created_at":"2026-12-28 14:04 EET (UTC+2)","created_at_raw":"2026-12-28T12:04:03Z","ops_href":"adv-test-fi-konecranes/dashboards/ops_dashboard.html"},{"client_dir":"adv-cario-intelligence-oy","company":"CARIO Intelligence Oy","package":"advanced","severity":"CRITICAL","category":"lookalike","alert_type":"NEW_REGISTERED_LOOKALIKE","subject":"caiointel.com","created_at":"2026-12-28 14:51 EET (UTC+2)","created_at_raw":"2026-12-28T12:51:48Z","ops_href":"ops.html"},{"client_dir":"adv-cario-intelligence-oy","company":"CARIO Intelligence Oy","package":"advanced","severity":"CRITICAL","category":"lookalike","alert_type":"NEW_REGISTERED_LOOKALIKE","subject":"ariointel.com","created_at":"2026-12-28 14:51 EET (UTC+2)","created_at_raw":"2026-12-28T12:51:48Z","ops_href":"ops.html"},{"client_dir":"adv-cario-intelligence-oy","company":"CARIO Intelligence Oy","package":"advanced","severity":"CRITICAL","category":"vendor","alert_type":"VENDOR_ACTIVE_LOOKALIKE","subject":"vercel.net","created_at":"2026-12-28 14:52 EET (UTC+2)","created_at_raw":"2026-12-28T12:52:31Z","ops_href":"ops.html"},{"client_dir":"adv-cario-intelligence-oy","company":"CARIO Intelligence Oy","package":"advanced","severity":"CRITICAL","category":"vendor","alert_type":"VENDOR_ACTIVE_LOOKALIKE","subject":"vercel.eu","created_at":"2026-12-28 14:52 EET (UTC+2)","created_at_raw":"2026-12-28T12:52:31Z","ops_href":"ops.html"},{"client_dir":"adv-cario-intelligence-oy","company":"CARIO Intelligence Oy","package":"advanced","severity":"CRITICAL","category":"vendor","alert_type":"VENDOR_ACTIVE_LOOKALIKE","subject":"resen.com","created_at":"2026-12-28 14:53 EET (UTC+2)","created_at_raw":"2026-12-28T12:53:17Z","ops_href":"ops.html"},{"client_dir":"adv-test-ro-teraplast","company":"TeraPlast S.A.","package":"advanced","severity":"HIGH","category":"lookalike","alert_type":"NEW_REGISTERED_LOOKALIKE","subject":"teraplast.de","created_at":"2026-12-28 12:35 EET (UTC+2)","created_at_raw":"2026-12-28T10:35:18Z","ops_href":"adv-test-ro-teraplast/dashboards/ops_dashboard.html"},{"client_dir":"adv-test-pl-press-glass","company":"PRESS GLASS HOLDING S.A.","package":"advanced","severity":"HIGH","category":"leak","alert_type":"LEAK_EXPOSURE_DETECTED","subject":"pressglass.com","created_at":"2026-12-28 13:21 EET (UTC+2)","created_at_raw":"2026-12-28T11:21:56Z","ops_href":"adv-test-pl-press-glass/dashboards/ops_dashboard.html"},{"client_dir":"adv-cario-intelligence-oy","company":"CARIO Intelligence Oy","package":"advanced","severity":"HIGH","category":"vendor","alert_type":"VENDOR_ACTIVE_LOOKALIKE","subject":"billing-google.com","created_at":"2026-12-28 14:52 EET (UTC+2)","created_at_raw":"2026-12-28T12:52:24Z","ops_href":"ops.html"},{"client_dir":"adv-cario-intelligence-oy","company":"CARIO Intelligence Oy","package":"advanced","severity":"HIGH","category":"vendor","alert_type":"VENDOR_ACTIVE_LOOKALIKE","subject":"strip.com","created_at":"2026-12-28 14:53 EET (UTC+2)","created_at_raw":"2026-12-28T12:53:09Z","ops_href":"ops.html"},{"client_dir":"adv-cario-intelligence-oy","company":"CARIO Intelligence Oy","package":"advanced","severity":"HIGH","category":"vendor","alert_type":"VENDOR_ACTIVE_LOOKALIKE","subject":"resend.net","created_at":"2026-12-28 14:53 EET (UTC+2)","created_at_raw":"2026-12-28T12:53:17Z","ops_href":"ops.html"}]}</script>
+<script>
+(function () {
+  var root = document.documentElement;
+  var dataEl = document.getElementById('cario-fleet-data');
+  var payload = dataEl ? JSON.parse(dataEl.textContent || '{}') : { clients: [], triage_feed: [] };
+  var clients = payload.clients || [];
+  var feed = payload.triage_feed || [];
+  var sortKey = 'risk_score';
+  var sortAsc = false;
+
+  function el(tag, cls, txt) {
+    var n = document.createElement(tag);
+    if (cls) n.className = cls;
+    if (txt !== undefined && txt !== null) n.textContent = String(txt);
+    return n;
+  }
+
+  function sevClass(s) {
+    var u = String(s || '').toUpperCase();
+    if (u === 'CRITICAL') return 'pill crit';
+    if (u === 'HIGH') return 'pill high';
+    if (u === 'MEDIUM') return 'pill warn';
+    return 'pill good';
+  }
+
+  var btnTheme = document.getElementById('btn-theme');
+  var btnPrint = document.getElementById('btn-print');
+  if (btnTheme) {
+    btnTheme.addEventListener('click', function () {
+      root.setAttribute('data-theme', (root.getAttribute('data-theme') || 'dark') === 'dark' ? 'light' : 'dark');
+    });
+  }
+  if (btnPrint) {
+    btnPrint.addEventListener('click', function () { window.print(); });
+  }
+
+  var fSearch = document.getElementById('f-search');
+  var fTier = document.getElementById('f-tier');
+  var fLang = document.getElementById('f-lang');
+  var tbody = document.getElementById('fleet-tbody');
+  var fCount = document.getElementById('fleet-count');
+
+  function renderFleet() {
+    if (!tbody) return;
+    var term = (fSearch ? fSearch.value : '').trim().toLowerCase();
+    var tier = fTier ? fTier.value : 'ALL';
+    var lang = fLang ? fLang.value : 'ALL';
+    var rows = clients.filter(function (c) {
+      if (tier !== 'ALL' && c.package !== tier) return false;
+      if (lang !== 'ALL' && c.language !== lang) return false;
+      if (term) {
+        var hay = (c.company + ' ' + c.primary_domain + ' ' + c.dir_name + ' ' + c.country).toLowerCase();
+        if (hay.indexOf(term) === -1) return false;
+      }
+      return true;
+    });
+    rows.sort(function (a, b) {
+      var av = a[sortKey], bv = b[sortKey];
+      if (typeof av === 'number' && typeof bv === 'number') return sortAsc ? av - bv : bv - av;
+      return sortAsc ? String(av).localeCompare(String(bv)) : String(bv).localeCompare(String(av));
+    });
+    while (tbody.firstChild) tbody.removeChild(tbody.firstChild);
+    if (fCount) fCount.textContent = String(rows.length) + ' / ' + String(clients.length);
+    if (!rows.length) {
+      var tr = el('tr');
+      var td = el('td', 'empty', 'No clients match the current filters.');
+      td.colSpan = 9;
+      tr.appendChild(td);
+      tbody.appendChild(tr);
+      return;
+    }
+    rows.forEach(function (c) {
+      var tr = el('tr');
+      var tdCo = el('td');
+      tdCo.appendChild(el('strong', '', c.company));
+      tdCo.appendChild(el('div', 'kpi-foot', c.dir_name));
+      tr.appendChild(tdCo);
+      tr.appendChild(el('td', '', c.primary_domain));
+      var tdTier = el('td');
+      tdTier.appendChild(el('span', 'pill tier', c.package.toUpperCase()));
+      tr.appendChild(tdTier);
+      tr.appendChild(el('td', '', (c.country || '—') + ' / ' + String(c.language || '').toUpperCase()));
+      var tdRisk = el('td');
+      var rCls = c.risk_score >= 75 ? 'crit' : (c.risk_score >= 50 ? 'high' : (c.risk_score >= 25 ? 'warn' : 'good'));
+      tdRisk.appendChild(el('span', 'pill ' + rCls, 'Risk ' + c.risk_score + ' · Def ' + c.defense_score));
+      tr.appendChild(tdRisk);
+      var tdAl = el('td');
+      tdAl.appendChild(el('span', 'pill ' + (c.open_critical > 0 ? 'crit' : (c.open_high > 0 ? 'high' : 'good')), 'C:' + c.open_critical + ' / H:' + c.open_high));
+      tr.appendChild(tdAl);
+      var tdGr = el('td');
+      tdGr.appendChild(el('span', 'pill ' + (c.email_grade === 'A' || c.email_grade === 'B' ? 'good' : (c.email_grade === 'C' ? 'warn' : 'crit')), c.email_grade));
+      tr.appendChild(tdGr);
+      tr.appendChild(el('td', '', c.last_scan));
+      var tdLinks = el('td');
+      if (c.board_href) {
+        var ab = el('a', 'btn', 'Board');
+        ab.href = c.board_href;
+        ab.style.marginRight = '6px';
+        tdLinks.appendChild(ab);
+      }
+      if (c.ops_href) {
+        var ao = el('a', 'btn', 'Ops');
+        ao.href = c.ops_href;
+        tdLinks.appendChild(ao);
+      }
+      if (!c.board_href && !c.ops_href) {
+        tdLinks.appendChild(el('span', 'pill muted', 'Not generated'));
+      }
+      tr.appendChild(tdLinks);
+      tbody.appendChild(tr);
+    });
+  }
+
+  document.querySelectorAll('th[data-sort]').forEach(function (th) {
+    th.addEventListener('click', function () {
+      var k = th.getAttribute('data-sort');
+      if (sortKey === k) { sortAsc = !sortAsc; } else { sortKey = k; sortAsc = false; }
+      renderFleet();
+    });
+  });
+
+  if (fSearch) fSearch.addEventListener('input', renderFleet);
+  if (fTier) fTier.addEventListener('change', renderFleet);
+  if (fLang) fLang.addEventListener('change', renderFleet);
+
+  var feedTbody = document.getElementById('triage-tbody');
+  if (feedTbody) {
+    if (!feed.length) {
+      var tr = el('tr');
+      var td = el('td', 'empty', 'No open CRITICAL or HIGH alerts across the fleet.');
+      td.colSpan = 6;
+      tr.appendChild(td);
+      feedTbody.appendChild(tr);
+    } else {
+      feed.forEach(function (a) {
+        var tr = el('tr');
+        var tdSev = el('td');
+        tdSev.appendChild(el('span', sevClass(a.severity), a.severity));
+        tr.appendChild(tdSev);
+        var tdCl = el('td');
+        tdCl.appendChild(el('strong', '', a.company));
+        tdCl.appendChild(el('div', 'kpi-foot', a.package.toUpperCase()));
+        tr.appendChild(tdCl);
+        tr.appendChild(el('td', '', a.category));
+        tr.appendChild(el('td', '', a.alert_type));
+        tr.appendChild(el('td', '', a.subject));
+        var tdGo = el('td');
+        if (a.ops_href) {
+          var l = el('a', 'btn', 'Inspect Ops');
+          l.href = a.ops_href;
+          tdGo.appendChild(l);
+        } else {
+          tdGo.textContent = a.created_at;
+        }
+        tr.appendChild(tdGo);
+        feedTbody.appendChild(tr);
+      });
+    }
+  }
+  renderFleet();
+})();
+</script>
+</body>
+</html>

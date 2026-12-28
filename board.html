@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="fi" data-theme="dark">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src data:; font-src data:;"/>
+<title>CARIO Intelligence Oy — Hallituksen ja johdon turvallisuusnäkymä | CARIO Shield</title>
+<style>
+:root {
+  --bg: #0b1120; --surface: #111827; --surface-2: #1e293b; --border: #263449;
+  --text: #f1f5f9; --muted: #94a3b8; --accent: #38bdf8; --accent-2: #818cf8;
+  --good: #22c55e; --warn: #f59e0b; --high: #f97316; --crit: #ef4444;
+  --shadow: 0 6px 24px rgba(0,0,0,0.35);
+}
+[data-theme="light"] {
+  --bg: #f4f6fa; --surface: #ffffff; --surface-2: #f8fafc; --border: #dde3ee;
+  --text: #0f172a; --muted: #475569; --accent: #0284c7; --accent-2: #4f46e5;
+  --good: #15803d; --warn: #b45309; --high: #c2410c; --crit: #b91c1c;
+  --shadow: 0 2px 12px rgba(15,23,42,0.07);
+}
+* { box-sizing: border-box; }
+body { margin: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, "Helvetica Neue", Arial, sans-serif; background: var(--bg); color: var(--text); line-height: 1.5; font-size: 14px; }
+.wrap { max-width: 1360px; margin: 0 auto; padding: 20px 24px 48px; }
+header.topbar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px; padding: 18px 22px; margin-bottom: 22px; background: linear-gradient(135deg, var(--surface) 0%, var(--surface-2) 100%); border: 1px solid var(--border); border-radius: 14px; box-shadow: var(--shadow); }
+.brand { display: flex; align-items: center; gap: 14px; }
+.brand-mark { width: 42px; height: 42px; border-radius: 10px; background: linear-gradient(135deg, var(--accent), var(--accent-2)); display: grid; place-items: center; font-weight: 800; color: #fff; font-size: 16px; letter-spacing: 0.5px; flex-shrink: 0; }
+.brand h1 { margin: 0; font-size: 19px; font-weight: 700; letter-spacing: -0.01em; }
+.brand .sub { font-size: 12.5px; color: var(--muted); margin-top: 2px; }
+.meta-pills { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 6px; }
+.pill { display: inline-flex; align-items: center; gap: 6px; padding: 3px 10px; border-radius: 999px; font-size: 11.5px; font-weight: 600; background: var(--surface-2); border: 1px solid var(--border); color: var(--text); }
+.pill.tier { border-color: var(--accent); color: var(--accent); }
+.pill.crit { background: rgba(239,68,68,0.14); border-color: var(--crit); color: var(--crit); }
+.pill.high { background: rgba(249,115,22,0.14); border-color: var(--high); color: var(--high); }
+.pill.med, .pill.warn { background: rgba(245,158,11,0.14); border-color: var(--warn); color: var(--warn); }
+.pill.low, .pill.good, .pill.pass { background: rgba(34,197,94,0.14); border-color: var(--good); color: var(--good); }
+.pill.muted { color: var(--muted); }
+.toolbar { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+.btn { display: inline-flex; align-items: center; gap: 6px; padding: 8px 13px; border-radius: 8px; font-size: 12.5px; font-weight: 600; border: 1px solid var(--border); background: var(--surface); color: var(--text); cursor: pointer; text-decoration: none; transition: border-color 0.15s, background 0.15s; }
+.btn:hover { border-color: var(--accent); background: var(--surface-2); }
+.btn.primary { background: var(--accent); color: #06121f; border-color: var(--accent); }
+.grid { display: grid; gap: 18px; }
+.grid-kpi { grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); margin-bottom: 20px; }
+.grid-2 { grid-template-columns: repeat(auto-fit, minmax(460px, 1fr)); margin-bottom: 20px; }
+.card { background: var(--surface); border: 1px solid var(--border); border-radius: 14px; padding: 18px 20px; box-shadow: var(--shadow); }
+.card h2 { margin: 0 0 4px; font-size: 15.5px; font-weight: 700; }
+.card .card-sub { margin: 0 0 14px; font-size: 12.5px; color: var(--muted); }
+.kpi-card { display: flex; flex-direction: column; justify-content: space-between; min-height: 118px; }
+.kpi-lbl { font-size: 12px; font-weight: 600; color: var(--muted); text-transform: uppercase; letter-spacing: 0.04em; }
+.kpi-val { font-size: 28px; font-weight: 800; margin: 6px 0 4px; letter-spacing: -0.02em; }
+.kpi-foot { font-size: 12px; color: var(--muted); }
+.gauge-row { display: flex; align-items: center; gap: 14px; }
+.priority-item { border-left: 4px solid var(--accent); background: var(--surface-2); padding: 12px 14px; border-radius: 8px; margin-bottom: 10px; }
+.priority-item.CRITICAL { border-left-color: var(--crit); }
+.priority-item.HIGH { border-left-color: var(--high); }
+.priority-item.MEDIUM { border-left-color: var(--warn); }
+.priority-item h3 { margin: 0 0 4px; font-size: 14px; }
+.priority-item p { margin: 0; font-size: 12.5px; color: var(--muted); }
+.check-list { list-style: none; padding: 0; margin: 0; }
+.check-list li { display: flex; justify-content: space-between; align-items: center; gap: 10px; padding: 9px 0; border-bottom: 1px solid var(--border); font-size: 13px; }
+.check-list li:last-child { border-bottom: none; }
+.filters { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 14px; align-items: center; }
+.filters input, .filters select { padding: 8px 11px; border-radius: 8px; border: 1px solid var(--border); background: var(--surface-2); color: var(--text); font-size: 13px; }
+.filters input[type="search"] { min-width: 240px; flex: 1; }
+.table-wrap { overflow-x: auto; }
+table { width: 100%; border-collapse: collapse; font-size: 13px; }
+th, td { text-align: left; padding: 10px 11px; border-bottom: 1px solid var(--border); vertical-align: top; }
+th { font-size: 11.5px; text-transform: uppercase; letter-spacing: 0.04em; color: var(--muted); font-weight: 700; white-space: nowrap; }
+tr:hover td { background: rgba(56,189,248,0.04); }
+.drawer { background: var(--surface-2); border: 1px solid var(--border); border-radius: 8px; padding: 12px 14px; margin: 6px 0; }
+.drawer pre, pre.codebox { background: var(--bg); border: 1px solid var(--border); border-radius: 8px; padding: 10px 12px; overflow-x: auto; font-size: 12px; line-height: 1.45; color: var(--text); margin: 8px 0 0; white-space: pre-wrap; word-break: break-word; }
+.sig-pill { display: inline-block; padding: 2px 6px; border-radius: 5px; font-size: 10.5px; font-weight: 700; margin-right: 4px; background: var(--surface-2); border: 1px solid var(--border); color: var(--muted); }
+.sig-pill.on { background: rgba(239,68,68,0.16); border-color: var(--crit); color: var(--crit); }
+.sig-pill.info { background: rgba(56,189,248,0.14); border-color: var(--accent); color: var(--accent); }
+.empty { padding: 22px; text-align: center; color: var(--muted); font-style: italic; background: var(--surface-2); border-radius: 10px; }
+footer.foot { margin-top: 28px; padding-top: 14px; border-top: 1px solid var(--border); font-size: 12px; color: var(--muted); display: flex; flex-wrap: wrap; justify-content: space-between; gap: 10px; }
+.sortable { cursor: pointer; user-select: none; }
+.sortable:hover { color: var(--accent); }
+@media (max-width: 720px) { .grid-2 { grid-template-columns: 1fr; } .wrap { padding: 12px; } }
+@media print { :root, [data-theme="dark"], [data-theme="light"] { --bg: #ffffff; --surface: #ffffff; --surface-2: #f8fafc; --border: #cbd5e1; --text: #0f172a; --muted: #475569; --shadow: none; } .no-print, .toolbar, .filters { display: none !important; } body { font-size: 11.5px; } .card { break-inside: avoid; box-shadow: none; margin-bottom: 12px; } }
+
+/* CARIO Shield Portal Top Navigation */
+.cs-portal-nav {
+  position: sticky;
+  top: 0;
+  z-index: 999;
+  background: var(--surface, #111827);
+  border-bottom: 1px solid var(--border, #263449);
+  padding: 10px 20px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  flex-wrap: wrap;
+}
+.cs-portal-nav-brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-weight: 700;
+  font-size: 14px;
+  color: var(--text, #f1f5f9);
+  text-decoration: none;
+}
+.cs-portal-nav-mark {
+  width: 28px;
+  height: 28px;
+  border-radius: 7px;
+  background: linear-gradient(135deg, #0284c7, #4f46e5);
+  color: #ffffff;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 800;
+  font-size: 12px;
+  letter-spacing: 0.5px;
+}
+.cs-portal-nav-links {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+.cs-portal-nav-links a {
+  color: var(--muted, #94a3b8);
+  text-decoration: none;
+  font-size: 13px;
+  font-weight: 600;
+  padding: 6px 12px;
+  border-radius: 8px;
+  border: 1px solid transparent;
+  transition: background 0.15s, color 0.15s, border-color 0.15s;
+}
+.cs-portal-nav-links a:hover {
+  color: var(--text, #f1f5f9);
+  background: var(--surface-2, #1e293b);
+}
+.cs-portal-nav-links a.active {
+  color: var(--accent, #38bdf8);
+  background: var(--surface-2, #1e293b);
+  border-color: var(--border, #263449);
+}
+@media print {
+  .cs-portal-nav { display: none !important; }
+}
+
+</style>
+</head>
+<body>
+<nav class="cs-portal-nav" aria-label="CARIO Shield -navigaatio"><a class="cs-portal-nav-brand" href="./"><span class="cs-portal-nav-mark">CS</span><span>CARIO Shield · CARIO Intelligence Oy</span></a><div class="cs-portal-nav-links"><a href="./">Etusivu</a><a href="board.html" class="active">Hallitusnäkymä</a><a href="ops.html">Operaationäkymä</a><a href="operator.html">Operaattorikonsoli</a></div></nav>
+
+<div class="wrap">
+<header class="topbar"><div class="brand"><div class="brand-mark">CS</div><div><h1>CARIO Intelligence Oy — Hallituksen ja johdon turvallisuusnäkymä</h1><div class="sub">Johdon yleiskuva toimitusjohtajahuijausten (BEC) riskistä ja puolustusvalmiudesta</div><div class="meta-pills"><span class="pill tier">Advanced / Agent Defense</span><span class="pill">cariointel.com</span><span class="pill muted">FI · B2B SaaS, AI &amp; Cyber Defense</span><span class="pill muted">Suomi</span></div></div></div><div class="toolbar no-print"><a class="btn" href="ops_dashboard.html">Avaa Ops-näkymä</a><button type="button" class="btn" id="btn-theme">Vaalea / Tumma</button><button type="button" class="btn primary" id="btn-print">Tulosta / Tallenna PDF</button></div></header>
+<section class="grid grid-kpi"><div class="card kpi-card"><div class="kpi-lbl">BEC-kokonaisriski</div><div class="gauge-row"><svg width="86" height="86" viewBox="0 0 86 86" role="img" aria-label="BEC-kokonaisriski 59"><circle cx="43" cy="43" r="34" fill="none" stroke="var(--border)" stroke-width="8"/><circle cx="43" cy="43" r="34" fill="none" stroke="var(--high)" stroke-width="8" stroke-dasharray="126.0 213.6" stroke-linecap="round" transform="rotate(-90 43 43)"/><text x="43" y="48" text-anchor="middle" fill="var(--text)" font-size="20" font-weight="800">59</text></svg><div><span class="pill high">Kohonnut riski</span><div class="kpi-foot" style="margin-top:6px">0 = optimal · 100 = critical</div></div></div></div><div class="card kpi-card"><div class="kpi-lbl">Puolustusvalmius</div><div class="gauge-row"><svg width="86" height="86" viewBox="0 0 86 86" role="img" aria-label="Puolustusvalmius 41"><circle cx="43" cy="43" r="34" fill="none" stroke="var(--border)" stroke-width="8"/><circle cx="43" cy="43" r="34" fill="none" stroke="var(--crit)" stroke-width="8" stroke-dasharray="87.6 213.6" stroke-linecap="round" transform="rotate(-90 43 43)"/><text x="43" y="48" text-anchor="middle" fill="var(--text)" font-size="20" font-weight="800">41</text></svg><div><div style="font-weight:700;font-size:15px">41%</div><div class="kpi-foot">5-pillar weighted score</div></div></div></div><div class="card kpi-card"><div class="kpi-lbl">Avoimet kriittiset / korkeat uhat</div><div class="kpi-val"><span class="pill crit" style="font-size:22px;padding:4px 14px">8</span></div><div class="kpi-foot">CRITICAL: 5 · HIGH: 3 · MED: 10</div></div><div class="card kpi-card"><div class="kpi-lbl">Sähköpostin todennusarvosana</div><div class="kpi-val"><span class="pill crit" style="font-size:22px;padding:4px 14px">F</span></div><div class="kpi-foot">DMARC: none · 36/100</div></div><div class="card kpi-card"><div class="kpi-lbl">NIS2- ja prosessivalmius</div><div class="kpi-val" style="font-size:22px">Ready</div><div class="kpi-foot">Advanced / Agent Defense · Viimeisin skannaus: 2026-12-28 14:56 EET (UTC+2)</div></div></section>
+<section class="grid grid-2"><div class="card"><h2>5 osa-alueen puolustusjakauma</h2><p class="card-sub">Painotettu valmius sähköpostin todennuksessa, ulkoisessa uhkapinnassa ja taloushallinnon kontrolleissa.</p><svg viewBox="0 0 560 292" width="100%" style="max-width:640px;height:auto" role="img" aria-label="5 osa-alueen puolustusjakauma"><text x="0" y="22" fill="var(--text)" font-size="13" font-weight="700">Sähköpostin todennus</text><text x="0" y="36" fill="var(--muted)" font-size="11">SPF, DMARC-esto, DKIM, MTA-STS ja TLS-RPT</text><rect x="0" y="43" width="492" height="10" rx="5" fill="var(--surface-2)" stroke="var(--border)" stroke-width="1"/><rect x="0" y="43" width="177.1" height="10" rx="5" fill="var(--crit)"/><text x="500" y="52" fill="var(--text)" font-size="12" font-weight="700">36/100</text><text x="0" y="78" fill="var(--text)" font-size="13" font-weight="700">Jäljitelmäverkkotunnusten torjunta</text><text x="0" y="92" fill="var(--muted)" font-size="11">Rekisteröidyt jäljitelmädomainit, MX/web/TLS/CT-havainnot</text><rect x="0" y="99" width="492" height="10" rx="5" fill="var(--surface-2)" stroke="var(--border)" stroke-width="1"/><rect x="0" y="99" width="236.2" height="10" rx="5" fill="var(--crit)"/><text x="500" y="108" fill="var(--text)" font-size="12" font-weight="700">48/100</text><text x="0" y="134" fill="var(--text)" font-size="13" font-weight="700">Tunnusvuotojen hallinta</text><text x="0" y="148" fill="var(--muted)" font-size="11">Julkiset tietovuoto- ja haittaohjelmalokihavainnot</text><rect x="0" y="155" width="492" height="10" rx="5" fill="var(--surface-2)" stroke="var(--border)" stroke-width="1"/><rect x="0" y="155" width="492.0" height="10" rx="5" fill="var(--good)"/><text x="500" y="164" fill="var(--text)" font-size="12" font-weight="700">100/100</text><text x="0" y="190" fill="var(--text)" font-size="13" font-weight="700">Toimittaja- ja maksuriski</text><text x="0" y="204" fill="var(--muted)" font-size="11">Toimittajien sähköpostiturva, jäljitelmät ja maksutietomuutokset</text><rect x="0" y="211" width="492" height="10" rx="5" fill="var(--surface-2)" stroke="var(--border)" stroke-width="1"/><rect x="0" y="211" width="98.4" height="10" rx="5" fill="var(--crit)"/><text x="500" y="220" fill="var(--text)" font-size="12" font-weight="700">20/100</text><text x="0" y="246" fill="var(--text)" font-size="13" font-weight="700">Hälytysvaste ja hallintamalli</text><text x="0" y="260" fill="var(--muted)" font-size="11">Kaksoishyväksyntä, SLA-vaste, lokiketju ja harjoitukset</text><rect x="0" y="267" width="492" height="10" rx="5" fill="var(--surface-2)" stroke="var(--border)" stroke-width="1"/><rect x="0" y="267" width="329.6" height="10" rx="5" fill="var(--warn)"/><text x="500" y="276" fill="var(--text)" font-size="12" font-weight="700">67/100</text></svg></div><div class="card"><h2>Riski- ja valmiuskehitys</h2><p class="card-sub">Jatkuvan valvonnan historiatilannekuvat.</p><svg viewBox="0 0 560 210" width="100%" style="max-width:640px;height:auto"><line x1="38" y1="180.0" x2="542" y2="180.0" stroke="var(--border)" stroke-dasharray="3 3"/><text x="32" y="184.0" text-anchor="end" fill="var(--muted)" font-size="10">0</text><line x1="38" y1="139.5" x2="542" y2="139.5" stroke="var(--border)" stroke-dasharray="3 3"/><text x="32" y="143.5" text-anchor="end" fill="var(--muted)" font-size="10">25</text><line x1="38" y1="99.0" x2="542" y2="99.0" stroke="var(--border)" stroke-dasharray="3 3"/><text x="32" y="103.0" text-anchor="end" fill="var(--muted)" font-size="10">50</text><line x1="38" y1="58.5" x2="542" y2="58.5" stroke="var(--border)" stroke-dasharray="3 3"/><text x="32" y="62.5" text-anchor="end" fill="var(--muted)" font-size="10">75</text><line x1="38" y1="18.0" x2="542" y2="18.0" stroke="var(--border)" stroke-dasharray="3 3"/><text x="32" y="22.0" text-anchor="end" fill="var(--muted)" font-size="10">100</text><polygon points="38,180 38.0,113.7 542.0,113.7 542.0,180" fill="var(--good)" fill-opacity="0.12"/><polyline points="38.0,113.7 542.0,113.7" fill="none" stroke="var(--good)" stroke-width="2.5"/><polyline points="38.0,84.3 542.0,84.3" fill="none" stroke="var(--crit)" stroke-width="2" stroke-dasharray="5 3"/><circle cx="38.0" cy="113.7" r="3.5" fill="var(--good)"/><circle cx="542.0" cy="113.7" r="3.5" fill="var(--good)"/><circle cx="38.0" cy="84.3" r="3" fill="var(--crit)"/><circle cx="542.0" cy="84.3" r="3" fill="var(--crit)"/><text x="38" y="202" fill="var(--muted)" font-size="10">2026-12-28 12:53</text><text x="542" y="202" text-anchor="end" fill="var(--muted)" font-size="10">2026-12-28 12:56</text></svg></div></section>
+<section class="grid grid-2"><div class="card"><h2>Johdon tärkeimmät prioriteetit ja toimenpidesuositukset</h2><p class="card-sub">Johdettu suoraan todennetuista DNS-tarkastuksista ja valvontahavainnoista.</p><div class="priority-item HIGH"><h3><span class="pill high">HIGH</span> Ota käyttöön DMARC p=reject pääverkkotunnuksissa</h3><p>Nykyinen DMARC-käytäntö on none. Siirtyminen p=reject-tasoon estää oman domainin suoran väärentämisen lasku- ja toimitusjohtajahuijauksissa.</p></div><div class="priority-item CRITICAL"><h3><span class="pill crit">CRITICAL</span> Käsittele 2 aktiivista kriittistä/korkeaa jäljitelmädomain-hälytystä</h3><p>Rekisteröidyt jäljitelmädomainit, joilla on aktiivinen verkko-, TLS- tai MX-infra, muodostavat välittömän huijausriskin. Tiedota taloushallintoa tänään.</p></div><div class="priority-item HIGH"><h3><span class="pill high">HIGH</span> Varmenna 6 toimittajaturva- tai maksutietohälytystä</h3><p>Toimittajapuolella havaittu jäljitelmädomain tai maksutietomuutos. Vaadi aina erillinen puhelinvarmennus ennen IBAN- tai maksutietomuutoksia.</p></div></div><div class="card"><h2>NIS2- ja auditointihallinta</h2><p class="card-sub">Vaatimustenmukaisuus, harjoitusvalmius ja muuttumaton todistusketju.</p><ul class="check-list"><li><span>Kaksoishyväksynnän ja takaisinsoiton (OOB) toimintaohje</span><span class="pill good">Kunnossa</span></li><li><span>Taloushallinnon / ostoreskontran häiriötilanneohje</span><span class="pill good">Kunnossa</span></li><li><span>Neljännesvuosittainen AI BEC- ja johtajatason deepfake-harjoitus</span><span class="pill good">Kunnossa</span></li><li><span>NIS2- ja auditointiraportointipaketti</span><span class="pill good">Kunnossa</span></li><li><span>Muuttumaton auditointilokiketju</span><span class="pill good">Varmennettu (49)</span></li></ul></div></section>
+<section class="card"><h2>Aktiivinen palvelutaso ja kattavuus</h2><p class="card-sub">Advanced / Agent Defense</p><div class="grid" style="grid-template-columns:repeat(auto-fit,minmax(260px,1fr))"><div class="card" style="box-shadow:none;background:var(--surface-2);padding:14px"><div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px"><strong>Starter / Shield</strong><span class="pill good">Sisältyy pakettiin</span></div><div style="font-size:12px;color:var(--muted)">AI BEC Awareness Training · Dual Approval &amp; OOB Playbook · DMARC/SPF/DKIM Guide · 1-Page IR Sheet · Monthly Threat Brief</div></div><div class="card" style="box-shadow:none;background:var(--surface-2);padding:14px"><div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px"><strong>Professional / Guard</strong><span class="pill good">Sisältyy pakettiin</span></div><div style="font-size:12px;color:var(--muted)">Continuous Lookalike Monitoring · Leak &amp; Vendor Risk Monitoring · Finance Policy Pack (06–08) · Quarterly AI BEC Simulation</div></div><div class="card" style="box-shadow:none;background:var(--surface-2);padding:14px"><div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px"><strong>Advanced / Agent Defense</strong><span class="pill good">Sisältyy pakettiin</span></div><div style="font-size:12px;color:var(--muted)">Autonomous Agent Daemon &amp; Webhooks · CFO/CEO Deepfake Simulation · NIS2 &amp; Audit Reporting Pack · Priority Escalation &amp; Review</div></div></div></section>
+<footer class="foot"><span>CARIO Shieldin tuottama raportti todennetusta paikallisesta telemetriasta. Ei ulkoisia skriptejä tai seurantaa. Luottamuksellinen — hallituksen ja johdon käyttöön.</span><span>2026-12-28 15:02 EET (UTC+2)</span></footer>
+</div>
+<script>
+(function () {
+  var root = document.documentElement;
+  var btnTheme = document.getElementById('btn-theme');
+  var btnPrint = document.getElementById('btn-print');
+  if (btnTheme) {
+    btnTheme.addEventListener('click', function () {
+      var cur = root.getAttribute('data-theme') || 'dark';
+      root.setAttribute('data-theme', cur === 'dark' ? 'light' : 'dark');
+    });
+  }
+  if (btnPrint) {
+    btnPrint.addEventListener('click', function () { window.print(); });
+  }
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,383 @@
+<!DOCTYPE html>
+<html lang="fi" data-theme="dark">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src data:; font-src data:;"/>
+<title>CARIO Intelligence Oy — CARIO Shield Asiakasportaali</title>
+<style>
+:root {
+  --bg: #0b1120; --surface: #111827; --surface-2: #1e293b; --border: #263449;
+  --text: #f1f5f9; --muted: #94a3b8; --accent: #38bdf8; --accent-2: #818cf8;
+  --good: #22c55e; --warn: #f59e0b; --high: #f97316; --crit: #ef4444;
+  --shadow: 0 6px 24px rgba(0,0,0,0.35);
+}
+[data-theme="light"] {
+  --bg: #f4f6fa; --surface: #ffffff; --surface-2: #f8fafc; --border: #dde3ee;
+  --text: #0f172a; --muted: #475569; --accent: #0284c7; --accent-2: #4f46e5;
+  --good: #15803d; --warn: #b45309; --high: #c2410c; --crit: #b91c1c;
+  --shadow: 0 2px 12px rgba(15,23,42,0.07);
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, "Helvetica Neue", Arial, sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  line-height: 1.55;
+  font-size: 14px;
+}
+
+/* CARIO Shield Portal Top Navigation */
+.cs-portal-nav {
+  position: sticky;
+  top: 0;
+  z-index: 999;
+  background: var(--surface, #111827);
+  border-bottom: 1px solid var(--border, #263449);
+  padding: 10px 20px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  flex-wrap: wrap;
+}
+.cs-portal-nav-brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-weight: 700;
+  font-size: 14px;
+  color: var(--text, #f1f5f9);
+  text-decoration: none;
+}
+.cs-portal-nav-mark {
+  width: 28px;
+  height: 28px;
+  border-radius: 7px;
+  background: linear-gradient(135deg, #0284c7, #4f46e5);
+  color: #ffffff;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 800;
+  font-size: 12px;
+  letter-spacing: 0.5px;
+}
+.cs-portal-nav-links {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+.cs-portal-nav-links a {
+  color: var(--muted, #94a3b8);
+  text-decoration: none;
+  font-size: 13px;
+  font-weight: 600;
+  padding: 6px 12px;
+  border-radius: 8px;
+  border: 1px solid transparent;
+  transition: background 0.15s, color 0.15s, border-color 0.15s;
+}
+.cs-portal-nav-links a:hover {
+  color: var(--text, #f1f5f9);
+  background: var(--surface-2, #1e293b);
+}
+.cs-portal-nav-links a.active {
+  color: var(--accent, #38bdf8);
+  background: var(--surface-2, #1e293b);
+  border-color: var(--border, #263449);
+}
+@media print {
+  .cs-portal-nav { display: none !important; }
+}
+
+.wrap { max-width: 1220px; margin: 0 auto; padding: 24px 20px 64px; }
+.hero {
+  background: linear-gradient(135deg, rgba(56,189,248,0.12), rgba(129,140,248,0.10));
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  padding: 26px 28px;
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 20px;
+  flex-wrap: wrap;
+  box-shadow: var(--shadow);
+}
+.tier-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 4px 12px;
+  border-radius: 999px;
+  background: rgba(56,189,248,0.16);
+  color: var(--accent);
+  font-weight: 700;
+  font-size: 12px;
+  letter-spacing: 0.3px;
+  margin-bottom: 10px;
+}
+.live-dot {
+  width: 8px; height: 8px; border-radius: 50%; background: var(--good);
+  box-shadow: 0 0 8px var(--good);
+}
+.hero h1 { margin: 0 0 6px; font-size: 26px; letter-spacing: -0.3px; }
+.hero p { margin: 0; color: var(--muted); font-size: 14px; max-width: 680px; }
+.hero-right {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 8px;
+  font-size: 12px;
+  color: var(--muted);
+}
+.theme-btn {
+  background: var(--surface-2);
+  color: var(--text);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 6px 12px;
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+}
+.theme-btn:hover { border-color: var(--accent); }
+.kpi-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 14px;
+  margin-top: 20px;
+}
+@media (max-width: 900px) { .kpi-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 520px) { .kpi-grid { grid-template-columns: 1fr; } }
+.kpi-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  padding: 18px 20px;
+  box-shadow: var(--shadow);
+}
+.kpi-label { font-size: 12px; color: var(--muted); font-weight: 600; text-transform: uppercase; letter-spacing: 0.4px; }
+.kpi-value { font-size: 28px; font-weight: 800; margin: 6px 0 4px; letter-spacing: -0.5px; }
+.kpi-sub { font-size: 12px; color: var(--muted); }
+.section-title {
+  margin: 32px 0 12px;
+  font-size: 18px;
+  font-weight: 700;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+.section-sub { font-size: 13px; color: var(--muted); font-weight: 400; }
+.action-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 16px;
+}
+@media (max-width: 900px) { .action-grid { grid-template-columns: 1fr; } }
+.action-card {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  padding: 22px;
+  text-decoration: none;
+  color: var(--text);
+  box-shadow: var(--shadow);
+  transition: transform 0.15s, border-color 0.15s;
+}
+.action-card:hover { transform: translateY(-2px); border-color: var(--accent); }
+.action-tag {
+  display: inline-block;
+  font-size: 11px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  padding: 3px 9px;
+  border-radius: 6px;
+  background: var(--surface-2);
+  color: var(--accent);
+  margin-bottom: 10px;
+}
+.action-card h3 { margin: 0 0 8px; font-size: 18px; }
+.action-card p { margin: 0 0 16px; color: var(--muted); font-size: 13px; }
+.action-btn { display: inline-flex; align-items: center; gap: 6px; font-weight: 700; font-size: 13px; color: var(--accent); }
+.dns-box {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  padding: 20px 22px;
+  box-shadow: var(--shadow);
+}
+.dns-box p { margin: 0 0 14px; color: var(--muted); font-size: 13px; }
+.dns-list { display: flex; flex-direction: column; gap: 10px; }
+.dns-item {
+  background: var(--surface-2);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 12px 14px;
+}
+.dns-meta { font-size: 13px; margin-bottom: 6px; display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+.dns-type { background: rgba(56,189,248,0.16); color: var(--accent); font-weight: 700; font-size: 11px; padding: 2px 7px; border-radius: 5px; }
+.dns-host { color: var(--muted); font-size: 12px; }
+.dns-val-row { display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; }
+.dns-val { font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; font-size: 12px; color: var(--text); word-break: break-all; }
+.copy-btn {
+  background: var(--surface); color: var(--text); border: 1px solid var(--border);
+  border-radius: 6px; padding: 4px 10px; font-size: 12px; font-weight: 600; cursor: pointer; flex-shrink: 0;
+}
+.copy-btn:hover { border-color: var(--accent); color: var(--accent); }
+.doc-group { margin-top: 20px; }
+.doc-group h3 { margin: 0 0 10px; font-size: 14px; color: var(--muted); text-transform: uppercase; letter-spacing: 0.4px; }
+.doc-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
+@media (max-width: 960px) { .doc-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 600px) { .doc-grid { grid-template-columns: 1fr; } }
+.doc-card {
+  display: flex; flex-direction: column; justify-content: space-between;
+  background: var(--surface); border: 1px solid var(--border); border-radius: 12px;
+  padding: 16px; text-decoration: none; color: var(--text); transition: border-color 0.15s, transform 0.15s;
+}
+.doc-card:hover { border-color: var(--accent); transform: translateY(-1px); }
+.doc-top { display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px; }
+.doc-badge { background: rgba(239,68,68,0.16); color: #f87171; font-weight: 700; font-size: 11px; padding: 2px 7px; border-radius: 5px; }
+[data-theme="light"] .doc-badge { color: #b91c1c; background: rgba(185,28,28,0.1); }
+.doc-size { font-size: 11px; color: var(--muted); }
+.doc-title { font-weight: 700; font-size: 14px; margin-bottom: 6px; }
+.doc-desc { font-size: 12px; color: var(--muted); margin-bottom: 12px; }
+.doc-cta { font-size: 12px; font-weight: 700; color: var(--accent); }
+.footer {
+  margin-top: 44px; padding-top: 18px; border-top: 1px solid var(--border);
+  display: flex; justify-content: space-between; gap: 12px; flex-wrap: wrap; font-size: 12px; color: var(--muted);
+}
+</style>
+</head>
+<body>
+<nav class="cs-portal-nav" aria-label="CARIO Shield -navigaatio"><a class="cs-portal-nav-brand" href="./"><span class="cs-portal-nav-mark">CS</span><span>CARIO Shield · CARIO Intelligence Oy</span></a><div class="cs-portal-nav-links"><a href="./" class="active">Etusivu</a><a href="board.html">Hallitusnäkymä</a><a href="ops.html">Operaationäkymä</a><a href="operator.html">Operaattorikonsoli</a></div></nav>
+<div class="wrap">
+  <section class="hero">
+    <div>
+      <div class="tier-pill"><span class="live-dot"></span> CARIO Shield · Advanced / Agent Defense</div>
+      <h1>CARIO Intelligence Oy</h1>
+      <p>Verkkotunnus <strong>cariointel.com</strong> · Jatkuva tekoälypohjainen BEC-suojaus, kaksoisverkkotunnusten seuranta, toimittajariskivalvonta ja valmis suomenkielinen asiakaspaketti.</p>
+    </div>
+    <div class="hero-right">
+      <button type="button" class="theme-btn" id="theme-toggle">Vaihda teema (Vaalea / Tumma)</button>
+      <div>Viimeisin live-skannaus: <strong>2026-12-28 14:56 EET (UTC+2)</strong></div>
+      <div>Portaali päivitetty: <strong>2026-12-28 15:35 EET (UTC+2)</strong></div>
+    </div>
+  </section>
+  <section class="kpi-grid" aria-label="Reaaliaikainen tilannekuva">
+    <div class="kpi-card">
+      <div class="kpi-label">BEC-riskipisteet</div>
+      <div class="kpi-value" style="color:var(--warn)">59 <span style="font-size:15px;color:var(--muted)">/ 100</span></div>
+      <div class="kpi-sub">Riskitaso: <strong>Kohonnut</strong></div>
+    </div>
+    <div class="kpi-card">
+      <div class="kpi-label">Puolustusvalmius</div>
+      <div class="kpi-value" style="color:var(--accent)">41 <span style="font-size:15px;color:var(--muted)">/ 100</span></div>
+      <div class="kpi-sub">5 pilarin yhdistelmäarvio</div>
+    </div>
+    <div class="kpi-card">
+      <div class="kpi-label">Aktiiviset hälytykset</div>
+      <div class="kpi-value" style="color:var(--high)">18</div>
+      <div class="kpi-sub">5 kriittistä · 3 korkeaa · 10 keskitasoa</div>
+    </div>
+    <div class="kpi-card">
+      <div class="kpi-label">Sähköpostin todennus</div>
+      <div class="kpi-value" style="color:var(--crit)">F <span style="font-size:15px;color:var(--muted)">(36/100)</span></div>
+      <div class="kpi-sub">cariointel.com · 2/25 lookalikea · 4 toimittajaa</div>
+    </div>
+  </section>
+  <h2 class="section-title">
+    <span>Reaaliaikaiset näkymät</span>
+    <span class="section-sub">Avaa hallituksen, operaatiotiimin tai operaattorin työpöytä yhdellä klikkauksella</span>
+  </h2>
+  <section class="action-grid">
+    <a class="action-card" href="board.html">
+      <div>
+        <span class="action-tag">Johto &amp; Hallitus</span>
+        <h3>Hallitusnäkymä (Board Dashboard)</h3>
+        <p>Selkeä johdon tilannekuva, BEC-riskimittarit, 5 pilarin puolustusprofiili, riskikehityksen trendikäyrä ja tärkeimmät suositukset. Tukee suoraa PDF-tulostusta hallituskokouksiin.</p>
+      </div>
+      <span class="action-btn">Avaa Hallitusnäkymä &rarr;</span>
+    </a>
+    <a class="action-card" href="ops.html">
+      <div>
+        <span class="action-tag">Tietoturva &amp; Taloushallinto</span>
+        <h3>Operaationäkymä (Operations Dashboard)</h3>
+        <p>Suodatettava hälytysjono todistusaineistolla, rekisteröidyt kaksoisverkkotunnukset (lookalikes), toimittajariskit, tietovuotoseuranta sekä CSV/JSON-vienti.</p>
+      </div>
+      <span class="action-btn">Avaa Operaationäkymä &rarr;</span>
+    </a>
+    <a class="action-card" href="operator.html">
+      <div>
+        <span class="action-tag">CARIO Operaattori</span>
+        <h3>CARIO Operaattorikonsoli (Fleet Console)</h3>
+        <p>Keskitetty näkymä kaikkiin asiakasympäristöihin, kriittisten hälytysten SLA-seurantaan, autonomisen agentin ajoihin ja suoraan siirtymiseen asiakasnäkymiin.</p>
+      </div>
+      <span class="action-btn">Avaa Operaattorikonsoli &rarr;</span>
+    </a>
+  </section>
+  <h2 class="section-title">
+    <span>Nopea parannus: sähköpostisuojaus (cariointel.com)</span>
+    <span class="section-sub">Hallinnoidaan Lovable DNS -asetuksissa</span>
+  </h2>
+  <section class="dns-box">
+    <p>Verkkotunnuksen <strong>cariointel.com</strong> DNS-tietueita hallinnoidaan <strong>Lovablessa</strong> (Lovable &rarr; Domain / DNS Settings). Lisäämällä alla olevat neljä tietuetta sähköpostin todennusarvosana nousee F-tasolta (36/100) vahvalle tasolle ja estää tehokkaasti verkkotunnuksen väärentämisen huijaussähköposteissa.</p>
+    <div class="dns-list">
+      <div class="dns-item"><div class="dns-meta"><span class="dns-type">TXT</span> <strong>DMARC (suojaa sähköpostiväärennöksiltä)</strong> <span class="dns-host">Nimi: <code>_dmarc</code></span></div><div class="dns-val-row"><code class="dns-val" id="dns-val-0">v=DMARC1; p=quarantine; sp=reject; adkim=s; aspf=s; pct=100; rua=mailto:general@cariointel.com; fo=1</code><button type="button" class="copy-btn" data-copy-target="dns-val-0">Kopioi</button></div></div><div class="dns-item"><div class="dns-meta"><span class="dns-type">TXT</span> <strong>SPF (tiukka hylkäys tuntemattomille lähettäjille)</strong> <span class="dns-host">Nimi: <code>@</code></span></div><div class="dns-val-row"><code class="dns-val" id="dns-val-1">v=spf1 include:_spf.google.com -all</code><button type="button" class="copy-btn" data-copy-target="dns-val-1">Kopioi</button></div></div><div class="dns-item"><div class="dns-meta"><span class="dns-type">TXT</span> <strong>TLS-RPT (salausraportointi)</strong> <span class="dns-host">Nimi: <code>_smtp._tls</code></span></div><div class="dns-val-row"><code class="dns-val" id="dns-val-2">v=TLSRPTv1; rua=mailto:general@cariointel.com</code><button type="button" class="copy-btn" data-copy-target="dns-val-2">Kopioi</button></div></div><div class="dns-item"><div class="dns-meta"><span class="dns-type">CAA</span> <strong>CAA (sallitut varmenneviranomaiset)</strong> <span class="dns-host">Nimi: <code>@</code></span></div><div class="dns-val-row"><code class="dns-val" id="dns-val-3">0 issue &quot;letsencrypt.org&quot;  ja  0 issue &quot;pki.goog&quot;</code><button type="button" class="copy-btn" data-copy-target="dns-val-3">Kopioi</button></div></div>
+    </div>
+  </section>
+  <h2 class="section-title">
+    <span>Valmis asiakaspaketti (21 suomenkielistä PDF-dokumenttia)</span>
+    <span class="section-sub">Kaikki Advanced / Agent Defense -paketin materiaalit heti luettavissa ja ladattavissa</span>
+  </h2>
+  <section>
+    <div class="doc-group"><h3>Käyttöönotto ja henkilöstön koulutus</h3><div class="doc-grid"><a class="doc-card" href="docs/00_ONBOARDING_SUMMARY.pdf" target="_blank" rel="noopener"><div class="doc-top"><span class="doc-badge">PDF</span><span class="doc-size">74 KB</span></div><div class="doc-title">Käyttöönottoraportti ja ympäristön yhteenveto</div><div class="doc-desc">CARIO Intelligence Oy:n Advanced-paketin käyttöönotto, valvotut kohteet ja lähtötaso.</div><div class="doc-cta">Avaa dokumentti &rarr;</div></a><a class="doc-card" href="docs/01_AWARENESS_TRAINING_PACK.pdf" target="_blank" rel="noopener"><div class="doc-top"><span class="doc-badge">PDF</span><span class="doc-size">59 KB</span></div><div class="doc-title">AI BEC -tietoisuuskoulutuspaketti (8 moduulia)</div><div class="doc-desc">Suomenkielinen koulutuspaketti tekoälyhuijauksista, johdon nimissä tehtävistä pyynnöistä ja tilinumeropetoksista.</div><div class="doc-cta">Avaa dokumentti &rarr;</div></a></div></div><div class="doc-group"><h3>Prosessit, sähköpostisuojaus ja pikatoiminta</h3><div class="doc-grid"><a class="doc-card" href="docs/02_DUAL_APPROVAL_OOB_PLAYBOOK.pdf" target="_blank" rel="noopener"><div class="doc-top"><span class="doc-badge">PDF</span><span class="doc-size">53 KB</span></div><div class="doc-title">Kaksoishyväksyntä- ja takaisinsoittopelikirja (OOB)</div><div class="doc-desc">Vaiheittainen tarkistuslista maksujen ja tilinumeromuutosten varmistamiseen eri kanavassa.</div><div class="doc-cta">Avaa dokumentti &rarr;</div></a><a class="doc-card" href="docs/03_DMARC_SPF_DKIM_GUIDE.pdf" target="_blank" rel="noopener"><div class="doc-top"><span class="doc-badge">PDF</span><span class="doc-size">70 KB</span></div><div class="doc-title">DMARC / SPF / DKIM -konfigurointiopas</div><div class="doc-desc">Sähköpostin todennusasetukset ja tarkistuskomennot cariointel.com-verkkotunnukselle.</div><div class="doc-cta">Avaa dokumentti &rarr;</div></a><a class="doc-card" href="docs/04_INCIDENT_RESPONSE_SHEET.pdf" target="_blank" rel="noopener"><div class="doc-top"><span class="doc-badge">PDF</span><span class="doc-size">46 KB</span></div><div class="doc-title">1-sivun pikatoimintaohje taloushallinnolle</div><div class="doc-desc">Tulostettava ensitoimiohje huijausepäilyyn, maksun pysäyttämiseen ja pankkiyhteydenottoon.</div><div class="doc-cta">Avaa dokumentti &rarr;</div></a></div></div><div class="doc-group"><h3>Uhkakatsaukset ja hälytystoimintamallit</h3><div class="doc-grid"><a class="doc-card" href="docs/05_MONTHLY_THREAT_BRIEF_DETAILED_2026-12.pdf" target="_blank" rel="noopener"><div class="doc-top"><span class="doc-badge">PDF</span><span class="doc-size">68 KB</span></div><div class="doc-title">Laaja kuukausittainen uhkakatsaus (12/2026)</div><div class="doc-desc">Toimiala- ja maakohtainen analyysi Euroopan AI BEC -uhista ja konkreettiset suositukset.</div><div class="doc-cta">Avaa dokumentti &rarr;</div></a><a class="doc-card" href="docs/05_MONTHLY_THREAT_BRIEF_2026-12.pdf" target="_blank" rel="noopener"><div class="doc-top"><span class="doc-badge">PDF</span><span class="doc-size">65 KB</span></div><div class="doc-title">Johdon tiivis kuukausikatsaus (12/2026)</div><div class="doc-desc">1–2 sivun tiivistelmä johdolle ajankohtaisista sähköposti- ja deepfake-huijauksista.</div><div class="doc-cta">Avaa dokumentti &rarr;</div></a><a class="doc-card" href="docs/09_ALERT_PLAYBOOKS_PACK.pdf" target="_blank" rel="noopener"><div class="doc-top"><span class="doc-badge">PDF</span><span class="doc-size">73 KB</span></div><div class="doc-title">Hälytysesimerkit ja toimintamallit (Playbooks)</div><div class="doc-desc">Konkreettiset toimintaohjeet kaksoisverkkotunnus-, tietovuoto- ja toimittajahälytyksiin.</div><div class="doc-cta">Avaa dokumentti &rarr;</div></a></div></div><div class="doc-group"><h3>Talouspolitiikat (kaksoiskontrolli ja toimittajat)</h3><div class="doc-grid"><a class="doc-card" href="docs/06_POLICY_DUAL_CONTROL.pdf" target="_blank" rel="noopener"><div class="doc-top"><span class="doc-badge">PDF</span><span class="doc-size">52 KB</span></div><div class="doc-title">Kaksoiskontrollipolitiikka (Dual Control)</div><div class="doc-desc">Sitova hyväksyntäraja- ja neljän silmän periaate maksuliikenteeseen.</div><div class="doc-cta">Avaa dokumentti &rarr;</div></a><a class="doc-card" href="docs/07_POLICY_PAYMENT_CHANGE.pdf" target="_blank" rel="noopener"><div class="doc-top"><span class="doc-badge">PDF</span><span class="doc-size">52 KB</span></div><div class="doc-title">Tilinumero- ja maksutapamuutosten vahvistuspolitiikka</div><div class="doc-desc">Pakollinen varmistusprosessi ennen toimittajan IBAN- tai pankkitietojen muuttamista.</div><div class="doc-cta">Avaa dokumentti &rarr;</div></a><a class="doc-card" href="docs/08_POLICY_VENDOR_ONBOARDING.pdf" target="_blank" rel="noopener"><div class="doc-top"><span class="doc-badge">PDF</span><span class="doc-size">51 KB</span></div><div class="doc-title">Toimittajien käyttöönotto- ja tarkistuspolitiikka</div><div class="doc-desc">Uusien toimittajien taustatarkistus, rekisterivarmistus ja verkkotunnustarkastus.</div><div class="doc-cta">Avaa dokumentti &rarr;</div></a></div></div><div class="doc-group"><h3>Advanced: NIS2, eskalointi ja hälytysintegraatiot</h3><div class="doc-grid"><a class="doc-card" href="docs/10_NIS2_AUDIT_REPORTING_PACK.pdf" target="_blank" rel="noopener"><div class="doc-top"><span class="doc-badge">PDF</span><span class="doc-size">57 KB</span></div><div class="doc-title">NIS2- ja auditointiraportointipaketti</div><div class="doc-desc">Hallituksen ja auditoijan käyttöön tarkoitettu vaatimustenmukaisuus- ja raportointipohja.</div><div class="doc-cta">Avaa dokumentti &rarr;</div></a><a class="doc-card" href="docs/11_PRIORITY_ESCALATION_PROCESS_REVIEW.pdf" target="_blank" rel="noopener"><div class="doc-top"><span class="doc-badge">PDF</span><span class="doc-size">51 KB</span></div><div class="doc-title">Prioriteettieskalointi ja prosessikatselmointi</div><div class="doc-desc">Kriittisten hälytysten eskalointipolku, SLA-tavoitteet ja neljännesvuosittainen katselmointi.</div><div class="doc-cta">Avaa dokumentti &rarr;</div></a><a class="doc-card" href="docs/12_WEBHOOK_ALERT_TEMPLATES.pdf" target="_blank" rel="noopener"><div class="doc-top"><span class="doc-badge">PDF</span><span class="doc-size">66 KB</span></div><div class="doc-title">Slack &amp; Microsoft Teams -hälytysintegraatio-opas</div><div class="doc-desc">Valmiit webhook-pohjat ja allekirjoituksen (HMAC-SHA256) varmistusohje reaaliaikaisiin hälytyksiin.</div><div class="doc-cta">Avaa dokumentti &rarr;</div></a></div></div><div class="doc-group"><h3>AI BEC- ja deepfake-simulaatiopaketti</h3><div class="doc-grid"><a class="doc-card" href="docs/SIM_00_SIMULATION_PACK.pdf" target="_blank" rel="noopener"><div class="doc-top"><span class="doc-badge">PDF</span><span class="doc-size">73 KB</span></div><div class="doc-title">Neljännesvuosittainen AI BEC -simulaatiopaketti</div><div class="doc-desc">Kokonaispaketti harjoitusten läpivientiin, arviointiin ja tulosten raportointiin.</div><div class="doc-cta">Avaa dokumentti &rarr;</div></a><a class="doc-card" href="docs/SIM_ADVANCED_EXEC_DEEPFAKE.pdf" target="_blank" rel="noopener"><div class="doc-top"><span class="doc-badge">PDF</span><span class="doc-size">50 KB</span></div><div class="doc-title">Advanced: CEO/CFO-deepfake-harjoitus</div><div class="doc-desc">Johtotason tekoälyääni- ja videopuheluhuijausskenaario CARIO:n johdolle ja taloushallinnolle.</div><div class="doc-cta">Avaa dokumentti &rarr;</div></a><a class="doc-card" href="docs/SIM_01_EXECUTIVE_IMPERSONATION.pdf" target="_blank" rel="noopener"><div class="doc-top"><span class="doc-badge">PDF</span><span class="doc-size">65 KB</span></div><div class="doc-title">Simulaatio 1: Toimitusjohtajan nimissä tehty pyyntö</div><div class="doc-desc">Kiireellisen luottamuksellisen maksupyynnön sähköpostiskenaario ja arviointikriteerit.</div><div class="doc-cta">Avaa dokumentti &rarr;</div></a><a class="doc-card" href="docs/SIM_02_VENDOR_IBAN_CHANGE.pdf" target="_blank" rel="noopener"><div class="doc-top"><span class="doc-badge">PDF</span><span class="doc-size">66 KB</span></div><div class="doc-title">Simulaatio 2: Toimittajan IBAN-tilinumerohuijaus</div><div class="doc-desc">Väärennetyn laskun ja tilinumeromuutoksen tunnistusharjoitus ostoreskontralle.</div><div class="doc-cta">Avaa dokumentti &rarr;</div></a><a class="doc-card" href="docs/SIM_03_VOICE_DEEPFAKE_CALL.pdf" target="_blank" rel="noopener"><div class="doc-top"><span class="doc-badge">PDF</span><span class="doc-size">47 KB</span></div><div class="doc-title">Simulaatio 3: Äänideepfake-puheluharjoitus</div><div class="doc-desc">Käsikirjoitus ja tarkistuslista puhelimitse tulevien kiirepyyntöjen torjumiseen.</div><div class="doc-cta">Avaa dokumentti &rarr;</div></a><a class="doc-card" href="docs/SIM_REPORT_EVALUATION.pdf" target="_blank" rel="noopener"><div class="doc-top"><span class="doc-badge">PDF</span><span class="doc-size">49 KB</span></div><div class="doc-title">Simulaation arviointi- ja tulosraportti</div><div class="doc-desc">Valmis raporttipohja harjoituksen tulosten ja kehityskohteiden dokumentointiin.</div><div class="doc-cta">Avaa dokumentti &rarr;</div></a><a class="doc-card" href="docs/SIM_QUARTERLY_EXECUTIVE_REPORT.pdf" target="_blank" rel="noopener"><div class="doc-top"><span class="doc-badge">PDF</span><span class="doc-size">49 KB</span></div><div class="doc-title">Neljännesvuosittainen johdon yhteenvetoraportti</div><div class="doc-desc">Hallitukselle ja johdolle koottava neljännesvuosikatsaus BEC-valmiudesta.</div><div class="doc-cta">Avaa dokumentti &rarr;</div></a></div></div>
+  </section>
+  <footer class="footer">
+    <div>CARIO Shield · Advanced / Agent Defense — CARIO Intelligence Oy (cariointel.com)</div>
+    <div>Jatkuva valvonta aktiivinen · 100 % ilmainen staattinen julkaisu · Ei ulkoisia seuranta- tai CDN-riippuvuuksia</div>
+  </footer>
+</div>
+<script>
+(function() {
+  var root = document.documentElement;
+  var saved = null;
+  try { saved = localStorage.getItem("cario_portal_theme"); } catch (e) {}
+  if (saved === "light" || saved === "dark") { root.setAttribute("data-theme", saved); }
+  var btn = document.getElementById("theme-toggle");
+  if (btn) {
+    btn.addEventListener("click", function() {
+      var cur = root.getAttribute("data-theme") === "light" ? "dark" : "light";
+      root.setAttribute("data-theme", cur);
+      try { localStorage.setItem("cario_portal_theme", cur); } catch (e) {}
+    });
+  }
+  var copyBtns = document.querySelectorAll(".copy-btn");
+  for (var i = 0; i < copyBtns.length; i++) {
+    copyBtns[i].addEventListener("click", function(ev) {
+      var b = ev.currentTarget;
+      var targetId = b.getAttribute("data-copy-target");
+      var el = targetId ? document.getElementById(targetId) : null;
+      if (!el) return;
+      var txt = el.textContent || "";
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(txt).then(function() {
+          var prev = b.textContent;
+          b.textContent = "Kopioitu!";
+          setTimeout(function() { b.textContent = prev; }, 1500);
+        });
+      }
+    });
+  }
+})();
+</script>
+</body>
+</html>
