@@ -1,0 +1,121 @@
+CARIO SHIELD CARIO Intelligence Oy · Advanced / Agent Defense -paketti
+Luottamuksellinen – vain yrityksen CARIO Intelligence Oy sisäiseen käyttöön · CARIO Intelligence Oy 1
+DMARC / SPF / DKIM -konfigurointiohje
+Asiakas CARIO Intelligence Oy
+Ensisijainen
+verkkotunnus /
+tunnukset
+cariointel.com
+Toimiala B2B SaaS, AI & Cyber Defense
+Maa Suomi
+Kieli suomi
+Avainhenkilöt Aki Tähti (Toimitusjohtaja ja perustaja (CEO / Founder)); Taloushallinto (rooli
+nimeämättä) (Talousjohto / CFO (avoin rooli)); Ostoreskontra ja maksuliikenne
+(rooli nimeämättä) (Ostoreskontra / AP-hyväksyjä (avoin rooli))
+Päivämäärä 2026-12-28
+1. Miksi tämä on tärkeää yritykselle CARIO Intelligence Oy
+SPF, DKIM ja DMARC ovat DNS-tietueita, jotka kertovat vastaanottaville sähköpostipalvelimille,
+mitkä palvelimet saavat lähettää sähköpostia verkkotunnuksen cariointel.com nimissä ja mitä
+tehdä viesteille, jotka eivät läpäise näitä tarkistuksia. Oikein määritettyinä ne vaikeuttavat
+huomattavasti sellaisten sähköpostien lähettämistä, jotka näyttävät tulevan juuri tunnuksesta
+cariointel.com – esimerkiksi väärennetyn maksupyynnön henkilön nimeltä Aki Tähti nimissä.
+DMARC suojaa täsmälleen omaa verkkotunnustanne. Se ei suojaa samankaltaisilta
+verkkotunnuksilta, kuten cario-intel.com, cariointe1.com, cariointel.co. Niitä vastaan
+tarvitaan henkilöstön tietoisuutta (koulutuspaketti) ja varmistuskäytäntöä (toimintaohje).
+2. Verkkotunnuksen cariointel.com DNS-lähtötilanne
+(reaaliaikainen tarkistus)
+cariointel.com
+Alla olevat tietueet luettiin reaaliaikaisesti julkisesta DNS:stä 2026-12-28 12:49:41 UTC palvelun
+Google Public DNS (dns.google, DoH) kautta. Ne kuvaavat tilannetta vain kyseisellä hetkellä.
+Tietue Havaittu arvo Arvio
+SPF v=spf1 include:_spf.google.com
+~all
+SPF päättyy ~all (soft fail) – siirry
+tarkistuksen jälkeen -all-arvoon.
+DMARC DMARC-tietuetta ei löytynyt Julkaise DMARC aloittaen p=none (vaihe
+3).
+MX 1 smtp.google.com.
+Nimipalvelimet ns1hwy.name.com, ns2fln.name.com,
+ns3fqs.name.com, ns4jnz.name.com
+DKIM (tarkistetut
+yleiset selektorit)
+google Avain löytyi selektorille/selektoreille:
+google.
+3. Vaihe 1 – SPF
+SPF luettelee palvelimet, jotka saavat lähettää postia tunnukselle cariointel.com. Julkaise vain
+yksi SPF-tietue ja pysy 10 DNS-kyselyn rajan sisällä.
+Esimerkki (mukauta sähköpostipalveluntarjoajanne mukaan; alla Microsoft 365):
+cariointel.com. TXT "v=spf1 include:spf.protection.outlook.com -all"
+
+-- 1 of 3 --
+
+CARIO SHIELD CARIO Intelligence Oy · Advanced / Agent Defense -paketti
+Luottamuksellinen – vain yrityksen CARIO Intelligence Oy sisäiseen käyttöön · CARIO Intelligence Oy 2
+• Google Workspace: include:_spf.google.com
+• Lisää jokainen palvelu, joka lähettää sähköpostia tunnuksen cariointel.com nimissä (laskutus,
+uutiskirjeet, CRM), omalla include:-määrittelyllään.
+• Käytä testauksen aikana ~all ja -all, kun kaikki lähettäjät on lueteltu.
+4. Vaihe 2 – DKIM
+DKIM lisää lähtevään sähköpostiin kryptografisen allekirjoituksen. Ota DKIM-allekirjoitus käyttöön
+sähköpostialustallanne ja julkaise sen antamat avaimet.
+Microsoft 365 (julkaise kaksi CNAME-tietuetta, jotka näkyvät Defender-portaalissa):
+selector1._domainkey.cariointel.com. CNAME selector1-cariointel-com._domainkey.cariointel.onmicro
+soft.com.
+selector2._domainkey.cariointel.com. CNAME selector2-cariointel-com._domainkey.cariointel.onmicro
+soft.com.
+Google Workspace (hallintakonsoli → Sovellukset → Gmail → Sähköpostin todennus; selektori on
+usein google):
+google._domainkey.cariointel.com. TXT "v=DKIM1; k=rsa; p=<julkinen avain Google-hallinnasta>"
+5. Vaihe 3 – DMARC, käyttöönotto vaiheittain
+Siirry seuraavaan vaiheeseen vasta, kun DMARC-raportit osoittavat, että kaikki oikea posti
+läpäisee tarkistukset.
+Vaihe Käytäntö Kesto (ohjeellinen) Tavoite
+1 p=none 2–4 viikkoa Kerätä raportit ja löytää kaikki oikeat lähettäjät
+2 p=quaranti
+ne
+2–4 viikkoa Hylätyt viestit ohjataan roskapostiin
+3 p=reject pysyvä Hylätyt viestit torjutaan
+Vaihe 1 – seuranta:
+_dmarc.cariointel.com. TXT "v=DMARC1; p=none; rua=mailto:dmarc-reports@cariointel.com; fo=1; adki
+m=r; aspf=r"
+Vaihe 2 – karanteeni:
+_dmarc.cariointel.com. TXT "v=DMARC1; p=quarantine; pct=100; rua=mailto:dmarc-reports@cariointel.
+com; fo=1"
+Vaihe 3 – torjunta:
+_dmarc.cariointel.com. TXT "v=DMARC1; p=reject; rua=mailto:dmarc-reports@cariointel.com; fo=1"
+Luo raporttipostilaatikko tai -osoite dmarc-reports@cariointel.com ennen julkaisua tai käytä
+DMARC-raportointipalvelua.
+6. Tarkistuskomennot
+Linux / macOS (dig):
+dig +short TXT cariointel.com
+dig +short TXT _dmarc.cariointel.com
+dig +short TXT selector1._domainkey.cariointel.com
+dig +short CNAME selector1._domainkey.cariointel.com
+dig +short MX cariointel.com
+
+-- 2 of 3 --
+
+CARIO SHIELD CARIO Intelligence Oy · Advanced / Agent Defense -paketti
+Luottamuksellinen – vain yrityksen CARIO Intelligence Oy sisäiseen käyttöön · CARIO Intelligence Oy 3
+Windowsin komentokehote (nslookup):
+nslookup -type=TXT cariointel.com
+nslookup -type=TXT _dmarc.cariointel.com
+nslookup -type=TXT selector1._domainkey.cariointel.com
+Windows PowerShell:
+Resolve-DnsName -Type TXT cariointel.com
+Resolve-DnsName -Type TXT _dmarc.cariointel.com
+Resolve-DnsName -Type TXT selector1._domainkey.cariointel.com
+Lähetä myös testiviesti ulkoiseen postilaatikkoon ja tarkista otsikoista, että niissä lukee
+spf=pass, dkim=pass ja dmarc=pass.
+7. Tarkistuslista
+Listaa kaikki palvelut, jotka lähettävät sähköpostia tunnuksen cariointel.com nimissä.
+Julkaise yksi SPF-tietue, joka sisältää ne kaikki.
+Ota DKIM-allekirjoitus käyttöön ja julkaise DKIM-avaimet.
+Julkaise DMARC käytännöllä p=none ja raporttiosoitteella.
+Seuraa raportteja 2–4 viikkoa ja korjaa oikeat lähettäjät, jotka eivät läpäise tarkistusta.
+Siirry käytäntöön p=quarantine ja sitten p=reject.
+Toista tämä yrityksen CARIO Intelligence Oy kaikille muille verkkotunnuksille, myös
+pysäköidyille (v=spf1 -all ja p=reject).
+
+-- 3 of 3 --
+

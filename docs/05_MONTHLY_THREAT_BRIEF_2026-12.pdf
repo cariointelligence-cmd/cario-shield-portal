@@ -1,0 +1,52 @@
+CARIO SHIELD CARIO Intelligence Oy · Advanced / Agent Defense -paketti
+Luottamuksellinen – vain yrityksen CARIO Intelligence Oy sisäiseen käyttöön · CARIO Intelligence Oy 1
+Kuukauden AI BEC -uhkakatsaus – joulukuu 2026
+Asiakas CARIO Intelligence Oy
+Ensisijainen verkkotunnus /
+tunnukset
+cariointel.com
+Toimiala B2B SaaS, AI & Cyber Defense
+Maa Suomi
+Kieli suomi
+Avainhenkilöt Aki Tähti (Toimitusjohtaja ja perustaja (CEO / Founder)); Taloushallinto (rooli nimeämättä)
+(Talousjohto / CFO (avoin rooli)); Ostoreskontra ja maksuliikenne (rooli nimeämättä)
+(Ostoreskontra / AP-hyväksyjä (avoin rooli))
+Päivämäärä 2026-12-28
+Vastaanottaja: CARIO Intelligence Oy (B2B SaaS, AI & Cyber Defense, Suomi) · Verkkotunnus: cariointel.com
+Tilanteen yleiskuva tässä kuussa
+Toimitusjohtajahuijaukset (Business Email Compromise) ovat edelleen yksi kalleimmista kyberrikollisuuden muodoista
+eurooppalaisille yrityksille, ja generatiivinen tekoäly on poistanut monia vanhoja varoitusmerkkejä. Huijausviestit
+kirjoitetaan nykyään sujuvasti vastaanottajan omalla kielellä, toimittajien sähköpostiketjuja kaapataan
+postilaatikkomurtojen jälkeen, ja kloonattua ääntä käytetään painostamiseen puhelimessa. Toimialalla: B2B SaaS, AI
+& Cyber Defense riskialttein hetki on toimittajan maksutietojen muutos sekä jokainen kiireellinen maksupyyntö, joka
+näyttää tulevan johdolta.
+Neljä seurattavaa toimintatapaa
+1. Laskujen ohjaaminen ja toimittajan tilitietojen muutokset
+Viesti, joka näyttää tulevan taholta Google Workspace, pyytää maksamaan laskun ”uudelle” pankkitilille ja vetoaa
+usein tilintarkastukseen, pankkien yhdistymiseen tai maksupalvelun vaihtoon. Yritykselle CARIO Intelligence Oy:
+jokainen tilitietojen muutos jäädytetään, kunnes se on vahvistettu takaisinsoitolla tunnettuun numeroon.
+2. Johdon nimissä esiintyminen ja äänen kloonaus
+Hyökkääjät esiintyvät henkilönä Aki Tähti (Toimitusjohtaja ja perustaja (CEO / Founder)) tai Taloushallinto (rooli
+nimeämättä) (Talousjohto / CFO (avoin rooli)) sähköpostitse, viestisovelluksessa tai kloonatulla äänellä ja pyytävät
+kiireellistä, luottamuksellista siirtoa. Yritykselle CARIO Intelligence Oy: mitään maksua ei tehdä pelkän äänen tai
+sähköpostin perusteella; varmista asia tunnetusta sisäisestä numerosta.
+3. Samankaltaiset verkkotunnukset
+Verkkotunnuksia, jotka muistuttavat tunnusta cariointel.com (esimerkiksi cario-intel.com, cariointe1.com,
+cariointel.co), käytetään uskottavien sähköpostien lähettämiseen. Yritykselle CARIO Intelligence Oy: tarkista
+lähettäjän koko osoite ja pidä tunnuksen cariointel.com DMARC torjuntatilassa (p=quarantine tai p=reject).
+4. Murretut toimittajien postilaatikot
+Kun oikean toimittajan postilaatikko on kaapattu, huijari vastaa aidon ketjun sisällä. Sähköposti on aito – vain tilitiedot
+eivät ole. Yritykselle CARIO Intelligence Oy: ketjun aitous ei ole todiste; takaisinsoittosääntö pätee edelleen.
+Suositellut toimet yritykselle CARIO Intelligence Oy tässä kuussa
+Varmista, että toimittajien ja hyväksyjien hyväksytty takaisinsoittoluettelo on ajan tasalla.
+Muistuta ostoreskontraa (Ostoreskontra ja maksuliikenne (rooli nimeämättä)) ja hankintaa ([hankintavastaavan
+nimi]) tilimuutoksen jäädytysmenettelystä.
+Tarkista verkkotunnuksen cariointel.com DMARC-käytäntö (ks. DMARC-ohje ja DNS-lähtötilanne).
+Pidä taloustiimille 15 minuutin kertaus yhdestä koulutusmoduulista.
+Ilmoita jokaisesta epäilyttävästä viestistä: Taloushallinto (rooli nimeämättä), vaikka mitään ei olisi tapahtunut.
+Lähteet ja menetelmä: katsaus tiivistää hyvin dokumentoituja, toistuvia AI BEC -toimintatapoja, joista eurooppalaiset
+ja kansainväliset viranomaiset ja tietoturvatiimit ovat raportoineet (esim. ENISA Threat Landscape, FBI IC3:n
+BEC-raportointi). Se ei väitä, että yrityksessä CARIO Intelligence Oy olisi tapahtunut mitään häiriötä.
+
+-- 1 of 1 --
+

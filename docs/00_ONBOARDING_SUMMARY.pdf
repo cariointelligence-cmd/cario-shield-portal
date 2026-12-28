@@ -1,0 +1,247 @@
+CARIO SHIELD CARIO Intelligence Oy · Advanced / Agent Defense -paketti
+Luottamuksellinen – vain yrityksen CARIO Intelligence Oy sisäiseen käyttöön · CARIO Intelligence Oy 1
+CARIO Shield Advanced / Agent Defense –
+käyttöönoton yhteenveto
+Asiakas CARIO Intelligence Oy
+Ensisijainen
+verkkotunnus /
+tunnukset
+cariointel.com
+Toimiala B2B SaaS, AI & Cyber Defense
+Maa Suomi
+Kieli suomi
+Avainhenkilöt Aki Tähti (Toimitusjohtaja ja perustaja (CEO / Founder)); Taloushallinto (rooli
+nimeämättä) (Talousjohto / CFO (avoin rooli)); Ostoreskontra ja maksuliikenne
+(rooli nimeämättä) (Ostoreskontra / AP-hyväksyjä (avoin rooli))
+Päivämäärä 2026-12-28
+Tämä yhteenveto vahvistaa yritykselle CARIO Intelligence Oy tuotetun Advanced / Agent
+Defense -paketin. Se sisältää kaikki Starter / Shield- ja Professional / Guard -pakettien aineistot
+sekä auditointi- ja NIS2-valmiin raportointipaketin, priorisoidun eskalointipolun ja
+neljännesvuosittaisen prosessikatselmuksen, Slack- ja Microsoft Teams -webhook-mallit sekä
+neljännesvuosittaisen deepfake- ja äänisimulaation, joka kohdistuu toimitusjohtajaan ja
+talousjohtajaan. Kaikki aineistot on tuotettu alla luetelluista asiakasmuuttujista.
+Käytetyt asiakastiedot
+Asiakas CARIO Intelligence Oy
+Ensisijainen verkkotunnus /
+tunnukset
+cariointel.com
+Toimiala B2B SaaS, AI & Cyber Defense
+Maa Suomi
+Kieli suomi
+Avainhenkilöt Aki Tähti (Toimitusjohtaja ja perustaja (CEO / Founder)); Taloushallinto
+(rooli nimeämättä) (Talousjohto / CFO (avoin rooli)); Ostoreskontra ja
+maksuliikenne (rooli nimeämättä) (Ostoreskontra / AP-hyväksyjä
+(avoin rooli))
+Päivämäärä 2026-12-28
+Toimittajat Google Workspace, Vercel, Stripe, Resend
+Pankin yhteystiedot —
+Advanced / Agent Defense -paketin laajuus
+Osa Sisältyy Missä
+Kaikki Starter / Shield- ja Professional / Guard
+-paketeista
+Kyllä 00–09 ja simulation/
+Auditointi- ja NIS2-valmis raportointipaketti (21
+artiklan kartoitus, kansallisen CSIRT-toimijan
+mallit, tyhjä näyttörekisteri ja
+neljännesvuosittainen hyväksyntä)
+Kyllä 10 (MD, PDF, DOCX)
+
+-- 1 of 4 --
+
+CARIO SHIELD CARIO Intelligence Oy · Advanced / Agent Defense -paketti
+Luottamuksellinen – vain yrityksen CARIO Intelligence Oy sisäiseen käyttöön · CARIO Intelligence Oy 2
+Osa Sisältyy Missä
+Priorisoitu eskalointipolku (15 minuutin SLA) ja
+neljännesvuosittainen talousprosessin
+katselmus
+Kyllä 11 (MD, PDF, DOCX)
+Slack- ja Microsoft Teams -hälytyswebhookien
+käyttöönotto ja esimerkkisisällöt
+Kyllä 12 (MD, PDF) ja
+webhooks/
+Neljännesvuosittainen deepfake- ja
+äänisimulaatio, kohteina CEO ja CFO
+Kyllä simulation/SIM_ADVANC
+ED_EXEC_DEEPFAKE
+Jatkuva autonominen agentti verkkotunnuksille,
+vuodoille, julkisille signaaleille ja
+toimittajamuutoksille
+Otetaan käyttöön käyttöönoton
+jälkeen (ks. alla)
+valvontapalvelu
+Tuotetut aineistot
+# Aineisto Tiedostot
+1 AI BEC -tietoisuuskoulutuspaketti (6 moduulia) 01_AWARENESS_TRAINING_PACK.md,
+01_AWARENESS_TRAINING_PACK.pdf,
+01_AWARENESS_TRAINING_PACK.docx
+2 Kaksoishyväksynnän ja erilliskanavaisen
+varmistuksen toimintaohje
+02_DUAL_APPROVAL_OOB_PLAYBOOK.md,
+02_DUAL_APPROVAL_OOB_PLAYBOOK.pdf,
+02_DUAL_APPROVAL_OOB_PLAYBOOK.docx
+3 DMARC / SPF / DKIM -konfigurointiohje ja
+DNS-lähtötilanne
+03_DMARC_SPF_DKIM_GUIDE.md,
+03_DMARC_SPF_DKIM_GUIDE.pdf
+4 Yksisivuinen toimintaohje taloushallinnolle /
+ostoreskontraan häiriötilanteisiin
+04_INCIDENT_RESPONSE_SHEET.md,
+04_INCIDENT_RESPONSE_SHEET.pdf,
+04_INCIDENT_RESPONSE_SHEET.docx
+5 Kuukauden lyhyt uhkakatsaus 05_MONTHLY_THREAT_BRIEF_2026-12.md,
+05_MONTHLY_THREAT_BRIEF_2026-12.pdf
+6 AI BEC -simulaatiopaketti (3 skenaariota +
+arviointiraportti) – Skenaario 1 – Johdon nimissä
+esiintyminen: kiireellinen toimittajamaksu
+simulation/SIM_01_EXECUTIVE_IMPERSONATIO
+N.md, simulation/SIM_01_EXECUTIVE_IMPERSO
+NATION.pdf, simulation/SIM_01_EXECUTIVE_IMP
+ERSONATION.docx
+7 AI BEC -simulaatiopaketti (3 skenaariota +
+arviointiraportti) – Skenaario 2 – Toimittajan
+IBAN-numeron / pankkitilin muutos
+simulation/SIM_02_VENDOR_IBAN_CHANGE.md,
+simulation/SIM_02_VENDOR_IBAN_CHANGE.pdf,
+simulation/SIM_02_VENDOR_IBAN_CHANGE.doc
+x
+8 AI BEC -simulaatiopaketti (3 skenaariota +
+arviointiraportti) – Skenaario 3 – Tekoälyääni /
+deepfake-puhelu
+simulation/SIM_03_VOICE_DEEPFAKE_CALL.md,
+simulation/SIM_03_VOICE_DEEPFAKE_CALL.pdf,
+simulation/SIM_03_VOICE_DEEPFAKE_CALL.doc
+x
+9 AI BEC -simulaatiopaketti (3 skenaariota +
+arviointiraportti) – AI BEC -simulaatiopaketti –
+sähköposti- ja ääniskenaariot
+simulation/SIM_00_SIMULATION_PACK.md,
+simulation/SIM_00_SIMULATION_PACK.pdf,
+simulation/SIM_00_SIMULATION_PACK.docx
+10 AI BEC -simulaatiopaketti (3 skenaariota +
+arviointiraportti) – Simulaation toteutus- ja
+arviointiraportti
+simulation/SIM_REPORT_EVALUATION.md,
+simulation/SIM_REPORT_EVALUATION.pdf,
+simulation/SIM_REPORT_EVALUATION.docx
+11 Yksityiskohtainen kuukausittainen uhkakatsaus
+(Professional)
+05_MONTHLY_THREAT_BRIEF_DETAILED_2026-
+12.md, 05_MONTHLY_THREAT_BRIEF_DETAILED
+_2026-12.pdf
+12 Kaksoisvalvonnan ja maksujen hyväksynnän
+politiikka
+06_POLICY_DUAL_CONTROL.md,
+06_POLICY_DUAL_CONTROL.pdf,
+06_POLICY_DUAL_CONTROL.docx
+
+-- 2 of 4 --
+
+CARIO SHIELD CARIO Intelligence Oy · Advanced / Agent Defense -paketti
+Luottamuksellinen – vain yrityksen CARIO Intelligence Oy sisäiseen käyttöön · CARIO Intelligence Oy 3
+# Aineisto Tiedostot
+13 Maksu- ja pankki- / IBAN-muutosten
+varmistuspolitiikka
+07_POLICY_PAYMENT_CHANGE.md,
+07_POLICY_PAYMENT_CHANGE.pdf,
+07_POLICY_PAYMENT_CHANGE.docx
+14 Toimittajien käyttöönoton ja perustietojen
+varmistuksen politiikka
+08_POLICY_VENDOR_ONBOARDING.md,
+08_POLICY_VENDOR_ONBOARDING.pdf,
+08_POLICY_VENDOR_ONBOARDING.docx
+15 Esimerkkihälytysten ja toimintaohjeiden paketti 09_ALERT_PLAYBOOKS_PACK.md,
+09_ALERT_PLAYBOOKS_PACK.pdf,
+09_ALERT_PLAYBOOKS_PACK.docx
+16 Neljännesvuosittainen simulaatio – johdon
+raporttipohja
+simulation/SIM_QUARTERLY_EXECUTIVE_REPOR
+T.md, simulation/SIM_QUARTERLY_EXECUTIVE_
+REPORT.pdf, simulation/SIM_QUARTERLY_EXEC
+UTIVE_REPORT.docx
+17 Auditointi- ja NIS2-valmis raportointipaketti 10_NIS2_AUDIT_REPORTING_PACK.md,
+10_NIS2_AUDIT_REPORTING_PACK.pdf,
+10_NIS2_AUDIT_REPORTING_PACK.docx
+18 Priorisoitu eskalointipolku ja
+neljännesvuosittainen prosessikatselmus
+11_PRIORITY_ESCALATION_PROCESS_REVIEW.
+md, 11_PRIORITY_ESCALATION_PROCESS_REVI
+EW.pdf, 11_PRIORITY_ESCALATION_PROCESS_R
+EVIEW.docx
+19 Slack- ja Microsoft Teams -hälytyswebhookien
+mallit
+12_WEBHOOK_ALERT_TEMPLATES.md,
+12_WEBHOOK_ALERT_TEMPLATES.pdf
+20 Slack- ja Microsoft Teams -hälytyswebhookien
+mallit – JSON
+webhooks/slack_alert_template.json,
+webhooks/teams_alert_template.json
+21 Neljännesvuosittainen CEO/CFO-deepfake- ja
+äänisimulaatiopaketti
+simulation/SIM_ADVANCED_EXEC_DEEPFAKE.m
+d, simulation/SIM_ADVANCED_EXEC_DEEPFAKE.
+pdf, simulation/SIM_ADVANCED_EXEC_DEEPFA
+KE.docx
+22 Hallituksen ja operaatiotiimin hallintanäkymät
+(HTML)
+dashboards/board_dashboard.html,
+dashboards/ops_dashboard.html,
+dashboards/dashboard_data.json
+DNS-lähtötilanne (reaaliaikainen tarkistus)
+cariointel.com
+Alla olevat tietueet luettiin reaaliaikaisesti julkisesta DNS:stä 2026-12-28 12:49:41 UTC palvelun
+Google Public DNS (dns.google, DoH) kautta. Ne kuvaavat tilannetta vain kyseisellä hetkellä.
+Tietue Havaittu arvo Arvio
+SPF v=spf1 include:_spf.google.com
+~all
+SPF päättyy ~all (soft fail) – siirry
+tarkistuksen jälkeen -all-arvoon.
+DMARC DMARC-tietuetta ei löytynyt Julkaise DMARC aloittaen p=none (vaihe
+3).
+MX 1 smtp.google.com.
+Nimipalvelimet ns1hwy.name.com, ns2fln.name.com,
+ns3fqs.name.com, ns4jnz.name.com
+DKIM (tarkistetut
+yleiset selektorit)
+google Avain löytyi selektorille/selektoreille:
+google.
+
+-- 3 of 4 --
+
+CARIO SHIELD CARIO Intelligence Oy · Advanced / Agent Defense -paketti
+Luottamuksellinen – vain yrityksen CARIO Intelligence Oy sisäiseen käyttöön · CARIO Intelligence Oy 4
+Jatkuva valvonta – käyttöönotto
+Advanced / Agent Defense sisältää jatkuvan autonomisen agentin, joka valvoo yrityksen CARIO
+Intelligence Oy samankaltaisia verkkotunnuksia, julkisia vuotosignaaleja ja toimittajamuutoksia
+ja tuottaa jäsenneltyjä hälytyksiä. Asiakirjojen luonti ei käynnistä agenttia eikä suorita
+samankaltaisten verkkotunnusten, vuotojen tai toimittajien skannausta, joten tämä paketti ei
+sisällä valvontatuloksia. Agentti otetaan käyttöön CARIO Shield -hakemistossa seuraavasti:
+python3 -m monitor.cli agent-run --config clients/cario_intelligence_oy.json --interval 21600
+Valinnainen hälytysten toimitus Slackiin tai Microsoft Teamsiin (webhook-osoite säilytetään
+ympäristömuuttujassa, eikä sitä tallenneta versionhallintaan):
+python3 -m monitor.cli agent-run --config clients/cario_intelligence_oy.json --interval 21600 --sla
+ck-webhook "$CARIO_SLACK_WEBHOOK_URL"
+python3 -m monitor.cli agent-run --config clients/cario_intelligence_oy.json --interval 21600 --tea
+ms-webhook "$CARIO_TEAMS_WEBHOOK_URL"
+Väli annetaan sekunteina (21600 = 6 tuntia). Professional-paketin kertaluonteinen skannaus on
+edelleen käytettävissä komennolla python3 -m monitor.cli scan-all --config
+clients/cario_intelligence_oy.json. Hälytykset käsitellään priorisoidun eskalointipolun (11)
+ja hälytysten toimintaohjepaketin (09) mukaisesti.
+Seuraavat vaiheet
+1 Johto (Aki Tähti, Taloushallinto (rooli nimeämättä)) käy läpi NIS2-raportointipaketin (10) ja
+vahvistaa, onko CARIO Intelligence Oy keskeinen tai tärkeä toimija vai käytetäänkö pakettia
+hyvänä käytäntönä.
+2 Asiakirjassa 11 nimetyt eskaloinnin vastuuhenkilöt vahvistavat 15 minuutin polun ja pankin
+petostorjunnan yhteystiedon.
+3 Autonominen agentti otetaan käyttöön yllä kuvatulla tavalla; Slack- tai Teams-toimitus on
+valinnainen.
+4 IT säilyttää webhook-osoitteet vain ympäristömuuttujissa ja tekee testin kansion webhooks/
+esimerkkisisällöillä.
+5 Neljännesvuosittainen deepfake- ja äänisimulaatio, jonka kohteina ovat Aki Tähti ja
+Taloushallinto (rooli nimeämättä), aikataulutetaan; pisteet kirjataan vasta harjoituksen jälkeen
+tyhjään arviointipohjaan.
+6 Professional- ja Starter-vaiheet ovat edelleen voimassa: talouspolitiikat, koulutus,
+DMARC-tarkistus ja tulostettu häiriökortti ostoreskontran työpisteissä.
+Luontiaika: 3.4 s
+
+-- 4 of 4 --
+
