@@ -1,0 +1,35 @@
+{
+  "document_type": "24h_early_warning",
+  "generated_at": "2026-12-28T15:35:51Z",
+  "recipient_csirt": {
+    "authority": "Traficom — National Cyber Security Centre Finland (NCSC-FI / Kyberturvallisuuskeskus)",
+    "portal": "https://www.kyberturvallisuuskeskus.fi/en/report",
+    "email": "cert@traficom.fi",
+    "legal_basis": "NIS2 Directive (EU 2022/2555) Art. 23 & Finnish Cybersecurity Act"
+  },
+  "reporting_entity": {
+    "company_legal_name": "CARIO Intelligence Oy",
+    "primary_domain": "cariointel.com",
+    "country": "FI",
+    "industry": "B2B SaaS, AI & Cyber Defense",
+    "dpo_or_security_contact": "general@cariointel.com"
+  },
+  "incident": {
+    "incident_id": "INC-20261228-CARIOINTEL",
+    "detected_at": "2026-12-28T15:35:51Z",
+    "severity": "MEDIUM",
+    "suspected_unlawful_or_malicious": true,
+    "cross_border_impact_suspected": false,
+    "summary": "Suspicious BEC / cyber intrusion indicator detected by CARIO Shield.",
+    "mitre_attack_techniques": [
+      "T1656",
+      "T1566.002"
+    ],
+    "iocs": [],
+    "containment_actions_taken": [
+      "Activated CARIO Shield Auto-Blocker v2 feeds across mail gateway and DNS",
+      "Enforced Out-of-Band dual-approval hold on pending wire/IBAN changes"
+    ]
+  },
+  "chain_of_custody_sha256": "a6861cfe388e7152d14eca85eda61ab3dbe7df30d08531475782e6eee2f763d9"
+}

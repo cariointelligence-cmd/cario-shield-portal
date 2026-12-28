@@ -1,14 +1,22 @@
 {
   "active": true,
-  "engine": "CARIO Shield 24/7 Cloud Threat Watch (GitHub Actions)",
-  "schedule": "Every 4 hours (24/7)",
-  "updated_at_utc": "2026-12-28T14:27:05Z",
-  "last_scan": "2026-12-28 16:27 EET (UTC+2)",
-  "next_scan": "2026-12-28 20:27 EET (UTC+2)",
-  "total_scans": 9,
+  "schedule": "4h (GitHub Actions 24/7) + 6h (Local Daemon)",
+  "last_scan": "2026-12-28 17:35 EET (UTC+2)",
+  "next_scan": "2026-12-28 21:35 EET (UTC+2)",
+  "total_scans": 20,
   "sources_ok": 5,
-  "sources_total": 5,
+  "sources_total": 6,
   "filtered_unrelated_count": 2,
+  "filtered_unrelated_domains": [
+    {
+      "domain": "ariointel.com",
+      "reason": "Unrelated aviation analytics company (ArioIntel | Flight Data Analysis, registered 2024)"
+    },
+    {
+      "domain": "caiointel.com",
+      "reason": "Unrelated Brazilian AI cost intelligence company (CAIO — Inteligência de custo de IA)"
+    }
+  ],
   "watched_assets": {
     "domains": 1,
     "vendors": 4,
@@ -16,24 +24,7 @@
     "permutations": 25,
     "feeds": 5
   },
-  "dns_posture": {
-    "domain": "cariointel.com",
-    "checked_at_utc": "2026-12-28T14:27:05Z",
-    "mx_present": true,
-    "spf_present": true,
-    "dmarc_present": false,
-    "caa_present": false,
-    "dmarc_record": null
-  },
   "advisories": [
-    {
-      "source": "CISA Known Exploited Vulnerabilities",
-      "region": "GLOBAL",
-      "title": "CVE-2026-146879: Mitel MiCollab — Mitel MiCollab Use of Hard-coded Credentials Vulnerability",
-      "date": "2026-12-18",
-      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-146879",
-      "relevance": "BEC / Identity / Email"
-    },
     {
       "source": "CISA Known Exploited Vulnerabilities",
       "region": "GLOBAL",
@@ -53,25 +44,9 @@
     {
       "source": "CISA Known Exploited Vulnerabilities",
       "region": "GLOBAL",
-      "title": "CVE-2024-3157: Google Chromium — Google Chromium Out-of-Bounds Write Vulnerability",
-      "date": "2026-12-16",
-      "url": "https://nvd.nist.gov/vuln/detail/CVE-2024-3157",
-      "relevance": "BEC / Identity / Email"
-    },
-    {
-      "source": "CISA Known Exploited Vulnerabilities",
-      "region": "GLOBAL",
-      "title": "CVE-2026-120017: SAP NetWeaver AS ABAP and ABAP Platform — SAP NetWeaver AS ABAP and ABAP Platform Improper Verification of Cryptographic Signature Vulnerabilit",
+      "title": "CVE-2026-120017: SAP NetWeaver AS ABAP and ABAP Platform — SAP NetWeaver AS ABAP and ABAP Platform Improper Verification of Cryptographic Signature Vulnerability",
       "date": "2026-12-16",
       "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-120017",
-      "relevance": "BEC / Identity / Email"
-    },
-    {
-      "source": "CISA Known Exploited Vulnerabilities",
-      "region": "GLOBAL",
-      "title": "CVE-2026-58072: Veeam Service Provider Console — Veeam Service Provider Console Path Traversal Vulnerability",
-      "date": "2026-12-16",
-      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-58072",
       "relevance": "BEC / Identity / Email"
     },
     {
@@ -85,66 +60,91 @@
     {
       "source": "CISA Known Exploited Vulnerabilities",
       "region": "GLOBAL",
-      "title": "CVE-2024-38474: Apache HTTP Server — Apache HTTP Server Improper Encoding or Escaping of Output Vulnerability",
-      "date": "2026-12-16",
-      "url": "https://nvd.nist.gov/vuln/detail/CVE-2024-38474",
-      "relevance": "BEC / Identity / Email"
-    },
-    {
-      "source": "CISA Known Exploited Vulnerabilities",
-      "region": "GLOBAL",
-      "title": "CVE-2026-142383: Fortinet FortiWeb — Fortinet FortiWeb Path Traversal Vulnerability",
-      "date": "2026-12-16",
-      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-142383",
-      "relevance": "BEC / Identity / Email"
-    },
-    {
-      "source": "CISA Known Exploited Vulnerabilities",
-      "region": "GLOBAL",
-      "title": "CVE-2026-131524: Cisco Secure Firewall Adaptive Security Appliance (ASA) Software and Secure Firewall Threat Defense (FTD) Software — Cisco Secure Firewall Adap",
-      "date": "2026-12-16",
-      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-131524",
-      "relevance": "BEC / Identity / Email"
-    },
-    {
-      "source": "CISA Known Exploited Vulnerabilities",
-      "region": "GLOBAL",
-      "title": "CVE-2026-145705: Microsoft Windows — Microsoft Windows Out-of-bounds Read Vulnerability",
-      "date": "2026-12-16",
-      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-145705",
-      "relevance": "BEC / Identity / Email"
-    },
-    {
-      "source": "CISA Known Exploited Vulnerabilities",
-      "region": "GLOBAL",
-      "title": "CVE-2026-142119: ONLYOFFICE Workspace — ONLYOFFICE Workspace Insufficient Verification of Data Authenticity Vulnerability",
-      "date": "2026-12-15",
-      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-142119",
-      "relevance": "BEC / Identity / Email"
-    },
-    {
-      "source": "CISA Known Exploited Vulnerabilities",
-      "region": "GLOBAL",
-      "title": "CVE-2026-140097: Vite Vite — Vite Improper Encoding or Escaping of Output Vulnerability",
-      "date": "2026-12-11",
-      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-140097",
-      "relevance": "BEC / Identity / Email"
-    },
-    {
-      "source": "CISA Known Exploited Vulnerabilities",
-      "region": "GLOBAL",
-      "title": "CVE-2026-147577: Fortinet FortiAnalyzer and FortiManager — Fortinet FortiAnalyzer and FortiManager Improper Authentication Vulnerability",
+      "title": "CVE-2026-136858: JetBrains TeamCity — JetBrains TeamCity Authorization Bypass Through User-Controlled Key Vulnerability",
       "date": "2026-12-10",
-      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-147577",
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-136858",
       "relevance": "BEC / Identity / Email"
     },
     {
       "source": "CISA Known Exploited Vulnerabilities",
       "region": "GLOBAL",
-      "title": "CVE-2026-105519: Microsoft Windows — Microsoft Windows Improper Resolution of Path Equivalence Vulnerability",
-      "date": "2026-12-10",
-      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-105519",
+      "title": "CVE-2026-131530: Cisco Secure Email Gateway — Cisco Secure Email Gateway Improper Neutralization of Directives in Dynamically Evaluated Code Vulnerability",
+      "date": "2026-12-09",
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-131530",
+      "relevance": "BEC / Identity / Email"
+    },
+    {
+      "source": "CISA Known Exploited Vulnerabilities",
+      "region": "GLOBAL",
+      "title": "CVE-2026-145693: Microsoft Exchange Server — Microsoft Exchange Server Improper Neutralization of Input During Web Page Generation (Cross-site Scripting) Vulnerability",
+      "date": "2026-12-07",
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-145693",
+      "relevance": "BEC / Identity / Email"
+    },
+    {
+      "source": "CISA Known Exploited Vulnerabilities",
+      "region": "GLOBAL",
+      "title": "CVE-2026-132224: Optimizely Web Experimentation — Optimizely Web Experimentation External Control of Critical State Data Vulnerability",
+      "date": "2026-11-24",
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-132224",
+      "relevance": "BEC / Identity / Email"
+    },
+    {
+      "source": "CISA Known Exploited Vulnerabilities",
+      "region": "GLOBAL",
+      "title": "CVE-2026-124194: Microsoft Office — Microsoft Office Outlook Missing User Interaction for Potentially Unsafe Action Vulnerability",
+      "date": "2026-11-10",
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-124194",
+      "relevance": "BEC / Identity / Email"
+    },
+    {
+      "source": "CISA Known Exploited Vulnerabilities",
+      "region": "GLOBAL",
+      "title": "CVE-2026-111560: Barracuda Networks Multiple Products — Barracuda Networks Multiple Products OS Command Injection Vulnerability",
+      "date": "2026-11-10",
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-111560",
+      "relevance": "BEC / Identity / Email"
+    },
+    {
+      "source": "CISA Known Exploited Vulnerabilities",
+      "region": "GLOBAL",
+      "title": "CVE-2026-116606: Barracuda Networks Barracuda Email Security Gateway (ESG) — Barracuda Networks Email Security Gateway (ESG) Authentication Bypass Using an Alternate Path or Channel Vulnerability",
+      "date": "2026-11-10",
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-116606",
+      "relevance": "BEC / Identity / Email"
+    },
+    {
+      "source": "CISA Known Exploited Vulnerabilities",
+      "region": "GLOBAL",
+      "title": "CVE-2026-116779: SignalWire FreeSwitch — SignalWire FreeSwitch Code Injection Vulnerability",
+      "date": "2026-11-09",
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-116779",
+      "relevance": "BEC / Identity / Email"
+    },
+    {
+      "source": "CISA Known Exploited Vulnerabilities",
+      "region": "GLOBAL",
+      "title": "CVE-2026-19868: SonicWall SonicOS SSLVPN — SonicWall SonicOS SSLVPN Use of Single-factor Authentication Vulnerability",
+      "date": "2026-11-06",
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-19868",
+      "relevance": "BEC / Identity / Email"
+    },
+    {
+      "source": "CISA Known Exploited Vulnerabilities",
+      "region": "GLOBAL",
+      "title": "CVE-2026-102764: BeyondTrust Remote Support — BeyondTrust Remote Support Authentication Bypass by Spoofing Vulnerability",
+      "date": "2026-10-16",
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-102764",
+      "relevance": "BEC / Identity / Email"
+    },
+    {
+      "source": "CISA Cybersecurity Advisories",
+      "region": "GLOBAL",
+      "title": "CISA Adds Three Known Exploited Vulnerabilities to Catalog",
+      "date": "Thu, 17 De",
+      "url": "https://www.cisa.gov/news-events/alerts/2026/12/17/cisa-adds-three-known-exploited-vulnerabilities-catalog",
       "relevance": "BEC / Identity / Email"
     }
-  ]
+  ],
+  "updated_at_utc": "2026-12-28T15:35:51Z"
 }
