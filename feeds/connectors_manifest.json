@@ -1,0 +1,110 @@
+{
+  "schema_version": "2.0",
+  "generated_at": "2026-12-28T15:35:51Z",
+  "primary_domain": "cariointel.com",
+  "tier": "advanced",
+  "sha256": "95bee449bb439dfe48e83e88f51748471c33709b8c9b70efc7e3bdf85ad762a0",
+  "enabled_count": 9,
+  "total_connectors": 9,
+  "connectors": [
+    {
+      "id": "google_workspace",
+      "platform": "Google Workspace",
+      "min_tier": "starter",
+      "enabled": true,
+      "feed_file": "google_workspace_blocklist.csv",
+      "setup_time": "2 min",
+      "one_line_cmd": "Admin Console -> Apps -> Google Workspace -> Gmail -> Spam, Phishing & Malware -> Blocked Senders -> Import CSV",
+      "instructions_en": "Upload google_workspace_blocklist.csv in Google Admin Console to block all confirmed impersonation domains immediately.",
+      "instructions_fi": "Lataa google_workspace_blocklist.csv Google Admin Consoleen estääksesi varmistetut huijausverkkotunnukset välittömästi."
+    },
+    {
+      "id": "firewall_domain_edl",
+      "platform": "Firewall EDL / Pi-hole / NextDNS (Domains)",
+      "min_tier": "starter",
+      "enabled": true,
+      "feed_file": "blocked_domains.txt",
+      "setup_time": "1 min",
+      "one_line_cmd": "curl -fsSL https://<portal-host>/feeds/blocked_domains.txt -o /etc/cario-shield/blocked_domains.txt",
+      "instructions_en": "Point Palo Alto EDL, Fortinet Threat Feed, pfSense pfBlockerNG, Pi-hole, or NextDNS directly to blocked_domains.txt.",
+      "instructions_fi": "Osoita Palo Alto EDL, Fortinet, pfSense, Pi-hole tai NextDNS suoraan blocked_domains.txt-syötteeseen."
+    },
+    {
+      "id": "m365_exchange_online",
+      "platform": "Microsoft 365 Exchange Online (Idempotent PowerShell)",
+      "min_tier": "professional",
+      "enabled": true,
+      "feed_file": "m365_transport_rule.ps1",
+      "setup_time": "2 min",
+      "one_line_cmd": "pwsh -File ./feeds/m365_transport_rule.ps1",
+      "instructions_en": "Idempotent script: creates or updates the CARIO Shield BEC transport rule safely without errors on repeat runs.",
+      "instructions_fi": "Idempotentti skripti: luo tai päivittää Exchange Online BEC-säännön turvallisesti ilman virheitä toistuvilla ajoilla."
+    },
+    {
+      "id": "m365_defender_tab",
+      "platform": "Microsoft Defender for Office 365 (Tenant Allow/Block List)",
+      "min_tier": "professional",
+      "enabled": true,
+      "feed_file": "m365_defender_tab_list.csv",
+      "setup_time": "2 min",
+      "one_line_cmd": "security.microsoft.com -> Policies & Rules -> Threat policies -> Tenant Allow/Block Lists -> Domains -> Import CSV",
+      "instructions_en": "Import m365_defender_tab_list.csv directly into Microsoft Defender Tenant Allow/Block Lists.",
+      "instructions_fi": "Tuo m365_defender_tab_list.csv suoraan Microsoft Defenderin Tenant Allow/Block -listaan."
+    },
+    {
+      "id": "cloudflare_gateway_csv",
+      "platform": "Cloudflare Zero Trust Gateway (CSV)",
+      "min_tier": "professional",
+      "enabled": true,
+      "feed_file": "cloudflare_gateway_list.csv",
+      "setup_time": "2 min",
+      "one_line_cmd": "Zero Trust Dashboard -> My Team -> Lists -> Upload CSV (cloudflare_gateway_list.csv)",
+      "instructions_en": "Upload CSV to Cloudflare Zero Trust Gateway Lists and bind to a DNS Block policy.",
+      "instructions_fi": "Lataa CSV Cloudflare Zero Trust Gateway -listaksi ja liitä DNS-estosääntöön."
+    },
+    {
+      "id": "dns_rpz",
+      "platform": "DNS Response Policy Zone (BIND / Unbound / AdGuard)",
+      "min_tier": "professional",
+      "enabled": true,
+      "feed_file": "dns_rpz.txt",
+      "setup_time": "3 min",
+      "one_line_cmd": "rndc reload rpz.cario-shield.local",
+      "instructions_en": "Load dns_rpz.txt as an RPZ zone in BIND9, Unbound, or AdGuard Home to sinkhole blocked domains company-wide.",
+      "instructions_fi": "Lataa dns_rpz.txt RPZ-vyöhykkeenä BIND9-, Unbound- tai AdGuard-palvelimeen estääksesi huijausdomainit koko verkossa."
+    },
+    {
+      "id": "firewall_c2_ip_edl",
+      "platform": "Ransomware & APT C2 IP EDL (Palo Alto / Fortinet / pfSense)",
+      "min_tier": "advanced",
+      "enabled": true,
+      "feed_file": "blocked_ips.txt",
+      "setup_time": "1 min",
+      "one_line_cmd": "curl -fsSL https://<portal-host>/feeds/blocked_ips.txt -o /etc/cario-shield/blocked_ips.txt",
+      "instructions_en": "Live abuse.ch Feodo Tracker & ThreatFox active botnet/ransomware C2 IP blocklist for perimeter firewalls.",
+      "instructions_fi": "Reaaliaikainen abuse.ch Feodo Tracker & ThreatFox -kiristysohjelma- ja bottiverkko-C2-IP-estolista palomuureille."
+    },
+    {
+      "id": "cloudflare_api_sync",
+      "platform": "Cloudflare Zero Trust 1-Command API Sync",
+      "min_tier": "advanced",
+      "enabled": true,
+      "feed_file": "cloudflare_sync.sh",
+      "setup_time": "1 min",
+      "one_line_cmd": "CF_API_TOKEN=*** CF_ACCOUNT_ID=*** bash ./feeds/cloudflare_sync.sh ./feeds/blocked_domains.txt",
+      "instructions_en": "Automated bash connector reading CF_API_TOKEN and CF_ACCOUNT_ID from environment variables (zero hardcoded secrets).",
+      "instructions_fi": "Automaattinen bash-synkronointiskripti (lukee CF_API_TOKEN & CF_ACCOUNT_ID ympäristömuuttujista)."
+    },
+    {
+      "id": "stix21_siem_soar",
+      "platform": "Enterprise SIEM / SOAR (STIX 2.1 - Sentinel, Splunk, QRadar, Wazuh)",
+      "min_tier": "advanced",
+      "enabled": true,
+      "feed_file": "stix21_bundle.json",
+      "setup_time": "3 min",
+      "one_line_cmd": "Ingest feeds/stix21_bundle.json via TAXII / Sentinel TI / Splunk Enterprise Security",
+      "instructions_en": "Standards-compliant STIX 2.1 JSON threat bundle with deterministic indicator IDs and confidence scores.",
+      "instructions_fi": "Standardinmukainen STIX 2.1 -uhkatietopaketti Microsoft Sentineliin, Splunkiin, QRadariin ja Wazuhiin."
+    }
+  ]
+}

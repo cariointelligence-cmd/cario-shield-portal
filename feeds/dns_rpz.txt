@@ -1,0 +1,6 @@
+; CARIO Shield Auto-Blocker v2 - DNS Response Policy Zone (RPZ)
+; Client: CARIO Intelligence Oy (cariointel.com) | Generated: 2026-12-28T15:35:51Z
+$TTL 300
+@ IN SOA localhost. hostmaster.cariointel.com. (2026122815 3600 900 604800 300)
+@ IN NS localhost.
+

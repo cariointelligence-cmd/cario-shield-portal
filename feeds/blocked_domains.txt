@@ -1,13 +1,6 @@
-# CARIO Shield Auto-Blocker Domain Blocklist
+# CARIO Shield Auto-Blocker v2 - Live Blocked Domains Feed (ADVANCED)
 # Client: CARIO Intelligence Oy (cariointel.com)
-# Generated: 2026-12-28T14:27:04Z
-# Active Blocked Domains: 6
-# SHA-256: f1e40716c4efa9151a9750a8290d15de344b4a5868aeb810655fa7c73944619c
-# Compatible with: Pi-hole, NextDNS, Cloudflare Gateway, DNS firewalls, mail filters
-
-resen.com
-vercel.eu
-vercel.net
-billing-google.com
-resend.net
-strip.com
+# Generated: 2026-12-28T15:35:51Z
+# SHA-256: 95bee449bb439dfe48e83e88f51748471c33709b8c9b70efc7e3bdf85ad762a0
+# Total AUTO_BLOCK domains: 0 | Filtered unrelated: 2
+#

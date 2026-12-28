@@ -1,484 +1,341 @@
-<!DOCTYPE html>
-<html lang="fi" data-theme="dark">
-<head>
-<meta charset="utf-8"/>
-<meta name="viewport" content="width=device-width, initial-scale=1"/>
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src data:; font-src data:;"/>
-<title>CARIO Intelligence Oy — CARIO Shield Asiakasportaali</title>
-<style>
+<!DOCTYPE html><html lang="fi" data-theme="dark"><head><meta charset="utf-8"/><meta name="viewport" content="width=device-width,initial-scale=1"/><meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src data:; font-src data:;"/><title>CARIO Intelligence Oy — CARIO Shield -asiakasportaali</title><style>
 :root {
-  --bg: #0b1120; --surface: #111827; --surface-2: #1e293b; --border: #263449;
-  --text: #f1f5f9; --muted: #94a3b8; --accent: #38bdf8; --accent-2: #818cf8;
-  --good: #22c55e; --warn: #f59e0b; --high: #f97316; --crit: #ef4444;
-  --shadow: 0 6px 24px rgba(0,0,0,0.35);
+  --bg: #090d16;
+  --bg-glow: radial-gradient(ellipse 80% 45% at 50% -10%, rgba(56,189,248,0.11), transparent 70%);
+  --surface: #0f172a; --surface-2: #131c31; --surface-3: #1b2742;
+  --border: rgba(148, 163, 184, 0.15);
+  --text: #f8fafc; --text-2: #cbd5e1; --muted: #8a9bb5;
+  --accent: #38bdf8; --accent-2: #818cf8;
+  --good: #10b981; --warn: #f59e0b; --high: #f97316; --crit: #f43f5e;
+  --shadow: 0 12px 36px rgba(0,0,0,0.42);
 }
 [data-theme="light"] {
-  --bg: #f4f6fa; --surface: #ffffff; --surface-2: #f8fafc; --border: #dde3ee;
-  --text: #0f172a; --muted: #475569; --accent: #0284c7; --accent-2: #4f46e5;
-  --good: #15803d; --warn: #b45309; --high: #c2410c; --crit: #b91c1c;
-  --shadow: 0 2px 12px rgba(15,23,42,0.07);
+  --bg: #f8fafc; --bg-glow: none;
+  --surface: #ffffff; --surface-2: #f1f5f9; --surface-3: #e2e8f0;
+  --border: rgba(15, 23, 42, 0.10);
+  --text: #0f172a; --text-2: #334155; --muted: #64748b;
+  --accent: #0284c7; --accent-2: #4f46e5;
+  --good: #059669; --warn: #d97706; --high: #ea580c; --crit: #e11d48;
+  --shadow: 0 2px 14px rgba(15,23,42,0.06);
 }
-* { box-sizing: border-box; }
+*, *::before, *::after { box-sizing: border-box; }
 body {
-  margin: 0;
-  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, "Helvetica Neue", Arial, sans-serif;
-  background: var(--bg);
-  color: var(--text);
-  line-height: 1.55;
-  font-size: 14px;
+  margin: 0; font-family: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  background-color: var(--bg); background-image: var(--bg-glow); background-attachment: fixed;
+  color: var(--text); line-height: 1.55; font-size: 14px;
+}
+.num, .kpi-val, .ts { font-variant-numeric: tabular-nums; }
+.mono { font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; font-size: 12px; }
+.wrap { max-width: 1360px; margin: 0 auto; padding: 26px 24px 64px; }
+.muted { color: var(--muted); }
+.small { font-size: 12.5px; }
+
+.hero {
+  background: linear-gradient(135deg, var(--surface) 0%, var(--surface-2) 100%);
+  border: 1px solid var(--border); border-radius: 20px; padding: 28px 30px;
+  box-shadow: var(--shadow); margin-bottom: 24px;
+  display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 24px; align-items: center;
+}
+.hero h1 { margin: 8px 0 6px; font-size: 26px; font-weight: 800; letter-spacing: -0.025em; }
+.hero-sub { color: var(--text-2); font-size: 14px; max-width: 720px; margin: 0 0 16px; }
+.hero-ring { display: flex; flex-direction: column; align-items: center; gap: 6px; padding: 12px 18px; background: var(--surface); border: 1px solid var(--border); border-radius: 16px; }
+.pills { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+.pill {
+  display: inline-flex; align-items: center; gap: 6px; padding: 4px 10px; border-radius: 999px;
+  font-size: 11.5px; font-weight: 600; background: var(--surface-2); border: 1px solid var(--border); color: var(--text-2);
+}
+.pill.tier { background: rgba(56,189,248,0.13); border-color: rgba(56,189,248,0.36); color: var(--accent); }
+.pill.good { background: rgba(16,185,129,0.13); border-color: rgba(16,185,129,0.38); color: var(--good); }
+.pill.warn { background: rgba(245,158,11,0.13); border-color: rgba(245,158,11,0.38); color: var(--warn); }
+.pill.crit { background: rgba(244,63,94,0.13); border-color: rgba(244,63,94,0.38); color: var(--crit); }
+.pill.info { background: rgba(129,140,248,0.13); border-color: rgba(129,140,248,0.38); color: var(--accent-2); }
+
+.btn {
+  display: inline-flex; align-items: center; gap: 7px; padding: 9px 15px; border-radius: 10px;
+  border: 1px solid var(--border); background: var(--surface-2); color: var(--text);
+  font-size: 13px; font-weight: 600; cursor: pointer; text-decoration: none; transition: all 0.15s;
+}
+.btn:hover { border-color: var(--accent); background: var(--surface-3); }
+.btn.primary { background: linear-gradient(135deg, #0ea5e9, #6366f1); color: #fff; border-color: transparent; }
+.btn.sm { padding: 6px 11px; font-size: 12px; border-radius: 8px; }
+
+.grid { display: grid; gap: 20px; margin-bottom: 24px; }
+.grid-4 { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+.grid-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.kpi {
+  background: var(--surface); border: 1px solid var(--border); border-radius: 16px; padding: 20px 22px;
+  display: flex; flex-direction: column; gap: 6px;
+}
+.kpi-label { font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.05em; color: var(--muted); }
+.kpi-val { font-size: 28px; font-weight: 800; letter-spacing: -0.03em; line-height: 1.1; }
+
+.card {
+  background: var(--surface); border: 1px solid var(--border); border-radius: 18px;
+  padding: 26px 28px; margin-bottom: 24px;
+}
+.card-head { display: flex; flex-wrap: wrap; align-items: flex-start; justify-content: space-between; gap: 12px; margin-bottom: 18px; }
+.card h2 { margin: 0; font-size: 18px; font-weight: 700; letter-spacing: -0.015em; }
+.card-sub { margin: 4px 0 0; font-size: 13px; color: var(--muted); }
+
+/* Connect Hub */
+.conn-tabs { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 16px; }
+.conn-tab {
+  padding: 8px 14px; border-radius: 10px; border: 1px solid var(--border);
+  background: var(--surface-2); color: var(--text-2); font-size: 13px; font-weight: 600; cursor: pointer;
+}
+.conn-tab.active { background: rgba(56,189,248,0.16); border-color: var(--accent); color: var(--accent); }
+.conn-box { background: var(--surface-2); border: 1px solid var(--border); border-radius: 14px; padding: 22px; }
+.step-list { margin: 12px 0 18px; padding-left: 20px; color: var(--text-2); }
+.step-list li { margin-bottom: 7px; }
+.url-bar { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+.url-field {
+  flex: 1 1 280px; background: var(--surface); border: 1px solid var(--border); border-radius: 9px;
+  padding: 10px 13px; font-family: ui-monospace, monospace; font-size: 12px; color: var(--accent);
+  overflow-x: auto; white-space: nowrap;
 }
 
-/* CARIO Shield Portal Top Navigation */
+/* Gov & Feature Grid */
+.gov-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 14px; }
+.gov-mini { background: var(--surface-2); border: 1px solid var(--border); border-radius: 12px; padding: 14px 16px; }
+.gov-mini-top { display: flex; justify-content: space-between; align-items: center; gap: 8px; margin-bottom: 4px; }
+.bar-track { height: 7px; border-radius: 999px; background: rgba(148,163,184,0.16); overflow: hidden; }
+.bar-fill { height: 100%; border-radius: 999px; }
+
+.adv-list { list-style: none; padding: 0; margin: 0; display: flex; flex-direction: column; gap: 10px; }
+.adv-row {
+  display: flex; justify-content: space-between; align-items: center; gap: 14px;
+  padding: 12px 15px; border-radius: 12px; background: var(--surface-2); border: 1px solid var(--border);
+}
+
+/* Feature Explorer */
+.fm-controls { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin-bottom: 16px; }
+.fm-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(290px, 1fr)); gap: 12px; max-height: 520px; overflow-y: auto; padding-right: 4px; }
+.fm-item { background: var(--surface-2); border: 1px solid var(--border); border-radius: 12px; padding: 14px 16px; }
+.fm-top { display: flex; justify-content: space-between; align-items: flex-start; gap: 8px; margin-bottom: 5px; }
+.input { background: var(--surface-2); border: 1px solid var(--border); border-radius: 10px; color: var(--text); padding: 8px 12px; font-size: 13px; }
+
+/* Document Vault */
+.doc-group { margin-bottom: 22px; }
+.doc-group h3 { margin: 0 0 12px; font-size: 14.5px; font-weight: 700; color: var(--accent); }
+.doc-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
+.doc-card {
+  display: flex; gap: 14px; align-items: flex-start; text-decoration: none; color: inherit;
+  background: var(--surface-2); border: 1px solid var(--border); border-radius: 14px; padding: 16px 18px;
+  transition: border-color 0.15s, transform 0.12s;
+}
+.doc-card:hover { border-color: var(--accent); transform: translateY(-1px); }
+.doc-ico {
+  width: 40px; height: 40px; border-radius: 10px; flex-shrink: 0;
+  display: grid; place-items: center; background: rgba(56,189,248,0.12); color: var(--accent);
+}
+.doc-title { font-weight: 700; font-size: 14px; color: var(--text); margin-bottom: 4px; }
+.doc-desc { font-size: 12.5px; color: var(--muted); margin-bottom: 10px; }
+.doc-meta { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+.doc-open { font-size: 12px; font-weight: 700; color: var(--accent); }
+
+.toast {
+  position: fixed; bottom: 24px; right: 24px; z-index: 9999; padding: 10px 16px; border-radius: 10px;
+  font-size: 13px; font-weight: 600; background: #0f172a; color: #f8fafc; border: 1px solid var(--good);
+  box-shadow: 0 10px 30px rgba(0,0,0,0.45); opacity: 0; pointer-events: none; transition: opacity 0.2s;
+}
+.toast.show { opacity: 1; }
+footer.foot { margin-top: 32px; padding-top: 18px; border-top: 1px solid var(--border); display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px; font-size: 12px; color: var(--muted); }
+
+@media (max-width: 1080px) { .grid-4, .gov-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 768px) {
+  .wrap { padding: 16px 14px 48px; }
+  .hero { grid-template-columns: 1fr; padding: 20px; }
+  .grid-4, .grid-2, .gov-grid, .doc-grid { grid-template-columns: 1fr; }
+}
+@media print {
+  :root, body { --bg:#fff; --surface:#fff; --surface-2:#f8fafc; --border:#cbd5e1; --text:#0f172a; --text-2:#1e293b; --muted:#475569; background:#fff!important; }
+  .no-print, .toast { display:none!important; }
+}
+
+/* CARIO Shield Glassmorphic Sticky Top Navigation */
 .cs-portal-nav {
   position: sticky;
   top: 0;
   z-index: 999;
-  background: var(--surface, #111827);
-  border-bottom: 1px solid var(--border, #263449);
-  padding: 10px 20px;
+  background: rgba(15, 23, 42, 0.86);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border-bottom: 1px solid var(--border, rgba(148,163,184,0.15));
+  padding: 10px 24px;
   display: flex;
   align-items: center;
   justify-content: space-between;
   gap: 14px;
   flex-wrap: wrap;
+}
+[data-theme="light"] .cs-portal-nav {
+  background: rgba(255, 255, 255, 0.88);
 }
 .cs-portal-nav-brand {
   display: flex;
   align-items: center;
   gap: 10px;
-  font-weight: 700;
+  font-weight: 800;
   font-size: 14px;
-  color: var(--text, #f1f5f9);
+  letter-spacing: -0.01em;
+  color: var(--text, #f8fafc);
   text-decoration: none;
 }
-.cs-portal-nav-mark {
-  width: 28px;
-  height: 28px;
-  border-radius: 7px;
-  background: linear-gradient(135deg, #0284c7, #4f46e5);
-  color: #ffffff;
+.cs-nav-live {
   display: inline-flex;
   align-items: center;
-  justify-content: center;
-  font-weight: 800;
-  font-size: 12px;
-  letter-spacing: 0.5px;
+  gap: 6px;
+  padding: 3px 9px;
+  border-radius: 999px;
+  font-size: 10.5px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  background: rgba(16,185,129,0.14);
+  border: 1px solid rgba(16,185,129,0.38);
+  color: #10b981;
+}
+.cs-nav-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: #10b981;
 }
 .cs-portal-nav-links {
   display: flex;
   align-items: center;
-  gap: 6px;
+  gap: 4px;
+  padding: 4px;
+  border-radius: 12px;
+  background: var(--surface-2, #131c31);
+  border: 1px solid var(--border, rgba(148,163,184,0.15));
   flex-wrap: wrap;
 }
 .cs-portal-nav-links a {
-  color: var(--muted, #94a3b8);
+  color: var(--muted, #8a9bb5);
   text-decoration: none;
-  font-size: 13px;
+  font-size: 12.5px;
   font-weight: 600;
-  padding: 6px 12px;
+  padding: 6px 13px;
   border-radius: 8px;
   border: 1px solid transparent;
   transition: background 0.15s, color 0.15s, border-color 0.15s;
 }
 .cs-portal-nav-links a:hover {
-  color: var(--text, #f1f5f9);
-  background: var(--surface-2, #1e293b);
+  color: var(--text, #f8fafc);
+  background: var(--surface-3, #1b2742);
 }
 .cs-portal-nav-links a.active {
   color: var(--accent, #38bdf8);
-  background: var(--surface-2, #1e293b);
-  border-color: var(--border, #263449);
+  background: var(--surface, #0f172a);
+  border-color: rgba(56,189,248,0.32);
 }
 @media print {
   .cs-portal-nav { display: none !important; }
 }
+</style></head><body><nav class="cs-portal-nav" aria-label="CARIO Shield -navigaatio"><a class="cs-portal-nav-brand" href="./"><svg viewBox="0 0 36 36" width="32" height="32" fill="none" aria-hidden="true"><defs><linearGradient id="pnav-g" x1="0" y1="0" x2="36" y2="36" gradientUnits="userSpaceOnUse"><stop offset="0%" stop-color="#38bdf8"/><stop offset="100%" stop-color="#6366f1"/></linearGradient></defs><rect width="36" height="36" rx="9" fill="url(#pnav-g)" fill-opacity="0.18" stroke="url(#pnav-g)" stroke-width="1.5"/><path d="M18 6.5L27 10.2V17.4C27 23.1 23.2 27.6 18 29.5C12.8 27.6 9 23.1 9 17.4V10.2L18 6.5Z" fill="url(#pnav-g)" fill-opacity="0.22" stroke="#38bdf8" stroke-width="1.7" stroke-linejoin="round"/><path d="M14.2 18.2L16.9 20.9L22.2 15.2" stroke="#10b981" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/></svg><span>CARIO SHIELD</span><span class="cs-nav-live"><span class="cs-nav-dot"></span>24/7 AKTIIVINEN</span></a><div class="cs-portal-nav-links"><a href="./" class="active">Etusivu</a><a href="board.html">Hallitus</a><a href="ops.html">Operaatiot</a><a href="operator.html">Operaattori</a></div></nav><div class="wrap"><section class="hero"><div><div class="pills" style="margin-bottom:10px"><span class="pill tier">Advanced / Agent Defense</span><span class="pill">cariointel.com</span><span class="pill good">24/7 Valvonta käynnissä</span><span class="pill ts">Päivitetty: 2026-12-28 17:35 EET (UTC+2)</span></div><h1>CARIO Intelligence Oy — CARIO Shield -asiakasportaali</h1><p class="hero-sub">Jatkuva, reaaliaikainen AI BEC-, kiristyshaittaohjelma- ja toimittajapetostorjunta. Kaikki estolistat, MITRE ATT&amp;CK -analyysit, viranomaisraportit ja 21 suomenkielistä PDF-dokumenttia suoraan käytössä.</p><div class="pills no-print"><a class="btn primary" href="board.html">Avaa Hallitusnäkymä →</a><a class="btn" href="ops.html">Avaa SOC-operaationäkymä</a><a class="btn" href="operator.html">Operaattorikonsoli</a><button type="button" class="btn" id="btn-theme">Vaalea / Tumma</button></div></div><div class="hero-ring"><svg viewBox="0 0 140 140" width="136" height="136" role="img" aria-label="Puolustusvalmius 54/100"><circle cx="70" cy="70" r="56" fill="none" stroke="rgba(148,163,184,0.16)" stroke-width="11"/><circle cx="70" cy="70" r="56" fill="none" stroke="#f59e0b" stroke-width="11" stroke-linecap="round" stroke-dasharray="190.0 351.9" transform="rotate(-90 70 70)"/><text x="70" y="67" text-anchor="middle" dominant-baseline="central" fill="currentColor" font-size="31" font-weight="800">54</text><text x="70" y="90" text-anchor="middle" fill="#8a9bb5" font-size="11" font-weight="600">/ 100</text></svg><div class="small muted">Puolustusvalmius · Kohonnut</div></div></section><section class="grid grid-4"><div class="kpi"><div class="kpi-label">Puolustusvalmius</div><div class="kpi-val" style="color:#f59e0b">54 / 100</div><div class="small muted">BEC-riskipisteet: 46 / 100</div></div><div class="kpi"><div class="kpi-label">Avoimet kriittiset / korkeat</div><div class="kpi-val" style="color:var(--crit)">7</div><div class="small muted">2 epäolennaista yritystä suodatettu</div></div><div class="kpi"><div class="kpi-label">Auto-Blocker &amp; C2-esto</div><div class="kpi-val" style="color:var(--accent)">0 / 1889</div><div class="small muted">Estetyt domainit · Seuratut C2 IP:t</div></div><div class="kpi"><div class="kpi-label">Sähköpostin todennus</div><div class="kpi-val" style="color:#f97316">F</div><div class="small muted">DMARC: none (Lovable DNS)</div></div></section><section class="card"><div class="card-head"><div><h2>Yhden klikkauksen Auto-Blocker-kytkentäkeskus</h2><p class="card-sub">Liitä automaattisesti päivittyvät estolistat sähköpostiin, DNS-palomuuriin tai SIEM:iin alle 2 minuutissa.</p></div><span class="pill good">9 integraatiota valmiina</span></div><div id="conn-tabs" class="conn-tabs"></div><div id="conn-box" class="conn-box"></div></section><section class="card"><div class="card-head"><div><h2>Viranomaisvalmius, MITRE ATT&amp;CK® ja EUR-riskialtistuma</h2><p class="card-sub">Todisteisiin perustuvat NIS2-, ISO 27001-, DORA- ja CSIRT 24h -mittarit sekä arvioitu vuotuinen riskivaikutus.</p></div><div class="pills"><span class="pill crit num">EUR-altistuma: €60,000 – €210,000 / yr</span><span class="pill good num">MITRE suojattu: 9/13</span><a class="btn sm primary" href="board.html">Katso täysi analyysi →</a></div></div><div class="gov-grid"><div class="gov-mini"><div class="gov-mini-top"><strong>EU NIS2 Directive</strong><span class="pill warn num">69%</span></div><div class="small muted">EU 2022/2555</div><div class="bar-track" style="margin-top:8px"><div class="bar-fill" style="width:69%;background:#f59e0b"></div></div></div><div class="gov-mini"><div class="gov-mini-top"><strong>ISO/IEC 27001:2022</strong><span class="pill warn num">67%</span></div><div class="small muted">Annex A.5 / A.8</div><div class="bar-track" style="margin-top:8px"><div class="bar-fill" style="width:67%;background:#f59e0b"></div></div></div><div class="gov-mini"><div class="gov-mini-top"><strong>EU DORA Readiness</strong><span class="pill warn num">69%</span></div><div class="small muted">EU 2022/2554</div><div class="bar-track" style="margin-top:8px"><div class="bar-fill" style="width:69%;background:#f59e0b"></div></div></div><div class="gov-mini"><div class="gov-mini-top"><strong>CSIRT 24h Warning</strong><span class="pill good num">92%</span></div><div class="small muted">NCSC-FI / CERT-EU</div><div class="bar-track" style="margin-top:8px"><div class="bar-fill" style="width:92%;background:#10b981"></div></div></div></div><div class="pills no-print" style="margin-top:14px;padding-top:12px;border-top:1px solid var(--border)"><a class="btn sm" href="feeds/mitre_navigator.json" target="_blank" rel="noopener noreferrer">MITRE Navigator JSON ↗</a><a class="btn sm" href="feeds/csirt_24h_report.json" target="_blank" rel="noopener noreferrer">CSIRT 24h (NCSC-FI) ↗</a><a class="btn sm" href="feeds/stix21_bundle.json" target="_blank" rel="noopener noreferrer">STIX 2.1 Bundle ↗</a><a class="btn sm" href="feeds/misp_event.json" target="_blank" rel="noopener noreferrer">MISP Event JSON ↗</a><a class="btn sm" href="feeds/sigma_rules.yml" target="_blank" rel="noopener noreferrer">Sigma Rules YAML ↗</a><a class="btn sm" href="feeds/yara_rules.yar" target="_blank" rel="noopener noreferrer">YARA Rules ↗</a><a class="btn sm" href="feeds/connectors_manifest.json" target="_blank" rel="noopener noreferrer">Connectors Manifest ↗</a></div></section><section class="card"><div class="card-head"><div><h2>24/7 Automaattinen uhkavalvonta (Eurooppa &amp; globaali)</h2><p class="card-sub">Aktiiviset viranomaislähteet: 5/6 (CISA KEV, CERT-EU, NCSC-FI, CERT.PL) · Aikataulu: 4h (GitHub Actions 24/7) + 6h (Local Daemon)</p></div><span class="pill good">2 väärää hälytystä suodatettu</span></div><ul class="adv-list"><li class="adv-row"><div><span class="pill info" style="margin-right:8px">CISA Known Exploited Vulnerabilities</span><strong>CVE-2026-151754: Barracuda Networks Email Security Gateway (ESG) — Barracuda Email Security Gateway OS Command Injection Vulnerability</strong><div class="small muted ts" style="margin-top:3px"></div></div><a class="btn sm" href="https://nvd.nist.gov/vuln/detail/CVE-2026-151754" target="_blank" rel="noopener noreferrer">Avaa ↗</a></li><li class="adv-row"><div><span class="pill info" style="margin-right:8px">CISA Known Exploited Vulnerabilities</span><strong>CVE-2026-133146: Ping Identity PingAM — Ping Identity PingAM Incomplete List of Disallowed Inputs Vulnerability</strong><div class="small muted ts" style="margin-top:3px"></div></div><a class="btn sm" href="https://nvd.nist.gov/vuln/detail/CVE-2026-133146" target="_blank" rel="noopener noreferrer">Avaa ↗</a></li><li class="adv-row"><div><span class="pill info" style="margin-right:8px">CISA Known Exploited Vulnerabilities</span><strong>CVE-2026-120017: SAP NetWeaver AS ABAP and ABAP Platform — SAP NetWeaver AS ABAP and ABAP Platform Improper Verification of Cryptographic Signature Vulnerability</strong><div class="small muted ts" style="margin-top:3px"></div></div><a class="btn sm" href="https://nvd.nist.gov/vuln/detail/CVE-2026-120017" target="_blank" rel="noopener noreferrer">Avaa ↗</a></li><li class="adv-row"><div><span class="pill info" style="margin-right:8px">CISA Known Exploited Vulnerabilities</span><strong>CVE-2026-58073: Veeam Service Provider Console — Veeam Service Provider Console Authentication Bypass Using an Alternate Path or Channel Vulnerability</strong><div class="small muted ts" style="margin-top:3px"></div></div><a class="btn sm" href="https://nvd.nist.gov/vuln/detail/CVE-2026-58073" target="_blank" rel="noopener noreferrer">Avaa ↗</a></li><li class="adv-row"><div><span class="pill info" style="margin-right:8px">CISA Known Exploited Vulnerabilities</span><strong>CVE-2026-136858: JetBrains TeamCity — JetBrains TeamCity Authorization Bypass Through User-Controlled Key Vulnerability</strong><div class="small muted ts" style="margin-top:3px"></div></div><a class="btn sm" href="https://nvd.nist.gov/vuln/detail/CVE-2026-136858" target="_blank" rel="noopener noreferrer">Avaa ↗</a></li><li class="adv-row"><div><span class="pill info" style="margin-right:8px">CISA Known Exploited Vulnerabilities</span><strong>CVE-2026-131530: Cisco Secure Email Gateway — Cisco Secure Email Gateway Improper Neutralization of Directives in Dynamically Evaluated Code Vulnerability</strong><div class="small muted ts" style="margin-top:3px"></div></div><a class="btn sm" href="https://nvd.nist.gov/vuln/detail/CVE-2026-131530" target="_blank" rel="noopener noreferrer">Avaa ↗</a></li><li class="adv-row"><div><span class="pill info" style="margin-right:8px">CISA Known Exploited Vulnerabilities</span><strong>CVE-2026-145693: Microsoft Exchange Server — Microsoft Exchange Server Improper Neutralization of Input During Web Page Generation (Cross-site Scripting) Vulnerability</strong><div class="small muted ts" style="margin-top:3px"></div></div><a class="btn sm" href="https://nvd.nist.gov/vuln/detail/CVE-2026-145693" target="_blank" rel="noopener noreferrer">Avaa ↗</a></li><li class="adv-row"><div><span class="pill info" style="margin-right:8px">CISA Known Exploited Vulnerabilities</span><strong>CVE-2026-132224: Optimizely Web Experimentation — Optimizely Web Experimentation External Control of Critical State Data Vulnerability</strong><div class="small muted ts" style="margin-top:3px"></div></div><a class="btn sm" href="https://nvd.nist.gov/vuln/detail/CVE-2026-132224" target="_blank" rel="noopener noreferrer">Avaa ↗</a></li></ul></section><section class="card"><div class="card-head"><div><h2>Paketin puolustuskyvykkyydet (87 / 87 aktiivisena)</h2><p class="card-sub">Täysi vertailu Starter-, Professional- ja Advanced-pakettien syvällisistä suojausominaisuuksista.</p></div></div><div class="fm-controls"><button type="button" class="conn-tab active" data-fm-tier="all">Kaikki (87)</button><button type="button" class="conn-tab" data-fm-tier="starter">Starter (22)</button><button type="button" class="conn-tab" data-fm-tier="professional">Professional (52)</button><button type="button" class="conn-tab" data-fm-tier="advanced">Advanced (87)</button><input id="fm-q" class="input" style="flex:1 1 200px" placeholder="Hae ominaisuutta (esim. MITRE, IBAN, NIS2, DMARC)..."/></div><div id="fm-grid" class="fm-grid"></div></section><section class="card"><div class="card-head"><div><h2>Valmiit suomenkieliset asiakasdokumentit (21 PDF-tiedostoa)</h2><p class="card-sub">Koulutuspaketit, kaksoishyväksyntäpelikirja, Lovable DNS -ohje, talouspolitiikat, NIS2-paketti ja deepfake-simulaatiot.</p></div></div><div class="doc-group"><h3>Käyttöönotto ja henkilöstön koulutus</h3><div class="doc-grid"><a class="doc-card" href="docs/00_ONBOARDING_SUMMARY.pdf" target="_blank" rel="noopener noreferrer"><div class="doc-ico"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg></div><div class="doc-body"><div class="doc-title">Käyttöönottoraportti ja ympäristön yhteenveto</div><div class="doc-desc">CARIO Intelligence Oy:n Advanced-paketin käyttöönotto, valvotut kohteet ja lähtötaso.</div><div class="doc-meta"><span class="pill">74 KB</span><span class="doc-open">Avaa PDF ↗</span></div></div></a><a class="doc-card" href="docs/01_AWARENESS_TRAINING_PACK.pdf" target="_blank" rel="noopener noreferrer"><div class="doc-ico"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg></div><div class="doc-body"><div class="doc-title">AI BEC -tietoisuuskoulutuspaketti (8 moduulia)</div><div class="doc-desc">Suomenkielinen koulutuspaketti tekoälyhuijauksista, johdon nimissä tehtävistä pyynnöistä ja tilinumeropetoksista.</div><div class="doc-meta"><span class="pill">59 KB</span><span class="doc-open">Avaa PDF ↗</span></div></div></a></div></div><div class="doc-group"><h3>Prosessit, sähköpostisuojaus ja pikatoiminta</h3><div class="doc-grid"><a class="doc-card" href="docs/02_DUAL_APPROVAL_OOB_PLAYBOOK.pdf" target="_blank" rel="noopener noreferrer"><div class="doc-ico"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg></div><div class="doc-body"><div class="doc-title">Kaksoishyväksyntä- ja takaisinsoittopelikirja (OOB)</div><div class="doc-desc">Vaiheittainen tarkistuslista maksujen ja tilinumeromuutosten varmistamiseen eri kanavassa.</div><div class="doc-meta"><span class="pill">53 KB</span><span class="doc-open">Avaa PDF ↗</span></div></div></a><a class="doc-card" href="docs/03_DMARC_SPF_DKIM_GUIDE.pdf" target="_blank" rel="noopener noreferrer"><div class="doc-ico"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg></div><div class="doc-body"><div class="doc-title">DMARC / SPF / DKIM -konfigurointiopas</div><div class="doc-desc">Sähköpostin todennusasetukset ja tarkistuskomennot cariointel.com-verkkotunnukselle.</div><div class="doc-meta"><span class="pill">70 KB</span><span class="doc-open">Avaa PDF ↗</span></div></div></a><a class="doc-card" href="docs/04_INCIDENT_RESPONSE_SHEET.pdf" target="_blank" rel="noopener noreferrer"><div class="doc-ico"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg></div><div class="doc-body"><div class="doc-title">1-sivun pikatoimintaohje taloushallinnolle</div><div class="doc-desc">Tulostettava ensitoimiohje huijausepäilyyn, maksun pysäyttämiseen ja pankkiyhteydenottoon.</div><div class="doc-meta"><span class="pill">46 KB</span><span class="doc-open">Avaa PDF ↗</span></div></div></a></div></div><div class="doc-group"><h3>Uhkakatsaukset ja hälytystoimintamallit</h3><div class="doc-grid"><a class="doc-card" href="docs/05_MONTHLY_THREAT_BRIEF_DETAILED_2026-12.pdf" target="_blank" rel="noopener noreferrer"><div class="doc-ico"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg></div><div class="doc-body"><div class="doc-title">Laaja kuukausittainen uhkakatsaus (12/2026)</div><div class="doc-desc">Toimiala- ja maakohtainen analyysi Euroopan AI BEC -uhista ja konkreettiset suositukset.</div><div class="doc-meta"><span class="pill">68 KB</span><span class="doc-open">Avaa PDF ↗</span></div></div></a><a class="doc-card" href="docs/05_MONTHLY_THREAT_BRIEF_2026-12.pdf" target="_blank" rel="noopener noreferrer"><div class="doc-ico"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg></div><div class="doc-body"><div class="doc-title">Johdon tiivis kuukausikatsaus (12/2026)</div><div class="doc-desc">1–2 sivun tiivistelmä johdolle ajankohtaisista sähköposti- ja deepfake-huijauksista.</div><div class="doc-meta"><span class="pill">65 KB</span><span class="doc-open">Avaa PDF ↗</span></div></div></a><a class="doc-card" href="docs/09_ALERT_PLAYBOOKS_PACK.pdf" target="_blank" rel="noopener noreferrer"><div class="doc-ico"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg></div><div class="doc-body"><div class="doc-title">Hälytysesimerkit ja toimintamallit (Playbooks)</div><div class="doc-desc">Konkreettiset toimintaohjeet kaksoisverkkotunnus-, tietovuoto- ja toimittajahälytyksiin.</div><div class="doc-meta"><span class="pill">73 KB</span><span class="doc-open">Avaa PDF ↗</span></div></div></a></div></div><div class="doc-group"><h3>Talouspolitiikat (kaksoiskontrolli ja toimittajat)</h3><div class="doc-grid"><a class="doc-card" href="docs/06_POLICY_DUAL_CONTROL.pdf" target="_blank" rel="noopener noreferrer"><div class="doc-ico"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg></div><div class="doc-body"><div class="doc-title">Kaksoiskontrollipolitiikka (Dual Control)</div><div class="doc-desc">Sitova hyväksyntäraja- ja neljän silmän periaate maksuliikenteeseen.</div><div class="doc-meta"><span class="pill">52 KB</span><span class="doc-open">Avaa PDF ↗</span></div></div></a><a class="doc-card" href="docs/07_POLICY_PAYMENT_CHANGE.pdf" target="_blank" rel="noopener noreferrer"><div class="doc-ico"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg></div><div class="doc-body"><div class="doc-title">Tilinumero- ja maksutapamuutosten vahvistuspolitiikka</div><div class="doc-desc">Pakollinen varmistusprosessi ennen toimittajan IBAN- tai pankkitietojen muuttamista.</div><div class="doc-meta"><span class="pill">52 KB</span><span class="doc-open">Avaa PDF ↗</span></div></div></a><a class="doc-card" href="docs/08_POLICY_VENDOR_ONBOARDING.pdf" target="_blank" rel="noopener noreferrer"><div class="doc-ico"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg></div><div class="doc-body"><div class="doc-title">Toimittajien käyttöönotto- ja tarkistuspolitiikka</div><div class="doc-desc">Uusien toimittajien taustatarkistus, rekisterivarmistus ja verkkotunnustarkastus.</div><div class="doc-meta"><span class="pill">51 KB</span><span class="doc-open">Avaa PDF ↗</span></div></div></a></div></div><div class="doc-group"><h3>Advanced: NIS2, eskalointi ja hälytysintegraatiot</h3><div class="doc-grid"><a class="doc-card" href="docs/10_NIS2_AUDIT_REPORTING_PACK.pdf" target="_blank" rel="noopener noreferrer"><div class="doc-ico"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg></div><div class="doc-body"><div class="doc-title">NIS2- ja auditointiraportointipaketti</div><div class="doc-desc">Hallituksen ja auditoijan käyttöön tarkoitettu vaatimustenmukaisuus- ja raportointipohja.</div><div class="doc-meta"><span class="pill">57 KB</span><span class="doc-open">Avaa PDF ↗</span></div></div></a><a class="doc-card" href="docs/11_PRIORITY_ESCALATION_PROCESS_REVIEW.pdf" target="_blank" rel="noopener noreferrer"><div class="doc-ico"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg></div><div class="doc-body"><div class="doc-title">Prioriteettieskalointi ja prosessikatselmointi</div><div class="doc-desc">Kriittisten hälytysten eskalointipolku, SLA-tavoitteet ja neljännesvuosittainen katselmointi.</div><div class="doc-meta"><span class="pill">51 KB</span><span class="doc-open">Avaa PDF ↗</span></div></div></a><a class="doc-card" href="docs/12_WEBHOOK_ALERT_TEMPLATES.pdf" target="_blank" rel="noopener noreferrer"><div class="doc-ico"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg></div><div class="doc-body"><div class="doc-title">Slack &amp; Microsoft Teams -hälytysintegraatio-opas</div><div class="doc-desc">Valmiit webhook-pohjat ja allekirjoituksen (HMAC-SHA256) varmistusohje reaaliaikaisiin hälytyksiin.</div><div class="doc-meta"><span class="pill">66 KB</span><span class="doc-open">Avaa PDF ↗</span></div></div></a></div></div><div class="doc-group"><h3>AI BEC- ja deepfake-simulaatiopaketti</h3><div class="doc-grid"><a class="doc-card" href="docs/SIM_00_SIMULATION_PACK.pdf" target="_blank" rel="noopener noreferrer"><div class="doc-ico"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg></div><div class="doc-body"><div class="doc-title">Neljännesvuosittainen AI BEC -simulaatiopaketti</div><div class="doc-desc">Kokonaispaketti harjoitusten läpivientiin, arviointiin ja tulosten raportointiin.</div><div class="doc-meta"><span class="pill">73 KB</span><span class="doc-open">Avaa PDF ↗</span></div></div></a><a class="doc-card" href="docs/SIM_ADVANCED_EXEC_DEEPFAKE.pdf" target="_blank" rel="noopener noreferrer"><div class="doc-ico"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg></div><div class="doc-body"><div class="doc-title">Advanced: CEO/CFO-deepfake-harjoitus</div><div class="doc-desc">Johtotason tekoälyääni- ja videopuheluhuijausskenaario CARIO:n johdolle ja taloushallinnolle.</div><div class="doc-meta"><span class="pill">50 KB</span><span class="doc-open">Avaa PDF ↗</span></div></div></a><a class="doc-card" href="docs/SIM_01_EXECUTIVE_IMPERSONATION.pdf" target="_blank" rel="noopener noreferrer"><div class="doc-ico"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg></div><div class="doc-body"><div class="doc-title">Simulaatio 1: Toimitusjohtajan nimissä tehty pyyntö</div><div class="doc-desc">Kiireellisen luottamuksellisen maksupyynnön sähköpostiskenaario ja arviointikriteerit.</div><div class="doc-meta"><span class="pill">65 KB</span><span class="doc-open">Avaa PDF ↗</span></div></div></a><a class="doc-card" href="docs/SIM_02_VENDOR_IBAN_CHANGE.pdf" target="_blank" rel="noopener noreferrer"><div class="doc-ico"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg></div><div class="doc-body"><div class="doc-title">Simulaatio 2: Toimittajan IBAN-tilinumerohuijaus</div><div class="doc-desc">Väärennetyn laskun ja tilinumeromuutoksen tunnistusharjoitus ostoreskontralle.</div><div class="doc-meta"><span class="pill">66 KB</span><span class="doc-open">Avaa PDF ↗</span></div></div></a><a class="doc-card" href="docs/SIM_03_VOICE_DEEPFAKE_CALL.pdf" target="_blank" rel="noopener noreferrer"><div class="doc-ico"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg></div><div class="doc-body"><div class="doc-title">Simulaatio 3: Äänideepfake-puheluharjoitus</div><div class="doc-desc">Käsikirjoitus ja tarkistuslista puhelimitse tulevien kiirepyyntöjen torjumiseen.</div><div class="doc-meta"><span class="pill">47 KB</span><span class="doc-open">Avaa PDF ↗</span></div></div></a><a class="doc-card" href="docs/SIM_REPORT_EVALUATION.pdf" target="_blank" rel="noopener noreferrer"><div class="doc-ico"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg></div><div class="doc-body"><div class="doc-title">Simulaation arviointi- ja tulosraportti</div><div class="doc-desc">Valmis raporttipohja harjoituksen tulosten ja kehityskohteiden dokumentointiin.</div><div class="doc-meta"><span class="pill">49 KB</span><span class="doc-open">Avaa PDF ↗</span></div></div></a><a class="doc-card" href="docs/SIM_QUARTERLY_EXECUTIVE_REPORT.pdf" target="_blank" rel="noopener noreferrer"><div class="doc-ico"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg></div><div class="doc-body"><div class="doc-title">Neljännesvuosittainen johdon yhteenvetoraportti</div><div class="doc-desc">Hallitukselle ja johdolle koottava neljännesvuosikatsaus BEC-valmiudesta.</div><div class="doc-meta"><span class="pill">49 KB</span><span class="doc-open">Avaa PDF ↗</span></div></div></a></div></div></section><footer class="foot"><span>CARIO Shield — 100 % ilmainen GitHub Pages -asiakasportaali · Strict CSP · Ei ulkoisia seuraimia</span><span class="ts">2026-12-28 17:35 EET (UTC+2)</span></footer></div><div id="cs-toast" class="toast" role="status" aria-live="polite"></div><script id="portal-data" type="application/json">{"connectors": [{"id": "google_workspace", "name": "google_workspace", "badge": "Starter", "feed_file": "feeds/google_workspace_blocklist.csv", "feed_url": "https://cariointelligence-cmd.github.io/cario-shield-portal/feeds/google_workspace_blocklist.csv", "steps_fi": ["Lataa google_workspace_blocklist.csv Google Admin Consoleen estääksesi varmistetut huijausverkkotunnukset välittömästi.", "Komento: Admin Console -> Apps -> Google Workspace -> Gmail -> Spam, Phishing & Malware -> Blocked Senders -> Import CSV"], "steps_en": ["Upload google_workspace_blocklist.csv in Google Admin Console to block all confirmed impersonation domains immediately.", "Command: Admin Console -> Apps -> Google Workspace -> Gmail -> Spam, Phishing & Malware -> Blocked Senders -> Import CSV"]}, {"id": "firewall_domain_edl", "name": "firewall_domain_edl", "badge": "Starter", "feed_file": "feeds/blocked_domains.txt", "feed_url": "https://cariointelligence-cmd.github.io/cario-shield-portal/feeds/blocked_domains.txt", "steps_fi": ["Osoita Palo Alto EDL, Fortinet, pfSense, Pi-hole tai NextDNS suoraan blocked_domains.txt-syötteeseen.", "Komento: curl -fsSL https://cariointelligence-cmd.github.io/cario-shield-portal/feeds/blocked_domains.txt -o /etc/cario-shield/blocked_domains.txt"], "steps_en": ["Point Palo Alto EDL, Fortinet Threat Feed, pfSense pfBlockerNG, Pi-hole, or NextDNS directly to blocked_domains.txt.", "Command: curl -fsSL https://cariointelligence-cmd.github.io/cario-shield-portal/feeds/blocked_domains.txt -o /etc/cario-shield/blocked_domains.txt"]}, {"id": "m365_exchange_online", "name": "m365_exchange_online", "badge": "Professional", "feed_file": "feeds/m365_transport_rule.ps1", "feed_url": "https://cariointelligence-cmd.github.io/cario-shield-portal/feeds/m365_transport_rule.ps1", "steps_fi": ["Idempotentti skripti: luo tai päivittää Exchange Online BEC-säännön turvallisesti ilman virheitä toistuvilla ajoilla.", "Komento: pwsh -File ./feeds/m365_transport_rule.ps1"], "steps_en": ["Idempotent script: creates or updates the CARIO Shield BEC transport rule safely without errors on repeat runs.", "Command: pwsh -File ./feeds/m365_transport_rule.ps1"]}, {"id": "m365_defender_tab", "name": "m365_defender_tab", "badge": "Professional", "feed_file": "feeds/m365_defender_tab_list.csv", "feed_url": "https://cariointelligence-cmd.github.io/cario-shield-portal/feeds/m365_defender_tab_list.csv", "steps_fi": ["Tuo m365_defender_tab_list.csv suoraan Microsoft Defenderin Tenant Allow/Block -listaan.", "Komento: security.microsoft.com -> Policies & Rules -> Threat policies -> Tenant Allow/Block Lists -> Domains -> Import CSV"], "steps_en": ["Import m365_defender_tab_list.csv directly into Microsoft Defender Tenant Allow/Block Lists.", "Command: security.microsoft.com -> Policies & Rules -> Threat policies -> Tenant Allow/Block Lists -> Domains -> Import CSV"]}, {"id": "cloudflare_gateway_csv", "name": "cloudflare_gateway_csv", "badge": "Professional", "feed_file": "feeds/cloudflare_gateway_list.csv", "feed_url": "https://cariointelligence-cmd.github.io/cario-shield-portal/feeds/cloudflare_gateway_list.csv", "steps_fi": ["Lataa CSV Cloudflare Zero Trust Gateway -listaksi ja liitä DNS-estosääntöön.", "Komento: Zero Trust Dashboard -> My Team -> Lists -> Upload CSV (cloudflare_gateway_list.csv)"], "steps_en": ["Upload CSV to Cloudflare Zero Trust Gateway Lists and bind to a DNS Block policy.", "Command: Zero Trust Dashboard -> My Team -> Lists -> Upload CSV (cloudflare_gateway_list.csv)"]}, {"id": "dns_rpz", "name": "dns_rpz", "badge": "Professional", "feed_file": "feeds/dns_rpz.txt", "feed_url": "https://cariointelligence-cmd.github.io/cario-shield-portal/feeds/dns_rpz.txt", "steps_fi": ["Lataa dns_rpz.txt RPZ-vyöhykkeenä BIND9-, Unbound- tai AdGuard-palvelimeen estääksesi huijausdomainit koko verkossa.", "Komento: rndc reload rpz.cario-shield.local"], "steps_en": ["Load dns_rpz.txt as an RPZ zone in BIND9, Unbound, or AdGuard Home to sinkhole blocked domains company-wide.", "Command: rndc reload rpz.cario-shield.local"]}, {"id": "firewall_c2_ip_edl", "name": "firewall_c2_ip_edl", "badge": "Advanced", "feed_file": "feeds/blocked_ips.txt", "feed_url": "https://cariointelligence-cmd.github.io/cario-shield-portal/feeds/blocked_ips.txt", "steps_fi": ["Reaaliaikainen abuse.ch Feodo Tracker & ThreatFox -kiristysohjelma- ja bottiverkko-C2-IP-estolista palomuureille.", "Komento: curl -fsSL https://cariointelligence-cmd.github.io/cario-shield-portal/feeds/blocked_ips.txt -o /etc/cario-shield/blocked_ips.txt"], "steps_en": ["Live abuse.ch Feodo Tracker & ThreatFox active botnet/ransomware C2 IP blocklist for perimeter firewalls.", "Command: curl -fsSL https://cariointelligence-cmd.github.io/cario-shield-portal/feeds/blocked_ips.txt -o /etc/cario-shield/blocked_ips.txt"]}, {"id": "cloudflare_api_sync", "name": "cloudflare_api_sync", "badge": "Advanced", "feed_file": "feeds/cloudflare_sync.sh", "feed_url": "https://cariointelligence-cmd.github.io/cario-shield-portal/feeds/cloudflare_sync.sh", "steps_fi": ["Automaattinen bash-synkronointiskripti (lukee CF_API_TOKEN & CF_ACCOUNT_ID ympäristömuuttujista).", "Komento: CF_API_TOKEN=*** CF_ACCOUNT_ID=*** bash ./feeds/cloudflare_sync.sh ./feeds/blocked_domains.txt"], "steps_en": ["Automated bash connector reading CF_API_TOKEN and CF_ACCOUNT_ID from environment variables (zero hardcoded secrets).", "Command: CF_API_TOKEN=*** CF_ACCOUNT_ID=*** bash ./feeds/cloudflare_sync.sh ./feeds/blocked_domains.txt"]}, {"id": "stix21_siem_soar", "name": "stix21_siem_soar", "badge": "Advanced", "feed_file": "feeds/stix21_bundle.json", "feed_url": "https://cariointelligence-cmd.github.io/cario-shield-portal/feeds/stix21_bundle.json", "steps_fi": ["Standardinmukainen STIX 2.1 -uhkatietopaketti Microsoft Sentineliin, Splunkiin, QRadariin ja Wazuhiin.", "Komento: Ingest feeds/stix21_bundle.json via TAXII / Sentinel TI / Splunk Enterprise Security"], "steps_en": ["Standards-compliant STIX 2.1 JSON threat bundle with deterministic indicator IDs and confidence scores.", "Command: Ingest feeds/stix21_bundle.json via TAXII / Sentinel TI / Splunk Enterprise Security"]}], "feature_matrix": {"total": 87, "included_count": 87, "client_tier": "advanced", "tier_counts": {"starter": 22, "professional": 52, "advanced": 87}, "tier_exclusive_counts": {"starter": 22, "professional": 30, "advanced": 35}, "features": [{"id": "email_auth_spf_audit", "category": "email_security", "min_tier": "starter", "name_en": "SPF Record & 10-Lookup Limit Audit", "name_fi": "SPF-tietueen ja 10 DNS-haun rajan tarkastus", "description_en": "Audits SPF syntax, qualifier (-all/~all), and recursive DNS lookup count against RFC 7208 10-lookup limit.", "description_fi": "Tarkistaa SPF-syntaksin, tiukkuuden (-all/~all) ja rekursiivisten DNS-hakujen määrän RFC 7208 -rajaa vasten.", "included": true}, {"id": "email_auth_dmarc_audit", "category": "email_security", "min_tier": "starter", "name_en": "DMARC Policy & Reporting Audit", "name_fi": "DMARC-käytännön ja raportoinnin tarkastus", "description_en": "Evaluates DMARC enforcement policy (none/quarantine/reject), pct, sp, and RUA/RUF reporting addresses.", "description_fi": "Arvioi DMARC-käytännön (none/quarantine/reject), kattavuuden (pct), alidomain-säännön ja RUA/RUF-raportoinnin.", "included": true}, {"id": "email_auth_dkim_probe", "category": "email_security", "min_tier": "starter", "name_en": "Multi-Selector DKIM Key Verification", "name_fi": "Monivalitsiminen DKIM-avainten tarkastus", "description_en": "Probes common DKIM selectors (Google, M365, Resend, Mailgun, etc.) and checks RSA key presence and strength.", "description_fi": "Tarkistaa yleisimmät DKIM-valitsimet (Google, M365, Resend ym.) ja varmistaa allekirjoitusavainten olemassaolon.", "included": true}, {"id": "email_transport_mta_sts_tlsrpt", "category": "email_security", "min_tier": "starter", "name_en": "MTA-STS & TLS-RPT Transport Encryption Audit", "name_fi": "MTA-STS- ja TLS-RPT-salauksen tarkastus", "description_en": "Verifies _mta-sts DNS record, HTTPS policy file, and _smtp._tls reporting to prevent SMTP downgrade attacks.", "description_fi": "Tarkistaa _mta-sts-tietueen, HTTPS-käytäntötiedoston ja _smtp._tls-raportoinnin SMTP-heikennysiskuja vastaan.", "included": true}, {"id": "email_bimi_caa_dnssec_audit", "category": "email_security", "min_tier": "starter", "name_en": "BIMI, CAA & DNSSEC Cryptographic Trust Audit", "name_fi": "BIMI-, CAA- ja DNSSEC-luottamustarkastus", "description_en": "Checks BIMI brand indicator, CAA certificate-authority restrictions, and DNSSEC cryptographic validation.", "description_fi": "Tarkistaa BIMI-bränditunnuksen, CAA-varmennevaltuutukset ja DNSSEC-allekirjoituksen tilan.", "included": true}, {"id": "dns_fix_generator", "category": "email_security", "min_tier": "starter", "name_en": "Copy-Paste DNS Remediation Generator", "name_fi": "Valmis DNS-korjauskomentojen generaattori", "description_en": "Generates exact copy-paste SPF, DMARC, CAA, MTA-STS, and TLS-RPT DNS records tailored to the client domain.", "description_fi": "Tuottaa asiakkaan verkkotunnukselle valmiit kopioitavat SPF-, DMARC-, CAA-, MTA-STS- ja TLS-RPT-tietueet.", "included": true}, {"id": "bec_eml_forensic_analyzer", "category": "bec_defense", "min_tier": "starter", "name_en": "Forensic .eml BEC Email Analyzer", "name_fi": "Forensinen .eml BEC-sähköpostianalysaattori", "description_en": "Analyzes raw .eml headers and body for CEO spoofing, Reply-To mismatch, lookalike domains, SPF/DKIM/DMARC fail, and 5-language BEC triggers.", "description_fi": "Analysoi .eml-viestin otsikot ja sisällön toimitusjohtajahuijausten, Reply-To-poikkeamien, jäljitelmädomainien ja BEC-merkkien varalta.", "included": true}, {"id": "iban_mod97_fraud_verifier", "category": "bec_defense", "min_tier": "starter", "name_en": "IBAN Mod-97 & Cross-Border Payment Fraud Verifier", "name_fi": "IBAN Mod-97- ja rajat ylittävien maksupetosten tarkistin", "description_en": "Validates ISO 13616 Mod-97 IBAN checksums across 32 European countries and flags unexpected cross-border or vendor IBAN changes.", "description_fi": "Tarkistaa ISO 13616 Mod-97 -tarkisteen 32 Euroopan maassa ja hälyttää odottamattomasta maan tai toimittajan tilinumeron muutoksesta.", "included": true}, {"id": "awareness_training_pack_5lang", "category": "training_governance", "min_tier": "starter", "name_en": "5-Language Tailored AI BEC Awareness Training Pack", "name_fi": "5-kielinen räätälöity AI BEC -koulutuspaketti", "description_en": "Generates 5–8 role-specific BEC training modules in FI/PL/RO/BS/EN using client names, domain, and industry scenarios.", "description_fi": "Tuottaa 5–8 roolikohtaista BEC-koulutusmoduulia (FI/PL/RO/BS/EN) asiakkaan nimillä, verkkotunnuksella ja toimialaskenaarioilla.", "included": true}, {"id": "dual_approval_oob_playbook", "category": "training_governance", "min_tier": "starter", "name_en": "Dual-Approval & Out-of-Band Verification Playbook", "name_fi": "Kaksoishyväksynnän ja rinnakkaisvarmennuksen (OOB) käsikirja", "description_en": "Step-by-step finance & AP payment verification checklists with printable PDF and editable document output.", "description_fi": "Vaiheittainen taloushallinnon ja ostoreskontran maksujen varmennuskäsikirja tulostettavana PDF:nä ja muokattavana tiedostona.", "included": true}, {"id": "dmarc_spf_dkim_guide", "category": "training_governance", "min_tier": "starter", "name_en": "Complete DMARC/SPF/DKIM Implementation Guide", "name_fi": "Kattava DMARC/SPF/DKIM-käyttöönotto-opas", "description_en": "Client-specific DNS hardening guide with verification commands for Google Workspace, M365, and DNS hosts.", "description_fi": "Asiakaskohtainen DNS-kovennusopas tarkistuskomentoineen Google Workspace-, M365- ja DNS-hallintaan.", "included": true}, {"id": "finance_ir_one_pager", "category": "training_governance", "min_tier": "starter", "name_en": "One-Page Finance & AP Incident Response Sheet", "name_fi": "Yhden sivun taloushallinnon kriisitoimintaohje", "description_en": "Emergency bank-recall, freeze, and escalation checklist designed for immediate action within the golden hour.", "description_fi": "Hätätilanteen pankkipalautus-, jäädytys- ja eskalointiohje nopeaan toimintaan ensimmäisen tunnin aikana.", "included": true}, {"id": "monthly_threat_brief_short", "category": "reporting", "min_tier": "starter", "name_en": "Automated Monthly Executive Threat Brief", "name_fi": "Automaattinen kuukausittainen uhkakatsaus", "description_en": "Concise 1–2 page monthly BEC & cyber-fraud brief generated in the client's native language.", "description_fi": "Tiivis 1–2 sivun kuukausittainen BEC- ja kyberpetoskatsaus asiakkaan omalla kielellä.", "included": true}, {"id": "rapid_variable_onboarding", "category": "reporting", "min_tier": "starter", "name_en": "Sub-10-Minute Variable-Driven Client Onboarding", "name_fi": "Alle 10 minuutin muuttujapohjainen käyttöönotto", "description_en": "Validates client JSON config and generates a complete branded defense workspace in minutes.", "description_fi": "Validoi asiakaskonfiguraation ja luo täydellisen asiakaskohtaisen suojauspaketin minuuteissa.", "included": true}, {"id": "board_summary_dashboard", "category": "reporting", "min_tier": "starter", "name_en": "Executive Board Summary Dashboard", "name_fi": "Johdon ja hallituksen tilannekuvanäkymä", "description_en": "Plain-language executive dashboard displaying defense readiness score, top priorities, and downloadable PDFs.", "description_fi": "Selkokielinen johdon näkymä puolustusvalmiuspisteistä, tärkeimmistä korjauksista ja ladattavista ohjeista.", "included": true}, {"id": "manual_blocklist_csv_export", "category": "autoblocker", "min_tier": "starter", "name_en": "Starter Manual Blocklist Export (TXT + Google CSV)", "name_fi": "Starter-estolistojen vienti (TXT + Google CSV)", "description_en": "Exports verified blocked lookalike domains in plain-text and Google Workspace CSV format for manual import.", "description_fi": "Vie varmistetut huijausverkkotunnukset tekstilistana ja Google Workspace CSV -muodossa manuaalista tuontia varten.", "included": true}, {"id": "input_validation_ssrf_guard", "category": "platform_security", "min_tier": "starter", "name_en": "Strict Domain Validation & SSRF Network Guard", "name_fi": "Tiukka verkkotunnusvalidointi ja SSRF-verkkosuoja", "description_en": "Blocks malformed domains, private/loopback/cloud-metadata IP probes, and enforces 0600/0700 state permissions.", "description_fi": "Estää virheelliset domainit, sisäverkko-/metadatakyselyt (SSRF) ja pakottaa 0600/0700-tiedosto-oikeudet.", "included": true}, {"id": "pdf_client_pack_renderer", "category": "reporting", "min_tier": "starter", "name_en": "Branded Multi-Language PDF Deliverable Renderer", "name_fi": "Brändätty monikielinen PDF-dokumenttigeneraattori", "description_en": "Converts all playbooks, training modules, and reports into clean, print-ready client PDFs.", "description_fi": "Muuntaa käsikirjat, koulutukset ja raportit siisteiksi tulostusvalmiiksi asiakas-PDF-tiedostoiksi.", "included": true}, {"id": "lookalike_permutation_engine", "category": "impersonation_defense", "min_tier": "professional", "name_en": "Continuous Domain Lookalike & Homoglyph Monitoring", "name_fi": "Jatkuva jäljitelmä- ja homoglyfiverkkotunnusten valvonta", "description_en": "Generates typosquatting, TLD-swap, hyphenation, BEC-prefix, and IDN homoglyph permutations and checks DNS/WHOIS/RDAP/CT.", "description_fi": "Luo kirjoitusvirhe-, TLD-, väliviiva-, BEC-etuliite- ja IDN-homoglyfimuunnelmat sekä tarkistaa DNS-, WHOIS-, RDAP- ja CT-tiedot.", "included": true}, {"id": "smart_brand_collision_filter", "category": "impersonation_defense", "min_tier": "professional", "name_en": "Smart Unrelated-Business False-Positive Classifier", "name_fi": "Älykäs väärien hälytysten suodatin (sivulliset yritykset)", "description_en": "Automatically distinguishes unrelated legitimate companies from genuine brand impersonators to eliminate alert noise.", "description_fi": "Erottaa automaattisesti täysin sivulliset lailliset yritykset todellisista brändijäljittelijöistä.", "included": true}, {"id": "active_bec_readiness_detection", "category": "impersonation_defense", "min_tier": "professional", "name_en": "Active MX+SPF & Credential Login-Form Detection", "name_fi": "Aktiivisen MX+SPF-sähköpostivalmiuden ja kalastelulomakkeiden tunnistus", "description_en": "Detects when a lookalike domain activates mail sending (MX+SPF) or deploys a password/login harvesting page.", "description_fi": "Havaitsee heti, kun jäljitelmädomain aktivoi sähköpostin lähetyksen (MX+SPF) tai salasanakalastelulomakkeen.", "included": true}, {"id": "ct_subdomain_discovery", "category": "attack_surface", "min_tier": "professional", "name_en": "Certificate Transparency (CT) Subdomain Discovery", "name_fi": "CT-varmennelokien alidomainien kartoitus", "description_en": "Discovers active subdomains from public CT logs and flags sensitive exposed services (vpn, admin, staging, portal, owa).", "description_fi": "Kartoittaa julkisista CT-varmennelokeista alidomainit ja nostaa esiin kriittiset palvelut (vpn, admin, staging, portal).", "included": true}, {"id": "http_security_headers_audit", "category": "attack_surface", "min_tier": "professional", "name_en": "HTTP Security Headers Audit (0–100 Score)", "name_fi": "HTTP-tietoturvaotsikoiden auditointi (0–100)", "description_en": "Scores HSTS, CSP, X-Frame-Options, X-Content-Type-Options, Referrer-Policy, Permissions-Policy, and server header leaks.", "description_fi": "Pisteyttää HSTS-, CSP-, X-Frame-Options-, X-Content-Type-Options-, Referrer- ja Permissions-otsikot sekä palvelinvuodot.", "included": true}, {"id": "tls_certificate_health_watch", "category": "attack_surface", "min_tier": "professional", "name_en": "TLS Certificate Expiry, Protocol & Issuer Watch", "name_fi": "TLS-varmenteen voimassaolo-, protokolla- ja myöntäjävalvonta", "description_en": "Monitors live TLS 1.2/1.3 posture, certificate expiration (<30d/<14d alerts), issuer changes, and SAN coverage.", "description_fi": "Valvoo TLS 1.2/1.3 -salausta, varmenteen vanhenemista (<30 pv / <14 pv), myöntäjämuutoksia ja SAN-listaa.", "included": true}, {"id": "passive_exposure_security_txt", "category": "attack_surface", "min_tier": "professional", "name_en": "Passive Sensitive-Path Exposure & RFC 9116 security.txt Check", "name_fi": "Passiivinen arkaluontoisten polkujen ja security.txt-tarkistus", "description_en": "Safely verifies /.env, /.git/HEAD, /wp-login.php, /xmlrpc.php (with soft-404 filtering) and /.well-known/security.txt.", "description_fi": "Tarkistaa turvallisesti /.env-, /.git/HEAD-, /wp-login.php- ja /xmlrpc.php-vuodot (soft-404-suodatuksella) sekä security.txt-tiedoston.", "included": true}, {"id": "dns_ns_mx_hijack_detection", "category": "attack_surface", "min_tier": "professional", "name_en": "DNS / NS / MX / A Hijack & Tamper Detection", "name_fi": "DNS-, NS-, MX- ja A-tietueiden kaappauksen tunnistus", "description_en": "Maintains SQLite baselines of authoritative NS/MX/A records and raises CRITICAL alerts on unauthorized DNS hijacking.", "description_fi": "Ylläpitää SQLite-perustilaa NS-, MX- ja A-tietueista ja laukaisee kriittisen hälytyksen luvattomasta DNS-muutoksesta.", "included": true}, {"id": "spf_shadow_it_drift_detection", "category": "attack_surface", "min_tier": "professional", "name_en": "SPF Shadow-IT Third-Party Sender Drift Detection", "name_fi": "SPF Shadow-IT -lähettäjämuutosten valvonta", "description_en": "Tracks authorized SPF include: providers against baseline and alerts whenever an unauthorized third-party sender appears.", "description_fi": "Seuraa SPF include: -palveluntarjoajia perustilaan verraten ja hälyttää uusista valtuuttamattomista lähettäjistä.", "included": true}, {"id": "rdap_domain_expiry_watch", "category": "attack_surface", "min_tier": "professional", "name_en": "RDAP Domain Expiration & Registrar Hijack Watch", "name_fi": "RDAP-verkkotunnuksen vanhenemis- ja rekisterivalvonta", "description_en": "Monitors domain expiration dates via RDAP and alerts at <90/<60/<30 days to prevent accidental domain drop hijacking.", "description_fi": "Valvoo verkkotunnuksen vanhenemista RDAP-rajapinnasta ja hälyttää <90/<60/<30 päivää ennen erääntymistä.", "included": true}, {"id": "public_leak_credential_monitor", "category": "leak_vendor", "min_tier": "professional", "name_en": "Public Breach, Paste & Credential Exposure Monitoring", "name_fi": "Julkisten tietovuotojen ja tunnuspaljastumien valvonta", "description_en": "Monitors client domains and executive emails against public breach and paste sources for credential exposure.", "description_fi": "Valvoo asiakkaan verkkotunnuksia ja johdon sähköposteja julkisten vuoto- ja paste-lähteiden varalta.", "included": true}, {"id": "vendor_supply_chain_monitor", "category": "leak_vendor", "min_tier": "professional", "name_en": "Vendor & Supply-Chain BEC Risk Monitoring", "name_fi": "Toimittajien ja toimitusketjun BEC-riskivalvonta", "description_en": "Monitors critical vendors for lookalike domains, email auth degradation (SPF/DMARC), and payment-change risk signals.", "description_fi": "Valvoo kriittisten toimittajien jäljitelmädomaineja, sähköpostisuojauksen heikkenemistä ja maksupetosriskejä.", "included": true}, {"id": "autoblocker_pro_feeds", "category": "autoblocker", "min_tier": "professional", "name_en": "Multi-Platform Auto-Blocker Feeds (GW, M365, Cloudflare, RPZ)", "name_fi": "Monialustaiset Auto-Blocker-estosyötteet (GW, M365, Cloudflare, RPZ)", "description_en": "Generates live feeds for Google Workspace, M365 Exchange + Defender TAB, Cloudflare Gateway, Firewall EDLs, and DNS RPZ.", "description_fi": "Tuottaa ajantasaiset estolistat Google Workspaceen, M365 Exchangeen & Defenderiin, Cloudflareen, palomuureihin ja DNS RPZ:aan.", "included": true}, {"id": "ops_soc_dashboard", "category": "reporting", "min_tier": "professional", "name_en": "Full Operations / SOC Live Dashboard", "name_fi": "Täysi operatiivinen SOC-tilannekuvanäkymä", "description_en": "Detailed operational dashboard with alert queue, lookalike watchlist, attack surface, vendor risk, and Auto-Blocker controls.", "description_fi": "Yksityiskohtainen operatiivinen näkymä hälytysjonosta, jäljitelmälistasta, hyökkäyspinnasta, toimittajista ja Auto-Blockerista.", "included": true}, {"id": "alert_triage_sla_tracking", "category": "reporting", "min_tier": "professional", "name_en": "Alert Triage Workflow & SLA Breach Tracking", "name_fi": "Hälytysten käsittelytyönkulku ja SLA-aikaseuranta", "description_en": "Tracks open/acknowledged/resolved/false-positive alert states, assignees, and CRITICAL/HIGH/MEDIUM/LOW SLA deadlines.", "description_fi": "Seuraa hälytysten tilaa, vastuuhenkilöitä ja vasteaikojen (SLA) toteutumista vakavuusluokittain.", "included": true}, {"id": "quarterly_bec_simulation", "category": "training_governance", "min_tier": "professional", "name_en": "Quarterly Full AI BEC Simulation (Email + Voice) & Report", "name_fi": "Neljännesvuosittainen AI BEC -simulaatio (sähköposti + ääni) ja raportti", "description_en": "Generates realistic executive-impersonation, vendor IBAN-change, and voice-call simulation packs with evaluation report.", "description_fi": "Tuottaa realistiset johtajahuijaus-, toimittajan tilinumeromuutos- ja puhelusimulaatiot arviointiraportteineen.", "included": true}, {"id": "finance_policy_templates", "category": "training_governance", "min_tier": "professional", "name_en": "Finance Governance Policy Suite (Dual Control, Payment Change, Vendor)", "name_fi": "Taloushallinnon politiikkapaketti (kaksoiskontrolli, maksut, toimittajat)", "description_en": "Ready-to-adopt formal corporate policies for dual payment control, bank-change verification, and vendor onboarding.", "description_fi": "Käyttövalmiit viralliset yrityspolitiikat kaksoishyväksyntään, pankkitilimuutoksiin ja toimittajien hyväksyntään.", "included": true}, {"id": "detailed_monthly_brief", "category": "reporting", "min_tier": "professional", "name_en": "Industry- & Country-Specific Detailed Monthly Threat Brief", "name_fi": "Toimiala- ja maakohtainen syventävä kuukausittainen uhkaraportti", "description_en": "Expanded monthly brief with sector-specific European BEC tactics, case studies, and concrete defense actions.", "description_fi": "Laajennettu kuukausiraportti toimialakohtaisista eurooppalaisista BEC-tekniikoista ja konkreettisista suojatoimista.", "included": true}, {"id": "alert_response_playbooks", "category": "training_governance", "min_tier": "professional", "name_en": "Structured Alert Examples & SOC Response Playbooks", "name_fi": "Strukturoidut hälytysesimerkit ja reagointikäsikirjat", "description_en": "Step-by-step response playbooks mapped directly to every CARIO Shield alert type for rapid containment.", "description_fi": "Vaiheittaiset reagointikäsikirjat jokaiselle CARIO Shield -hälytystyypille nopeaa rajaamista varten.", "included": true}, {"id": "autonomous_24x7_agent_daemon", "category": "autonomous_defense", "min_tier": "advanced", "name_en": "24/7 Autonomous Threat Watch Agent Daemon", "name_fi": "24/7 autonominen uhkavalvonta-agentti", "description_en": "Continuously scans lookalikes, attack surface, email auth, leaks, vendors, and ransomware feeds with flock single-instance safety.", "description_fi": "Skannaa jatkuvasti jäljitelmät, hyökkäyspinnan, sähköpostisuojauksen, vuodot, toimittajat ja kiristysohjelmasyötteet.", "included": true}, {"id": "autoblocker_v2_confidence_engine", "category": "autoblocker", "min_tier": "advanced", "name_en": "Intelligent Confidence-Scored Auto-Blocker v2 (0–100)", "name_fi": "Älykäs luottamuslukupohjainen Auto-Blocker v2 (0–100)", "description_en": "Scores every indicator 0–100 across 8 weighted signals and automatically enforces AUTO_BLOCK, AUTO_QUARANTINE, WATCH, or AUTO_ALLOWLIST.", "description_fi": "Pisteyttää jokaisen indikaattorin 0–100 kahdeksan signaalin perusteella ja tekee automaattisen esto-, karanteeni- tai sallimispäätöksen.", "included": true}, {"id": "ransomware_feodo_c2_watch", "category": "ransomware_apt", "min_tier": "advanced", "name_en": "Live Ransomware & Banking Botnet C2 IP Feed (Feodo Tracker)", "name_fi": "Reaaliaikainen kiristysohjelma- ja bottiverkko-C2-syöte (Feodo Tracker)", "description_en": "Ingests live abuse.ch Feodo Tracker active C2 IPs (Emotet, QakBot, Pikabot, Dridex) directly into firewall IP EDLs.", "description_fi": "Hakee reaaliaikaiset abuse.ch Feodo Tracker -C2-IP-osoitteet suoraan palomuurien IP-estolistoille.", "included": true}, {"id": "ransomware_urlhaus_malware_watch", "category": "ransomware_apt", "min_tier": "advanced", "name_en": "Live Malware & Phishing Payload Feed (abuse.ch URLhaus)", "name_fi": "Reaaliaikainen haittaohjelma- ja kalastelusyöte (abuse.ch URLhaus)", "description_en": "Monitors live abuse.ch URLhaus malware-distribution domains and cross-correlates against client & vendor watchlists.", "description_fi": "Valvoo abuse.ch URLhaus -haittaohjelmadomaineja ja ristiintarkistaa ne asiakkaan ja toimittajien valvontalistoja vasten.", "included": true}, {"id": "apt_threatfox_ioc_watch", "category": "ransomware_apt", "min_tier": "advanced", "name_en": "Live APT & Infostealer IOC Feed (abuse.ch ThreatFox)", "name_fi": "Reaaliaikainen APT- ja infostealer-IOC-syöte (abuse.ch ThreatFox)", "description_en": "Tracks live ThreatFox C2 domains and IPs used by ransomware affiliates and credential-stealing malware.", "description_fi": "Seuraa ThreatFox-tietokannan kiristysohjelmaryhmien ja tunnuksia varastavien haittaohjelmien C2-osoitteita.", "included": true}, {"id": "cisa_kev_exploited_cve_watch", "category": "ransomware_apt", "min_tier": "advanced", "name_en": "Live CISA KEV Actively Exploited Vulnerability Watch", "name_fi": "Reaaliaikainen CISA KEV -hyväksikäytettyjen haavoittuvuuksien seuranta", "description_en": "Monitors CISA Known Exploited Vulnerabilities used for ransomware initial access and perimeter compromise.", "description_fi": "Valvoo CISA KEV -luettelon aktiivisesti hyväksikäytettyjä haavoittuvuuksia, joita käytetään kiristysohjelmahyökkäyksissä.", "included": true}, {"id": "eu_csirt_live_advisories", "category": "ransomware_apt", "min_tier": "advanced", "name_en": "Live European CSIRT Advisory Feed (CERT-EU, NCSC-FI, CERT.PL)", "name_fi": "Reaaliaikainen eurooppalainen CSIRT-uhkasyöte (CERT-EU, NCSC-FI, CERT.PL)", "description_en": "Aggregates official European national CSIRT advisories with clickable official references directly on client dashboards.", "description_fi": "Kokoaa viralliset eurooppalaiset CSIRT-varoitukset suorine viranomaislinkkeineen asiakkaan tilannekuvaan.", "included": true}, {"id": "one_click_cloudflare_sync", "category": "autoblocker", "min_tier": "advanced", "name_en": "One-Click Cloudflare Zero Trust API Sync Connector", "name_fi": "Yhden komennon Cloudflare Zero Trust API -synkronointi", "description_en": "Generates an executable, secret-safe bash connector that pushes CARIO Shield blocklists straight to Cloudflare Gateway.", "description_fi": "Tuottaa käyttövalmiin, salaisuusturvallisen synkronointiskriptin estolistojen viemiseksi suoraan Cloudflare Gatewayhin.", "included": true}, {"id": "one_click_m365_idempotent_ps1", "category": "autoblocker", "min_tier": "advanced", "name_en": "Idempotent M365 Exchange Online + Defender TAB Connector", "name_fi": "Idempotentti M365 Exchange Online + Defender -liitin", "description_en": "Auto-creates or safely updates Exchange Online BEC transport rules and Defender Tenant Allow/Block Lists without errors.", "description_fi": "Luo tai päivittää Exchange Online -säännöt ja Defender-estolistat virheettömästi yhdellä ajolla.", "included": true}, {"id": "firewall_edl_and_rpz_feeds", "category": "autoblocker", "min_tier": "advanced", "name_en": "Firewall EDL (Palo Alto/Fortinet/pfSense) & DNS RPZ Feeds", "name_fi": "Palomuuri-EDL (Palo Alto/Fortinet/pfSense) ja DNS RPZ -syötteet", "description_en": "Publishes live domain & C2 IP External Dynamic Lists plus BIND/Unbound/AdGuard Response Policy Zones.", "description_fi": "Julkaisee dynaamiset domain- ja C2-IP-estolistat palomuureille sekä BIND/Unbound/AdGuard DNS RPZ -vyöhykkeet.", "included": true}, {"id": "stix21_siem_soar_bundle", "category": "autoblocker", "min_tier": "advanced", "name_en": "STIX 2.1 Enterprise SIEM/SOAR Threat Intelligence Bundle", "name_fi": "STIX 2.1 -uhkatietopaketti SIEM/SOAR-järjestelmiin", "description_en": "Exports standards-compliant STIX 2.1 indicator bundles for Microsoft Sentinel, Splunk, QRadar, and Wazuh.", "description_fi": "Vie standardinmukaisen STIX 2.1 -indikaattoripaketin Microsoft Sentineliin, Splunkiin, QRadariin ja Wazuhiin.", "included": true}, {"id": "signed_hmac_webhooks", "category": "autonomous_defense", "min_tier": "advanced", "name_en": "HMAC-SHA256 Signed Slack, Teams & Generic Webhooks", "name_fi": "HMAC-SHA256-allekirjoitetut Slack-, Teams- ja yleiswebhookit", "description_en": "Delivers deduplicated, cryptographically signed real-time alerts with exponential backoff and SSRF validation.", "description_fi": "Toimittaa kryptografisesti allekirjoitetut reaaliaikaiset hälytykset uudelleenyrityksellä ja SSRF-suojalla.", "included": true}, {"id": "hash_chained_audit_log", "category": "platform_security", "min_tier": "advanced", "name_en": "Tamper-Evident SHA-256 Hash-Chained Audit Log", "name_fi": "Muuttumaton SHA-256-tiivisteketjutettu auditointiloki", "description_en": "Every scan, triage, policy sync, and webhook dispatch is cryptographically chained and verifiable for NIS2 audits.", "description_fi": "Jokainen skannaus, käsittely ja estopäätös ketjutetaan SHA-256-tiivisteellä NIS2-auditointikelpoiseksi todisteeksi.", "included": true}, {"id": "composite_5pillar_risk_engine", "category": "reporting", "min_tier": "advanced", "name_en": "5-Pillar Composite BEC Risk Engine & Time-Series History", "name_fi": "5-pilarin komposiittiriskimoottori ja aikasarjaseuranta", "description_en": "Computes 0–100 defense readiness across Email Auth, Lookalikes, Leaks, Vendors, and SLA Hygiene with historical snapshots.", "description_fi": "Laskee 0–100 puolustusvalmiuspisteet viidessä pilarissa ja tallentaa historialliset kehityssnapshotsit.", "included": true}, {"id": "deepfake_oob_challenge_codes", "category": "bec_defense", "min_tier": "advanced", "name_en": "Executive Deepfake Voice/Video Challenge-Code Protocol", "name_fi": "Johdon deepfake-ääni-/videopuheluiden varmistuskoodiprotokolla", "description_en": "Generates rotating cryptographic out-of-band challenge/response codes for CEO/CFO/AP voice & video authorization.", "description_fi": "Luo vaihtuvat kryptografiset varmistuskoodiparit toimitusjohtajan, talousjohtajan ja maksuliikenteen puheluihin.", "included": true}, {"id": "executive_deepfake_simulation", "category": "training_governance", "min_tier": "advanced", "name_en": "Quarterly Executive Deepfake Voice/Video Simulation Pack", "name_fi": "Neljännesvuosittainen johdon deepfake-puhelusimulaatiopaketti", "description_en": "Tailored CFO/CEO deepfake voice & video attack scenario script and scoring rubric for finance teams.", "description_fi": "Räätälöity toimitusjohtaja-/CFO-deepfake-hyökkäysskenaario ja arviointiohjeistus taloustiimille.", "included": true}, {"id": "nis2_audit_reporting_pack", "category": "training_governance", "min_tier": "advanced", "name_en": "NIS2 24h / 72h / 30d Incident & Compliance Reporting Pack", "name_fi": "NIS2 24h / 72h / 30 pv -poikkeamaraportointi- ja auditointipaketti", "description_en": "Pre-filled national CSIRT early-warning, 72-hour notification, and 30-day final report templates aligned with EU NIS2.", "description_fi": "Esitäytetyt kansallisen CSIRT-viranomaisen 24h ensivaroitus-, 72h ilmoitus- ja 30 pv loppuraporttipohjat.", "included": true}, {"id": "priority_escalation_review", "category": "training_governance", "min_tier": "advanced", "name_en": "Priority Escalation Path & Quarterly Process Review", "name_fi": "Priorisoitu eskalointipolku ja neljännesvuosittainen prosessikatselmus", "description_en": "Formal 1-hour CRITICAL escalation chain, crisis-room runbook, and quarterly executive defense review template.", "description_fi": "Virallinen 1 tunnin kriittisten tapausten eskalointiketju, kriisihuoneohje ja neljännesvuosittainen katselmuspohja.", "included": true}, {"id": "operator_fleet_console", "category": "reporting", "min_tier": "advanced", "name_en": "Multi-Client Operator Fleet Console", "name_fi": "Moniasiakas-operaattorikonsoli", "description_en": "Unified fleet-wide console monitoring risk scores, SLA health, and Auto-Blocker status across all managed clients.", "description_fi": "Keskitetty operaattorinäkymä kaikkien asiakkaiden riskipisteisiin, SLA-tilaan ja Auto-Blocker-suojaukseen.", "included": true}, {"id": "signed_evidence_bundles", "category": "platform_security", "min_tier": "advanced", "name_en": "SHA-256 Signed JSON Proof & Compliance Evidence Bundles", "name_fi": "SHA-256-varmennetut JSON-todiste- ja auditointipaketit", "description_en": "Generates integrity-hashed JSON proof bundles and connector manifests for insurers, auditors, and regulators.", "description_fi": "Tuottaa eheystarkistetut JSON-todistepaketit ja liitinmanifestit vakuutusyhtiöille, tilintarkastajille ja viranomaisille.", "included": true}, {"id": "dmarc_rua_xml_forensic_parser", "category": "email_security", "min_tier": "starter", "name_en": "RFC 7489 DMARC Aggregate XML (RUA) Forensic Parser", "name_fi": "RFC 7489 DMARC RUA XML -forensiikka-analysaattori", "description_en": "Parses real DMARC aggregate XML reports to uncover unauthorized sending IPs, alignment failures, and active spoofing campaigns.", "description_fi": "Jäsentää DMARC RUA XML -raportit ja paljastaa luvattomat lähetys-IP:t, kohdistusvirheet ja aktiiviset huijauskampanjat.", "included": true}, {"id": "multi_algo_domain_similarity_check", "category": "impersonation_defense", "min_tier": "starter", "name_en": "Multi-Algorithm Brand Similarity Check (Damerau-Levenshtein + Jaro-Winkler)", "name_fi": "Monialgoritminen brändisamankaltaisuuden tarkistus", "description_en": "Evaluates suspicious domains using Damerau-Levenshtein, Jaro-Winkler, and confusable normalization.", "description_fi": "Arvioi epäilyttävät domainit Damerau-Levenshtein-, Jaro-Winkler- ja homoglyfivertailulla.", "included": true}, {"id": "yara_bec_lure_ruleset", "category": "bec_defense", "min_tier": "starter", "name_en": "Tailored Multilingual YARA BEC Wire-Fraud Ruleset", "name_fi": "Räätälöity monikielinen YARA BEC -sääntökokoelma", "description_en": "Generates client-specific YARA rules matching executive impersonation and multilingual IBAN/wire-change lures.", "description_fi": "Tuottaa asiakaskohtaiset YARA-säännöt johdon jäljittely- ja tilinumeromuutoshuijausten tunnistukseen.", "included": true}, {"id": "executive_loss_exposure_snapshot", "category": "reporting", "min_tier": "starter", "name_en": "Executive Financial Loss Exposure Snapshot (EUR)", "name_fi": "Johdon taloudellisen riskialtistuksen yhteenveto (EUR)", "description_en": "Translates email-auth and BEC gaps into plain-language EUR financial exposure estimates for SME leadership.", "description_fi": "Muuntaa sähköposti- ja BEC-puutteet selkokieliseksi euromääräiseksi riskiarvioksi johdolle.", "included": true}, {"id": "mitre_attack_finding_mapping", "category": "mitre_analytics", "min_tier": "professional", "name_en": "MITRE ATT&CK Enterprise Finding & Technique Mapper (16 BEC/APT Techniques)", "name_fi": "MITRE ATT&CK Enterprise -löydösten ja tekniikoiden kartoitus", "description_en": "Maps every live CARIO Shield finding to exact MITRE ATT&CK Enterprise tactics and technique IDs (T1583.001..T1486).", "description_fi": "Kartoittaa jokaisen live-löydöksen täsmällisiin MITRE ATT&CK Enterprise -taktiikoihin ja tekniikkatunnisteisiin.", "included": true}, {"id": "mitre_exposure_heatmap", "category": "mitre_analytics", "min_tier": "professional", "name_en": "Client MITRE ATT&CK Coverage & Exposure Heatmap", "name_fi": "Asiakaskohtainen MITRE ATT&CK -kattavuus- ja altistumiskartta", "description_en": "Computes tactic-by-tactic defense coverage percentage and active exposure severity across the BEC/ransomware kill chain.", "description_fi": "Laskee taktiikkakohtaisen puolustuskattavuuden ja aktiiviset aukot BEC- ja kiristysohjelmaketjussa.", "included": true}, {"id": "unicode_idn_homoglyph_analytics", "category": "threat_correlation", "min_tier": "professional", "name_en": "Unicode IDN / Cyrillic / Greek & Bigram Homoglyph Engine", "name_fi": "Unicode IDN-, kyrillinen/kreikkalainen ja bigrammi-homoglyfianalyysi", "description_en": "Detects visual spoofing across punycode, Cyrillic/Greek lookalikes, and visual bigrams (rn/m, vv/w, cl/d).", "description_fi": "Tunnistaa punycode-, kyrilliset/kreikkalaiset ja visuaaliset bigrammihuijaukset (rn/m, vv/w, cl/d).", "included": true}, {"id": "phonetic_keyboard_typo_modeling", "category": "threat_correlation", "min_tier": "professional", "name_en": "Phonetic / Metaphone & QWERTY Keyboard-Adjacency Typo Modeling", "name_fi": "Foneettinen (Metaphone) ja QWERTY-näppäimistövirhemallinnus", "description_en": "Catches sound-alike brand spoofing (e.g., kario vs cario) and single-key QWERTY fat-finger typosquatting.", "description_fi": "Tunnistaa samalta kuulostavat brändijäljitelmät sekä QWERTY-näppäimistön vierekkäisten näppäinten virheet.", "included": true}, {"id": "aitm_reverse_proxy_detector", "category": "threat_correlation", "min_tier": "professional", "name_en": "AiTM (Evilginx-Style) Reverse-Proxy Phishing Detector", "name_fi": "AiTM (Evilginx) käänteisvälityspalvelin-kalastelun tunnistin", "description_en": "Passively flags Adversary-in-the-Middle MFA-bypass kits via fresh <30d TLS certs, auth redirects, brand mimicry, and cookie anomalies.", "description_fi": "Tunnistaa MFA:n ohittavat AiTM-kalastelupaketit tuoreen TLS-varmenteen, auth-uudelleenohjausten ja istuntoevästepoikkeamien avulla.", "included": true}, {"id": "shared_infra_pivot_detector", "category": "threat_correlation", "min_tier": "professional", "name_en": "Shared IP / /24 CIDR / ASN / Nameserver Infrastructure Pivot Detector", "name_fi": "Jaetun IP-, /24 CIDR-, ASN- ja nimipalvelininfrastruktuurin tunnistin", "description_en": "Pivots across DNS/IP/ASN/NS telemetry to uncover coordinated multi-domain threat infrastructure.", "description_fi": "Ristiintarkistaa DNS-, IP-, ASN- ja nimipalvelintiedot koordinoidun hyökkäysinfrastruktuurin paljastamiseksi.", "included": true}, {"id": "fast_flux_ttl_detector", "category": "threat_correlation", "min_tier": "professional", "name_en": "Fast-Flux DNS Ultra-Short TTL & Multi-IP Anomaly Detector", "name_fi": "Fast-Flux DNS -lyhyen TTL:n ja moni-IP-poikkeamien tunnistin", "description_en": "Identifies resilient botnet/phishing fast-flux domains rotating multiple IPs with <=300s TTLs.", "description_fi": "Havaitsee bottiverkkojen ja kalastelun käyttämät fast-flux-domainit (TTL <=300s, useita vaihtuvia IP-osoitteita).", "included": true}, {"id": "dnssec_crypto_trust_verifier", "category": "gov_compliance", "min_tier": "professional", "name_en": "Live DoH DNSSEC (AD-Flag, DS & DNSKEY) Cryptographic Trust Verifier", "name_fi": "Reaaliaikainen DoH DNSSEC (AD, DS & DNSKEY) -luottamustarkistin", "description_en": "Verifies end-to-end cryptographic DNSSEC signing to defend against cache poisoning and nation-state DNS spoofing.", "description_fi": "Varmistaa DNSSEC-allekirjoituksen ketjun DNS-välimuistimyrkytyksiä ja valtiollista väärentämistä vastaan.", "included": true}, {"id": "adversarial_attack_path_graph", "category": "risk_analytics", "min_tier": "professional", "name_en": "Adversarial Multi-Step Attack-Path Graph Engine", "name_fi": "Hyökkäyspolkugraafimoottori (monivaiheiset hyökkäysketjut)", "description_en": "Constructs concrete multi-step attack paths from real live weaknesses with likelihood, blast radius, and chokepoint controls.", "description_fi": "Rakentaa todellisiin heikkouksiin perustuvat monivaiheiset hyökkäyspolut todennäköisyyksineen ja torjuntapisteineen.", "included": true}, {"id": "nis2_iso_dora_maturity_scoring", "category": "gov_compliance", "min_tier": "professional", "name_en": "Live Evidence-Backed NIS2, ISO 27001:2022 & DORA Compliance Scoring", "name_fi": "Live-todisteisiin perustuva NIS2-, ISO 27001- ja DORA-pisteytys", "description_en": "Computes objective 0-100 compliance maturity scores directly from live technical telemetry across NIS2, ISO 27001, and DORA.", "description_fi": "Laskee 0-100 vaatimustenmukaisuuspisteet suoraan live-telemetriasta NIS2-, ISO 27001- ja DORA-kehikoihin.", "included": true}, {"id": "emerging_threats_openphish_feeds", "category": "ransomware_apt", "min_tier": "professional", "name_en": "Live Proofpoint Emerging Threats C2 & OpenPhish Phishing Feeds", "name_fi": "Reaaliaikaiset Emerging Threats C2- ja OpenPhish -uhkasyötteet", "description_en": "Ingests live verified compromised C2 IPs and active phishing hostnames with strict cloud-infrastructure safety filters.", "description_fi": "Hakee ajantasaiset kaapatut C2-IP-osoitteet ja aktiiviset kalasteludomainit tiukoilla turvasuodattimilla.", "included": true}, {"id": "mitre_navigator_v45_export", "category": "mitre_analytics", "min_tier": "advanced", "name_en": "MITRE ATT&CK Navigator v4.5 SOC JSON Layer Exporter", "name_fi": "MITRE ATT&CK Navigator v4.5 SOC JSON -kerrosvienti", "description_en": "Exports color-coded MITRE ATT&CK Navigator v4.5 JSON layers directly importable into government and enterprise SOCs.", "description_fi": "Vie värikoodatun MITRE ATT&CK Navigator v4.5 JSON -kerroksen suoraan viranomais- ja yritys-SOC-järjestelmiin.", "included": true}, {"id": "kill_chain_defense_gap_analysis", "category": "mitre_analytics", "min_tier": "advanced", "name_en": "Kill-Chain Defense Gap Analysis & Prioritization Engine", "name_fi": "Hyökkäysketjun (Kill-Chain) puolustusaukkoanalyysi", "description_en": "Ranks active defensive gaps across Recon -> Resource Dev -> Initial Access -> Fraud/Impact by live exposure severity.", "description_fi": "Priorisoi puolustusaukot koko hyökkäysketjussa todellisen altistumisen vakavuuden mukaan.", "included": true}, {"id": "threat_campaign_clustering", "category": "threat_correlation", "min_tier": "advanced", "name_en": "Multi-Signal Threat Campaign Clustering Engine", "name_fi": "Monisignaalinen uhkakampanjoiden klusterointimoottori", "description_en": "Clusters related lookalikes, shared ASNs/IPs/NS, vendor anomalies, and ransomware IOCs into named Threat Campaigns.", "description_fi": "Ryhmittelee toisiinsa liittyvät jäljitelmät, jaetut IP/ASN-infrat ja IOC:t nimetyiksi uhkakampanjoiksi.", "included": true}, {"id": "kill_chain_progression_probability", "category": "threat_correlation", "min_tier": "advanced", "name_en": "Campaign Kill-Chain Progression Probability Estimator", "name_fi": "Uhkakampanjan etenemistodennäköisyyden mallinnus", "description_en": "Calculates per-stage probability (Recon -> Resource Dev -> Initial Access -> Fraud/Impact) for each active campaign.", "description_fi": "Laskee vaiheittaisen etenemistodennäköisyyden jokaiselle havaitulle uhkakampanjalle.", "included": true}, {"id": "fair_quantitative_ale_eur", "category": "risk_analytics", "min_tier": "advanced", "name_en": "FAIR-Inspired Quantitative Annualized Loss Expectancy (ALE in EUR)", "name_fi": "FAIR-pohjainen kvantitatiivinen vuotuinen tappio-odotus (ALE, EUR)", "description_en": "Calculates min, likely, and worst-case Annualized Loss Expectancy in EUR calibrated to European SME industry data.", "description_fi": "Laskee minimi-, todennäköisen ja pahimman tapauksen vuotuisen euromääräisen tappio-odotuksen toimialakohtaisesti.", "included": true}, {"id": "remediation_roi_simulator", "category": "risk_analytics", "min_tier": "advanced", "name_en": "Executive Remediation ROI & Risk-Reduction Simulator", "name_fi": "Korjaustoimien ROI- ja riskinvähennyssimulaattori", "description_en": "Simulates exact risk reduction (%) and EUR annualized loss avoided for each top technical and process control.", "description_fi": "Simuloi tarkan riskinvähennyksen (%) ja vältetyn vuotuisen euromääräisen tappion jokaiselle korjaustoimelle.", "included": true}, {"id": "bgp_asn_rpki_roa_verifier", "category": "gov_compliance", "min_tier": "advanced", "name_en": "Live BGP / ASN / RPKI ROA Route-Hijack Defense (RIPEstat)", "name_fi": "Reaaliaikainen BGP / ASN / RPKI ROA -reittikaappaussuoja (RIPEstat)", "description_en": "Queries public RIPEstat BGP & RPKI ROA validation for client mail/web prefixes to detect nation-state BGP hijacking.", "description_fi": "Tarkistaa RIPEstatin kautta asiakkaan IP-etuliitteiden RPKI ROA -kelpoisuuden BGP-reittikaappauksia vastaan.", "included": true}, {"id": "stix21_full_graph_bundle", "category": "gov_compliance", "min_tier": "advanced", "name_en": "Full OASIS STIX 2.1 Graph Bundle (Indicator + Infra + Observed + Relationships)", "name_fi": "Täysi OASIS STIX 2.1 -graafipaketti (Indikaattorit + Infra + Relaatiot)", "description_en": "Exports rich STIX 2.1 bundles linking indicators, adversary infrastructure, observed-data, and campaigns via relationships.", "description_fi": "Vie täyden STIX 2.1 -paketin indikaattoreineen, hyökkääjän infrastruktuureineen ja relaatioineen.", "included": true}, {"id": "misp_threat_sharing_export", "category": "gov_compliance", "min_tier": "advanced", "name_en": "MISP-Ready JSON Threat Intelligence Event Exporter", "name_fi": "MISP-yhteensopiva JSON-uhkatietotapahtuman vienti", "description_en": "Generates TLP-tagged MISP JSON events with IDS-flagged domain/IP attributes for national CSIRT & ISAC sharing.", "description_fi": "Tuottaa TLP-merkityt MISP JSON -tapahtumat jaettavaksi kansallisten CSIRT- ja ISAC-verkostojen kanssa.", "included": true}, {"id": "sigma_siem_yaml_rules", "category": "gov_compliance", "min_tier": "advanced", "name_en": "Auto-Generated Sigma SIEM Detection Rules (YAML)", "name_fi": "Automaattisesti generoidut Sigma SIEM -tunnistussäännöt (YAML)", "description_en": "Publishes live Sigma YAML detection rules for DNS lookalike queries and ransomware C2 firewall egress.", "description_fi": "Julkaisee valmiit Sigma YAML -säännöt SIEM-järjestelmiin jäljitelmä-DNS-kyselyiden ja C2-liikenteen tunnistukseen.", "included": true}, {"id": "yara_enterprise_threat_rules", "category": "gov_compliance", "min_tier": "advanced", "name_en": "Auto-Updated Enterprise YARA Email & Lookalike IOC Ruleset", "name_fi": "Automaattisesti päivittyvä YARA-sähköposti- ja IOC-sääntökokoelma", "description_en": "Publishes live YARA rules combining executive BEC wire-fraud heuristics with current Auto-Blocker v2 lookalike IOCs.", "description_fi": "Julkaisee päivittyvät YARA-säännöt johdon BEC-huijausten ja aktiivisten jäljitelmä-IOC:iden tunnistukseen.", "included": true}, {"id": "national_csirt_24h_generator", "category": "gov_compliance", "min_tier": "advanced", "name_en": "National CSIRT 24h Early-Warning Generator (NCSC-FI, CERT.PL, DNSC, CERT-EU)", "name_fi": "Kansallisen CSIRT-viranomaisen 24h ensivaroitusgeneraattori", "description_en": "Auto-populates NIS2 Art. 23 24h early-warning notifications with live telemetry, MITRE IDs, IOCs, and SHA-256 chain of custody.", "description_fi": "Esitäyttää NIS2-artiklan 23 mukaisen 24h viranomaisilmoituksen live-telemetrialla, MITRE-tunnisteilla ja SHA-256-ketjulla.", "included": true}, {"id": "national_csirt_72h_generator", "category": "gov_compliance", "min_tier": "advanced", "name_en": "National CSIRT 72h Formal Incident Notification Generator", "name_fi": "Kansallisen CSIRT-viranomaisen 72h virallinen poikkeamailmoitus", "description_en": "Generates structured NIS2 Art. 23 72h incident assessment notifications routed to the client's national CSIRT.", "description_fi": "Tuottaa rakenteisen 72h viranomaisilmoituksen asiakkaan maan CSIRT-viranomaiselle (Traficom, CERT.PL, DNSC, CERT-EU).", "included": true}, {"id": "merkle_forensic_evidence_locker", "category": "gov_compliance", "min_tier": "advanced", "name_en": "Tamper-Evident SHA-256 Merkle Tree + HMAC Forensic Evidence Locker", "name_fi": "Muuttumaton SHA-256 Merkle-puu + HMAC -forensinen todisteholvi", "description_en": "Seals legal, insurance, and regulator evidence bundles with a verifiable SHA-256 Merkle root and HMAC-SHA256 signature.", "description_fi": "Sinetöi oikeus-, vakuutus- ja viranomaistodistepaketit tarkistettavalla SHA-256 Merkle-juurella ja HMAC-allekirjoituksella.", "included": true}, {"id": "enisa_5level_maturity_assessment", "category": "gov_compliance", "min_tier": "advanced", "name_en": "ENISA 5-Level Cyber Resilience Maturity Assessment", "name_fi": "ENISA 5-tasoinen kyberresilienssin kypsyysarviointi", "description_en": "Benchmarks client defense maturity on the ENISA Level 1-5 scale with automated priority gap remediation roadmap.", "description_fi": "Arvioi asiakkaan puolustuksen kypsyystason ENISA 1-5 -asteikolla automaattisine korjausprioriteetteineen.", "included": true}]}}</script><script>
+(function(){
+  var P = JSON.parse(document.getElementById('portal-data').textContent);
+  function el(tag, cls, txt){
+    var n = document.createElement(tag);
+    if (cls) n.className = cls;
+    if (txt !== undefined && txt !== null) n.textContent = String(txt);
+    return n;
+  }
+  function toast(msg){
+    var t = document.getElementById('cs-toast');
+    if (!t) return;
+    t.textContent = msg;
+    t.classList.add('show');
+    clearTimeout(t._tm);
+    t._tm = setTimeout(function(){ t.classList.remove('show'); }, 2200);
+  }
+  var th = document.getElementById('btn-theme');
+  if (th) th.addEventListener('click', function(){
+    var c = document.documentElement.getAttribute('data-theme');
+    document.documentElement.setAttribute('data-theme', c === 'light' ? 'dark' : 'light');
+  });
 
-.wrap { max-width: 1220px; margin: 0 auto; padding: 24px 20px 64px; }
-.hero {
-  background: linear-gradient(135deg, rgba(56,189,248,0.12), rgba(129,140,248,0.10));
-  border: 1px solid var(--border);
-  border-radius: 16px;
-  padding: 26px 28px;
-  display: flex;
-  justify-content: space-between;
-  align-items: flex-start;
-  gap: 20px;
-  flex-wrap: wrap;
-  box-shadow: var(--shadow);
-}
-.tier-pill {
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
-  padding: 4px 12px;
-  border-radius: 999px;
-  background: rgba(56,189,248,0.16);
-  color: var(--accent);
-  font-weight: 700;
-  font-size: 12px;
-  letter-spacing: 0.3px;
-  margin-bottom: 10px;
-}
-.live-dot {
-  width: 8px; height: 8px; border-radius: 50%; background: var(--good);
-  box-shadow: 0 0 8px var(--good);
-}
-.hero h1 { margin: 0 0 6px; font-size: 26px; letter-spacing: -0.3px; }
-.hero p { margin: 0; color: var(--muted); font-size: 14px; max-width: 680px; }
-.hero-right {
-  display: flex;
-  flex-direction: column;
-  align-items: flex-end;
-  gap: 8px;
-  font-size: 12px;
-  color: var(--muted);
-}
-.theme-btn {
-  background: var(--surface-2);
-  color: var(--text);
-  border: 1px solid var(--border);
-  border-radius: 8px;
-  padding: 6px 12px;
-  font-size: 12px;
-  font-weight: 600;
-  cursor: pointer;
-}
-.theme-btn:hover { border-color: var(--accent); }
-.kpi-grid {
-  display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
-  gap: 14px;
-  margin-top: 20px;
-}
-@media (max-width: 900px) { .kpi-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
-@media (max-width: 520px) { .kpi-grid { grid-template-columns: 1fr; } }
-.kpi-card {
-  background: var(--surface);
-  border: 1px solid var(--border);
-  border-radius: 14px;
-  padding: 18px 20px;
-  box-shadow: var(--shadow);
-}
-.kpi-label { font-size: 12px; color: var(--muted); font-weight: 600; text-transform: uppercase; letter-spacing: 0.4px; }
-.kpi-value { font-size: 28px; font-weight: 800; margin: 6px 0 4px; letter-spacing: -0.5px; }
-.kpi-sub { font-size: 12px; color: var(--muted); }
-.section-title {
-  margin: 32px 0 12px;
-  font-size: 18px;
-  font-weight: 700;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 12px;
-  flex-wrap: wrap;
-}
-.section-sub { font-size: 13px; color: var(--muted); font-weight: 400; }
-.action-grid {
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 16px;
-}
-@media (max-width: 900px) { .action-grid { grid-template-columns: 1fr; } }
-.action-card {
-  display: flex;
-  flex-direction: column;
-  justify-content: space-between;
-  background: var(--surface);
-  border: 1px solid var(--border);
-  border-radius: 14px;
-  padding: 22px;
-  text-decoration: none;
-  color: var(--text);
-  box-shadow: var(--shadow);
-  transition: transform 0.15s, border-color 0.15s;
-}
-.action-card:hover { transform: translateY(-2px); border-color: var(--accent); }
-.action-tag {
-  display: inline-block;
-  font-size: 11px;
-  font-weight: 700;
-  text-transform: uppercase;
-  letter-spacing: 0.5px;
-  padding: 3px 9px;
-  border-radius: 6px;
-  background: var(--surface-2);
-  color: var(--accent);
-  margin-bottom: 10px;
-}
-.action-card h3 { margin: 0 0 8px; font-size: 18px; }
-.action-card p { margin: 0 0 16px; color: var(--muted); font-size: 13px; }
-.action-btn { display: inline-flex; align-items: center; gap: 6px; font-weight: 700; font-size: 13px; color: var(--accent); }
-.dns-box {
-  background: var(--surface);
-  border: 1px solid var(--border);
-  border-radius: 14px;
-  padding: 20px 22px;
-  box-shadow: var(--shadow);
-}
-.dns-box p { margin: 0 0 14px; color: var(--muted); font-size: 13px; }
-.dns-list { display: flex; flex-direction: column; gap: 10px; }
-.dns-item {
-  background: var(--surface-2);
-  border: 1px solid var(--border);
-  border-radius: 10px;
-  padding: 12px 14px;
-}
-.dns-meta { font-size: 13px; margin-bottom: 6px; display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
-.dns-type { background: rgba(56,189,248,0.16); color: var(--accent); font-weight: 700; font-size: 11px; padding: 2px 7px; border-radius: 5px; }
-.dns-host { color: var(--muted); font-size: 12px; }
-.dns-val-row { display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; }
-.dns-val { font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; font-size: 12px; color: var(--text); word-break: break-all; }
-.copy-btn {
-  background: var(--surface); color: var(--text); border: 1px solid var(--border);
-  border-radius: 6px; padding: 4px 10px; font-size: 12px; font-weight: 600; cursor: pointer; flex-shrink: 0;
-}
-.copy-btn:hover { border-color: var(--accent); color: var(--accent); }
-.doc-group { margin-top: 20px; }
-.doc-group h3 { margin: 0 0 10px; font-size: 14px; color: var(--muted); text-transform: uppercase; letter-spacing: 0.4px; }
-.doc-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
-@media (max-width: 960px) { .doc-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
-@media (max-width: 600px) { .doc-grid { grid-template-columns: 1fr; } }
-.doc-card {
-  display: flex; flex-direction: column; justify-content: space-between;
-  background: var(--surface); border: 1px solid var(--border); border-radius: 12px;
-  padding: 16px; text-decoration: none; color: var(--text); transition: border-color 0.15s, transform 0.15s;
-}
-.doc-card:hover { border-color: var(--accent); transform: translateY(-1px); }
-.doc-top { display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px; }
-.doc-badge { background: rgba(239,68,68,0.16); color: #f87171; font-weight: 700; font-size: 11px; padding: 2px 7px; border-radius: 5px; }
-[data-theme="light"] .doc-badge { color: #b91c1c; background: rgba(185,28,28,0.1); }
-.doc-size { font-size: 11px; color: var(--muted); }
-.doc-title { font-weight: 700; font-size: 14px; margin-bottom: 6px; }
-.doc-desc { font-size: 12px; color: var(--muted); margin-bottom: 12px; }
-.doc-cta { font-size: 12px; font-weight: 700; color: var(--accent); }
-.live-badge {
-  display: inline-flex; align-items: center; gap: 7px; padding: 5px 12px; border-radius: 999px;
-  font-size: 11px; font-weight: 800; letter-spacing: 0.4px;
-  background: rgba(34,197,94,0.16); border: 1px solid var(--good); color: var(--good);
-}
-.panel-box {
-  background: var(--surface); border: 1px solid var(--border); border-radius: 14px;
-  padding: 20px 22px; box-shadow: var(--shadow);
-}
-.tw-grid {
-  display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; margin: 14px 0 16px;
-}
-@media (max-width: 900px) { .tw-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
-@media (max-width: 520px) { .tw-grid { grid-template-columns: 1fr; } }
-.tw-stat {
-  background: var(--surface-2); border: 1px solid var(--border); border-radius: 10px; padding: 12px 14px;
-}
-.tw-stat .lbl { font-size: 11px; color: var(--muted); text-transform: uppercase; font-weight: 700; letter-spacing: 0.4px; }
-.tw-stat .val { font-size: 16px; font-weight: 800; margin-top: 4px; color: var(--text); }
-.tbl-wrap { overflow-x: auto; margin-top: 10px; }
-.tbl { width: 100%; border-collapse: collapse; font-size: 13px; }
-.tbl th, .tbl td { text-align: left; padding: 9px 10px; border-bottom: 1px solid var(--border); vertical-align: top; }
-.tbl th { font-size: 11px; text-transform: uppercase; letter-spacing: 0.4px; color: var(--muted); }
-.tag-pill { display: inline-block; padding: 2px 8px; border-radius: 999px; font-size: 11px; font-weight: 700; border: 1px solid var(--border); background: var(--surface-2); color: var(--text); }
-.tag-pill.good { background: rgba(34,197,94,0.14); border-color: var(--good); color: var(--good); }
-.tag-pill.crit { background: rgba(239,68,68,0.14); border-color: var(--crit); color: var(--crit); }
-.tag-pill.high { background: rgba(249,115,22,0.14); border-color: var(--high); color: var(--high); }
-.feed-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; margin-top: 12px; }
-@media (max-width: 900px) { .feed-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
-@media (max-width: 560px) { .feed-grid { grid-template-columns: 1fr; } }
-.feed-card {
-  display: flex; flex-direction: column; gap: 4px; padding: 12px 14px; border-radius: 10px;
-  background: var(--surface-2); border: 1px solid var(--border); text-decoration: none; color: var(--text);
-  transition: border-color 0.15s;
-}
-.feed-card:hover { border-color: var(--accent); }
-.feed-card strong { color: var(--accent); font-size: 13px; }
-.feed-card span { color: var(--muted); font-size: 12px; }
-.footer {
-  margin-top: 44px; padding-top: 18px; border-top: 1px solid var(--border);
-  display: flex; justify-content: space-between; gap: 12px; flex-wrap: wrap; font-size: 12px; color: var(--muted);
-}
-</style>
-</head>
-<body>
-<nav class="cs-portal-nav" aria-label="CARIO Shield -navigaatio"><a class="cs-portal-nav-brand" href="./"><span class="cs-portal-nav-mark">CS</span><span>CARIO Shield · CARIO Intelligence Oy</span></a><div class="cs-portal-nav-links"><a href="./" class="active">Etusivu</a><a href="board.html">Hallitusnäkymä</a><a href="ops.html">Operaationäkymä</a><a href="operator.html">Operaattorikonsoli</a></div></nav>
-<div class="wrap">
-  <section class="hero">
-    <div>
-      <div class="tier-pill"><span class="live-dot"></span> CARIO Shield · Advanced / Agent Defense</div>
-      <h1>CARIO Intelligence Oy</h1>
-      <p>Verkkotunnus <strong>cariointel.com</strong> · Jatkuva tekoälypohjainen BEC-suojaus, kaksoisverkkotunnusten seuranta, toimittajariskivalvonta ja valmis suomenkielinen asiakaspaketti.</p>
-    </div>
-    <div class="hero-right">
-      <button type="button" class="theme-btn" id="theme-toggle">Vaihda teema (Vaalea / Tumma)</button>
-      <div>Viimeisin live-skannaus: <strong>2026-12-28 14:56 EET (UTC+2)</strong></div>
-      <div>Portaali päivitetty: <strong>2026-12-28 16:27 EET (UTC+2)</strong></div>
-    </div>
-  </section>
-  <section class="kpi-grid" aria-label="Reaaliaikainen tilannekuva">
-    <div class="kpi-card">
-      <div class="kpi-label">BEC-riskipisteet</div>
-      <div class="kpi-value" style="color:var(--warn)">46 <span style="font-size:15px;color:var(--muted)">/ 100</span></div>
-      <div class="kpi-sub">Riskitaso: <strong>Kohonnut</strong></div>
-    </div>
-    <div class="kpi-card">
-      <div class="kpi-label">Puolustusvalmius</div>
-      <div class="kpi-value" style="color:var(--accent)">54 <span style="font-size:15px;color:var(--muted)">/ 100</span></div>
-      <div class="kpi-sub">5 pilarin yhdistelmäarvio</div>
-    </div>
-    <div class="kpi-card">
-      <div class="kpi-label">Aktiiviset hälytykset</div>
-      <div class="kpi-value" style="color:var(--high)">16</div>
-      <div class="kpi-sub">3 kriittistä · 3 korkeaa · 10 keskitasoa</div>
-    </div>
-    <div class="kpi-card">
-      <div class="kpi-label">Sähköpostin todennus</div>
-      <div class="kpi-value" style="color:var(--crit)">F <span style="font-size:15px;color:var(--muted)">(36/100)</span></div>
-      <div class="kpi-sub">cariointel.com · 0/25 lookalikea · 4 toimittajaa</div>
-    </div>
-  </section>
-  <h2 class="section-title">
-    <span>Reaaliaikaiset näkymät</span>
-    <span class="section-sub">Avaa hallituksen, operaatiotiimin tai operaattorin työpöytä yhdellä klikkauksella</span>
-  </h2>
-  <section class="action-grid">
-    <a class="action-card" href="board.html">
-      <div>
-        <span class="action-tag">Johto &amp; Hallitus</span>
-        <h3>Hallitusnäkymä (Board Dashboard)</h3>
-        <p>Selkeä johdon tilannekuva, BEC-riskimittarit, 5 pilarin puolustusprofiili, riskikehityksen trendikäyrä ja tärkeimmät suositukset. Tukee suoraa PDF-tulostusta hallituskokouksiin.</p>
-      </div>
-      <span class="action-btn">Avaa Hallitusnäkymä &rarr;</span>
-    </a>
-    <a class="action-card" href="ops.html">
-      <div>
-        <span class="action-tag">Tietoturva &amp; Taloushallinto</span>
-        <h3>Operaationäkymä (Operations Dashboard)</h3>
-        <p>Suodatettava hälytysjono todistusaineistolla, rekisteröidyt kaksoisverkkotunnukset (lookalikes), toimittajariskit, tietovuotoseuranta sekä CSV/JSON-vienti.</p>
-      </div>
-      <span class="action-btn">Avaa Operaationäkymä &rarr;</span>
-    </a>
-    <a class="action-card" href="operator.html">
-      <div>
-        <span class="action-tag">CARIO Operaattori</span>
-        <h3>CARIO Operaattorikonsoli (Fleet Console)</h3>
-        <p>Keskitetty näkymä kaikkiin asiakasympäristöihin, kriittisten hälytysten SLA-seurantaan, autonomisen agentin ajoihin ja suoraan siirtymiseen asiakasnäkymiin.</p>
-      </div>
-      <span class="action-btn">Avaa Operaattorikonsoli &rarr;</span>
-    </a>
-  </section>
-  <h2 class="section-title">
-    <span>24/7 Automaattinen uhkavalvonta (Live Threat Watch)</span>
-    <span class="live-badge"><span class="live-dot"></span> LIVE 24/7 AKTIIVINEN</span>
-  </h2>
-  <section class="panel-box" id="threat-watch-home">
-    <p style="margin:0;color:var(--muted);font-size:13px">Jatkuva ympärivuorokautinen valvonta (4h GitHub Actions -pilviautomaatio + 6h paikallinen valvonta-agentti): verkkotunnusjäljitelmät, toimittajat, tietovuodot ja eurooppalaiset viranomaisuhkasyötteet.</p>
-    <div class="tw-grid">
-      <div class="tw-stat"><div class="lbl">Viimeisin skannaus</div><div class="val" id="tw-home-last">2026-12-28 14:56 EET (UTC+2)</div></div>
-      <div class="tw-stat"><div class="lbl">Seuraava automaattiskannaus</div><div class="val" id="tw-home-next">2026-12-28 20:27 EET (UTC+2)</div></div>
-      <div class="tw-stat"><div class="lbl">Suoritettuja skannauksia</div><div class="val" id="tw-home-scans">8</div></div>
-      <div class="tw-stat"><div class="lbl">Suodatetut ei-liittyvät yritykset</div><div class="val" style="color:var(--good)">2</div><div style="font-size:11px;color:var(--muted);margin-top:2px">Automaattisesti pois hälytyksistä (ariointel.com, caiointel.com)</div></div>
-    </div>
-    <div style="font-size:12.5px;color:var(--muted);margin-bottom:14px"><strong>Valvotut kohteet:</strong> 1 pääverkkotunnus · 4 toimittajaa · 3 avainhenkilöä · 25 jäljitelmää · 5 viranomaisuhkasyötettä</div>
-    <h3 style="margin:12px 0 6px;font-size:15px">Reaaliaikainen eurooppalainen ja globaali BEC-uhkasyöte (CISA KEV · CERT-EU · NCSC-FI · CERT.PL)</h3>
-    <div class="tbl-wrap">
-      <table class="tbl">
-        <thead><tr><th>Lähde</th><th>Uhkatiedote / Haavoittuvuus</th><th>Päiväys</th><th>Alue</th><th>Lähde</th></tr></thead>
-        <tbody id="tw-home-advisories"><tr><td><span class="tag-pill">CISA Known Exploited Vulnerabilities</span></td><td><strong>CVE-2026-151754: Barracuda Networks Email Security Gateway (ESG) — Barracuda Email Security Gateway OS Command Injection Vulnerability</strong></td><td style="white-space:nowrap;color:var(--muted)">2026-12-17</td><td><span class="tag-pill good">GLOBAL</span></td><td style="white-space:nowrap"><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-151754" target="_blank" rel="noopener" style="color:var(--accent);font-weight:700;text-decoration:none">Avaa &rarr;</a></td></tr><tr><td><span class="tag-pill">CISA Known Exploited Vulnerabilities</span></td><td><strong>CVE-2026-133146: Ping Identity PingAM — Ping Identity PingAM Incomplete List of Disallowed Inputs Vulnerability</strong></td><td style="white-space:nowrap;color:var(--muted)">2026-12-17</td><td><span class="tag-pill good">GLOBAL</span></td><td style="white-space:nowrap"><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-133146" target="_blank" rel="noopener" style="color:var(--accent);font-weight:700;text-decoration:none">Avaa &rarr;</a></td></tr><tr><td><span class="tag-pill">CISA Known Exploited Vulnerabilities</span></td><td><strong>CVE-2026-120017: SAP NetWeaver AS ABAP and ABAP Platform — SAP NetWeaver AS ABAP and ABAP Platform Improper Verification of Cryptographic Signature Vulnerability</strong></td><td style="white-space:nowrap;color:var(--muted)">2026-12-16</td><td><span class="tag-pill good">GLOBAL</span></td><td style="white-space:nowrap"><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-120017" target="_blank" rel="noopener" style="color:var(--accent);font-weight:700;text-decoration:none">Avaa &rarr;</a></td></tr><tr><td><span class="tag-pill">CISA Known Exploited Vulnerabilities</span></td><td><strong>CVE-2026-58073: Veeam Service Provider Console — Veeam Service Provider Console Authentication Bypass Using an Alternate Path or Channel Vulnerability</strong></td><td style="white-space:nowrap;color:var(--muted)">2026-12-16</td><td><span class="tag-pill good">GLOBAL</span></td><td style="white-space:nowrap"><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-58073" target="_blank" rel="noopener" style="color:var(--accent);font-weight:700;text-decoration:none">Avaa &rarr;</a></td></tr><tr><td><span class="tag-pill">CISA Known Exploited Vulnerabilities</span></td><td><strong>CVE-2026-136858: JetBrains TeamCity — JetBrains TeamCity Authorization Bypass Through User-Controlled Key Vulnerability</strong></td><td style="white-space:nowrap;color:var(--muted)">2026-12-10</td><td><span class="tag-pill good">GLOBAL</span></td><td style="white-space:nowrap"><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-136858" target="_blank" rel="noopener" style="color:var(--accent);font-weight:700;text-decoration:none">Avaa &rarr;</a></td></tr><tr><td><span class="tag-pill">CISA Known Exploited Vulnerabilities</span></td><td><strong>CVE-2026-131530: Cisco Secure Email Gateway — Cisco Secure Email Gateway Improper Neutralization of Directives in Dynamically Evaluated Code Vulnerability</strong></td><td style="white-space:nowrap;color:var(--muted)">2026-12-09</td><td><span class="tag-pill good">GLOBAL</span></td><td style="white-space:nowrap"><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-131530" target="_blank" rel="noopener" style="color:var(--accent);font-weight:700;text-decoration:none">Avaa &rarr;</a></td></tr><tr><td><span class="tag-pill">CISA Known Exploited Vulnerabilities</span></td><td><strong>CVE-2026-145693: Microsoft Exchange Server — Microsoft Exchange Server Improper Neutralization of Input During Web Page Generation (Cross-site Scripting) Vulnerability</strong></td><td style="white-space:nowrap;color:var(--muted)">2026-12-07</td><td><span class="tag-pill good">GLOBAL</span></td><td style="white-space:nowrap"><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-145693" target="_blank" rel="noopener" style="color:var(--accent);font-weight:700;text-decoration:none">Avaa &rarr;</a></td></tr><tr><td><span class="tag-pill">CISA Known Exploited Vulnerabilities</span></td><td><strong>CVE-2026-132224: Optimizely Web Experimentation — Optimizely Web Experimentation External Control of Critical State Data Vulnerability</strong></td><td style="white-space:nowrap;color:var(--muted)">2026-11-24</td><td><span class="tag-pill good">GLOBAL</span></td><td style="white-space:nowrap"><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-132224" target="_blank" rel="noopener" style="color:var(--accent);font-weight:700;text-decoration:none">Avaa &rarr;</a></td></tr></tbody>
-      </table>
-    </div>
-  </section>
-  <h2 class="section-title">
-    <span>Automaattiset estolistat &amp; Auto-Blocker</span>
-    <span class="tag-pill good">5 SÄÄNTÖÄ AKTIIVISENA</span>
-  </h2>
-  <section class="panel-box" id="autoblocker-home">
-    <p style="margin:0 0 12px;color:var(--muted);font-size:13px">Deterministinen automaattiestomoottori arvioi jokaisen skannauksen ja julkaisee 5 suoraan sähköposti- ja DNS-järjestelmiin liitettävää estolistasyötettä.</p>
-    <div class="tbl-wrap">
-      <table class="tbl">
-        <thead><tr><th>Auto-Blocker-sääntö</th><th>Tila</th><th>Osumat</th></tr></thead>
-        <tbody><tr><td><strong>Varmistetun brändijäljitelmän automaattiesto</strong><div style="font-size:12px;color:var(--muted)">Estää automaattisesti jokaisen CONFIRMED_IMPERSONATION-luokitellun huijausverkkotunnuksen (brändijäljittely, kirjautumissivu, BEC-etuliite tai IDN-homoglyfi).</div></td><td><span class="tag-pill good">ACTIVE</span></td><td style="font-weight:700">0</td></tr><tr><td><strong>Aktiivisen BEC-sähköposti- / kalasteludomainin automaattiesto</strong><div style="font-size:12px;color:var(--muted)">Estää automaattisesti jokaisen SUSPICIOUS_WATCH-domainin, jolla on aktiivinen MX + SPF -sähköpostikyvykkyys tai salasanakalastelulomake.</div></td><td><span class="tag-pill good">ACTIVE</span></td><td style="font-weight:700">0</td></tr><tr><td><strong>Haitallisen toimittajajäljitelmän automaattiesto</strong><div style="font-size:12px;color:var(--muted)">Estää valvottujen kriittisten toimittajien epäilyttävät ja haitalliset jäljitelmäverkkotunnukset (pois lukien toimittajan omat tai sallitut domainit).</div></td><td><span class="tag-pill good">ACTIVE</span></td><td style="font-weight:700">6</td></tr><tr><td><strong>Tuoreiden jäljitelmädomainien (&lt;30 pv) automaattikaranteeni</strong><div style="font-size:12px;color:var(--muted)">Asettaa alle 30 päivää sitten rekisteröidyt vahvistamattomat jäljitelmädomainit automaattisesti karanteeniin.</div></td><td><span class="tag-pill good">ACTIVE</span></td><td style="font-weight:700">0</td></tr><tr><td><strong>Todentamattoman väärennetyn sähköpostin esto (DMARC/SPF)</strong><div style="font-size:12px;color:var(--muted)">Estää tai asettaa karanteeniin todentamattomat viestit, jotka yrittävät esiintyä organisaation verkkotunnuksen tai johdon nimissä.</div></td><td><span class="tag-pill good">ACTIVE</span></td><td style="font-weight:700">1</td></tr></tbody>
-      </table>
-    </div>
-    <h3 style="margin:18px 0 6px;font-size:15px">Automaattisesti estetyt verkkotunnukset (6 kpl)</h3>
-    <div style="padding:10px 14px;border-radius:10px;background:rgba(34,197,94,0.12);border:1px solid rgba(34,197,94,0.35);color:var(--good);font-size:13px;font-weight:700;margin:10px 0 14px">&#10003; 0 varmistettua CARIO Intelligence Oy:hyn kohdistuvaa huijausdomainia aktiivisena juuri nyt — 24/7-valvonta ja automaattiesto päällä.</div>
-    <div class="tbl-wrap">
-      <table class="tbl">
-        <thead><tr><th>Estetty domain</th><th>Vakavuus</th><th>Kategoria</th><th>Peruste</th></tr></thead>
-        <tbody><tr><td><code><strong>resen.com</strong></code></td><td><span class="tag-pill crit">CRITICAL</span></td><td>Toimittajajäljitelmä</td><td style="font-size:12px">Suspicious active lookalike of monitored vendor Resend (resend.com)</td></tr><tr><td><code><strong>vercel.eu</strong></code></td><td><span class="tag-pill crit">CRITICAL</span></td><td>Toimittajajäljitelmä</td><td style="font-size:12px">Suspicious active lookalike of monitored vendor Vercel (vercel.com)</td></tr><tr><td><code><strong>vercel.net</strong></code></td><td><span class="tag-pill crit">CRITICAL</span></td><td>Toimittajajäljitelmä</td><td style="font-size:12px">Suspicious active lookalike of monitored vendor Vercel (vercel.com)</td></tr><tr><td><code><strong>billing-google.com</strong></code></td><td><span class="tag-pill high">HIGH</span></td><td>Toimittajajäljitelmä</td><td style="font-size:12px">Suspicious active lookalike of monitored vendor Google Workspace (google.com)</td></tr><tr><td><code><strong>resend.net</strong></code></td><td><span class="tag-pill high">HIGH</span></td><td>Toimittajajäljitelmä</td><td style="font-size:12px">Suspicious active lookalike of monitored vendor Resend (resend.com)</td></tr><tr><td><code><strong>strip.com</strong></code></td><td><span class="tag-pill high">HIGH</span></td><td>Toimittajajäljitelmä</td><td style="font-size:12px">Suspicious active lookalike of monitored vendor Stripe (stripe.com)</td></tr></tbody>
-      </table>
-    </div>
-    <h3 style="margin:18px 0 4px;font-size:15px">Suoraan tilattavat live-estolistasyötteet (Auto-Updating Feeds)</h3>
-    <div class="feed-grid">
-      <a class="feed-card" href="feeds/blocked_domains.txt" target="_blank" rel="noopener"><strong>blocked_domains.txt</strong><span>Pi-hole, NextDNS, DNS-palomuurit ja postisuodattimet</span></a>
-      <a class="feed-card" href="feeds/blocked_domains.json" target="_blank" rel="noopener"><strong>blocked_domains.json</strong><span>Rakenteinen JSON + säännöt + SHA-256-tarkistussumma</span></a>
-      <a class="feed-card" href="feeds/google_workspace_blocklist.csv" target="_blank" rel="noopener"><strong>google_workspace_blocklist.csv</strong><span>Google Workspace Admin -estolista (.csv)</span></a>
-      <a class="feed-card" href="feeds/m365_transport_rule.ps1" target="_blank" rel="noopener"><strong>m365_transport_rule.ps1</strong><span>Microsoft 365 Exchange Online PowerShell -skripti</span></a>
-      <a class="feed-card" href="feeds/cloudflare_gateway_list.csv" target="_blank" rel="noopener"><strong>cloudflare_gateway_list.csv</strong><span>Cloudflare Zero Trust Gateway DNS -estolista</span></a>
-    </div>
-  </section>
-  <h2 class="section-title">
-    <span>Nopea parannus: sähköpostisuojaus (cariointel.com)</span>
-    <span class="section-sub">Hallinnoidaan Lovable DNS -asetuksissa</span>
-  </h2>
-  <section class="dns-box">
-    <p>Verkkotunnuksen <strong>cariointel.com</strong> DNS-tietueita hallinnoidaan <strong>Lovablessa</strong> (Lovable &rarr; Domain / DNS Settings). Lisäämällä alla olevat neljä tietuetta sähköpostin todennusarvosana nousee F-tasolta (36/100) vahvalle tasolle ja estää tehokkaasti verkkotunnuksen väärentämisen huijaussähköposteissa.</p>
-    <div class="dns-list">
-      <div class="dns-item"><div class="dns-meta"><span class="dns-type">TXT</span> <strong>DMARC (suojaa sähköpostiväärennöksiltä)</strong> <span class="dns-host">Nimi: <code>_dmarc</code></span></div><div class="dns-val-row"><code class="dns-val" id="dns-val-0">v=DMARC1; p=quarantine; sp=reject; adkim=s; aspf=s; pct=100; rua=mailto:general@cariointel.com; fo=1</code><button type="button" class="copy-btn" data-copy-target="dns-val-0">Kopioi</button></div></div><div class="dns-item"><div class="dns-meta"><span class="dns-type">TXT</span> <strong>SPF (tiukka hylkäys tuntemattomille lähettäjille)</strong> <span class="dns-host">Nimi: <code>@</code></span></div><div class="dns-val-row"><code class="dns-val" id="dns-val-1">v=spf1 include:_spf.google.com -all</code><button type="button" class="copy-btn" data-copy-target="dns-val-1">Kopioi</button></div></div><div class="dns-item"><div class="dns-meta"><span class="dns-type">TXT</span> <strong>TLS-RPT (salausraportointi)</strong> <span class="dns-host">Nimi: <code>_smtp._tls</code></span></div><div class="dns-val-row"><code class="dns-val" id="dns-val-2">v=TLSRPTv1; rua=mailto:general@cariointel.com</code><button type="button" class="copy-btn" data-copy-target="dns-val-2">Kopioi</button></div></div><div class="dns-item"><div class="dns-meta"><span class="dns-type">CAA</span> <strong>CAA (sallitut varmenneviranomaiset)</strong> <span class="dns-host">Nimi: <code>@</code></span></div><div class="dns-val-row"><code class="dns-val" id="dns-val-3">0 issue &quot;letsencrypt.org&quot;  ja  0 issue &quot;pki.goog&quot;</code><button type="button" class="copy-btn" data-copy-target="dns-val-3">Kopioi</button></div></div>
-    </div>
-  </section>
-  <h2 class="section-title">
-    <span>Valmis asiakaspaketti (21 suomenkielistä PDF-dokumenttia)</span>
-    <span class="section-sub">Kaikki Advanced / Agent Defense -paketin materiaalit heti luettavissa ja ladattavissa</span>
-  </h2>
-  <section>
-    <div class="doc-group"><h3>Käyttöönotto ja henkilöstön koulutus</h3><div class="doc-grid"><a class="doc-card" href="docs/00_ONBOARDING_SUMMARY.pdf" target="_blank" rel="noopener"><div class="doc-top"><span class="doc-badge">PDF</span><span class="doc-size">74 KB</span></div><div class="doc-title">Käyttöönottoraportti ja ympäristön yhteenveto</div><div class="doc-desc">CARIO Intelligence Oy:n Advanced-paketin käyttöönotto, valvotut kohteet ja lähtötaso.</div><div class="doc-cta">Avaa dokumentti &rarr;</div></a><a class="doc-card" href="docs/01_AWARENESS_TRAINING_PACK.pdf" target="_blank" rel="noopener"><div class="doc-top"><span class="doc-badge">PDF</span><span class="doc-size">59 KB</span></div><div class="doc-title">AI BEC -tietoisuuskoulutuspaketti (8 moduulia)</div><div class="doc-desc">Suomenkielinen koulutuspaketti tekoälyhuijauksista, johdon nimissä tehtävistä pyynnöistä ja tilinumeropetoksista.</div><div class="doc-cta">Avaa dokumentti &rarr;</div></a></div></div><div class="doc-group"><h3>Prosessit, sähköpostisuojaus ja pikatoiminta</h3><div class="doc-grid"><a class="doc-card" href="docs/02_DUAL_APPROVAL_OOB_PLAYBOOK.pdf" target="_blank" rel="noopener"><div class="doc-top"><span class="doc-badge">PDF</span><span class="doc-size">53 KB</span></div><div class="doc-title">Kaksoishyväksyntä- ja takaisinsoittopelikirja (OOB)</div><div class="doc-desc">Vaiheittainen tarkistuslista maksujen ja tilinumeromuutosten varmistamiseen eri kanavassa.</div><div class="doc-cta">Avaa dokumentti &rarr;</div></a><a class="doc-card" href="docs/03_DMARC_SPF_DKIM_GUIDE.pdf" target="_blank" rel="noopener"><div class="doc-top"><span class="doc-badge">PDF</span><span class="doc-size">70 KB</span></div><div class="doc-title">DMARC / SPF / DKIM -konfigurointiopas</div><div class="doc-desc">Sähköpostin todennusasetukset ja tarkistuskomennot cariointel.com-verkkotunnukselle.</div><div class="doc-cta">Avaa dokumentti &rarr;</div></a><a class="doc-card" href="docs/04_INCIDENT_RESPONSE_SHEET.pdf" target="_blank" rel="noopener"><div class="doc-top"><span class="doc-badge">PDF</span><span class="doc-size">46 KB</span></div><div class="doc-title">1-sivun pikatoimintaohje taloushallinnolle</div><div class="doc-desc">Tulostettava ensitoimiohje huijausepäilyyn, maksun pysäyttämiseen ja pankkiyhteydenottoon.</div><div class="doc-cta">Avaa dokumentti &rarr;</div></a></div></div><div class="doc-group"><h3>Uhkakatsaukset ja hälytystoimintamallit</h3><div class="doc-grid"><a class="doc-card" href="docs/05_MONTHLY_THREAT_BRIEF_DETAILED_2026-12.pdf" target="_blank" rel="noopener"><div class="doc-top"><span class="doc-badge">PDF</span><span class="doc-size">68 KB</span></div><div class="doc-title">Laaja kuukausittainen uhkakatsaus (12/2026)</div><div class="doc-desc">Toimiala- ja maakohtainen analyysi Euroopan AI BEC -uhista ja konkreettiset suositukset.</div><div class="doc-cta">Avaa dokumentti &rarr;</div></a><a class="doc-card" href="docs/05_MONTHLY_THREAT_BRIEF_2026-12.pdf" target="_blank" rel="noopener"><div class="doc-top"><span class="doc-badge">PDF</span><span class="doc-size">65 KB</span></div><div class="doc-title">Johdon tiivis kuukausikatsaus (12/2026)</div><div class="doc-desc">1–2 sivun tiivistelmä johdolle ajankohtaisista sähköposti- ja deepfake-huijauksista.</div><div class="doc-cta">Avaa dokumentti &rarr;</div></a><a class="doc-card" href="docs/09_ALERT_PLAYBOOKS_PACK.pdf" target="_blank" rel="noopener"><div class="doc-top"><span class="doc-badge">PDF</span><span class="doc-size">73 KB</span></div><div class="doc-title">Hälytysesimerkit ja toimintamallit (Playbooks)</div><div class="doc-desc">Konkreettiset toimintaohjeet kaksoisverkkotunnus-, tietovuoto- ja toimittajahälytyksiin.</div><div class="doc-cta">Avaa dokumentti &rarr;</div></a></div></div><div class="doc-group"><h3>Talouspolitiikat (kaksoiskontrolli ja toimittajat)</h3><div class="doc-grid"><a class="doc-card" href="docs/06_POLICY_DUAL_CONTROL.pdf" target="_blank" rel="noopener"><div class="doc-top"><span class="doc-badge">PDF</span><span class="doc-size">52 KB</span></div><div class="doc-title">Kaksoiskontrollipolitiikka (Dual Control)</div><div class="doc-desc">Sitova hyväksyntäraja- ja neljän silmän periaate maksuliikenteeseen.</div><div class="doc-cta">Avaa dokumentti &rarr;</div></a><a class="doc-card" href="docs/07_POLICY_PAYMENT_CHANGE.pdf" target="_blank" rel="noopener"><div class="doc-top"><span class="doc-badge">PDF</span><span class="doc-size">52 KB</span></div><div class="doc-title">Tilinumero- ja maksutapamuutosten vahvistuspolitiikka</div><div class="doc-desc">Pakollinen varmistusprosessi ennen toimittajan IBAN- tai pankkitietojen muuttamista.</div><div class="doc-cta">Avaa dokumentti &rarr;</div></a><a class="doc-card" href="docs/08_POLICY_VENDOR_ONBOARDING.pdf" target="_blank" rel="noopener"><div class="doc-top"><span class="doc-badge">PDF</span><span class="doc-size">51 KB</span></div><div class="doc-title">Toimittajien käyttöönotto- ja tarkistuspolitiikka</div><div class="doc-desc">Uusien toimittajien taustatarkistus, rekisterivarmistus ja verkkotunnustarkastus.</div><div class="doc-cta">Avaa dokumentti &rarr;</div></a></div></div><div class="doc-group"><h3>Advanced: NIS2, eskalointi ja hälytysintegraatiot</h3><div class="doc-grid"><a class="doc-card" href="docs/10_NIS2_AUDIT_REPORTING_PACK.pdf" target="_blank" rel="noopener"><div class="doc-top"><span class="doc-badge">PDF</span><span class="doc-size">57 KB</span></div><div class="doc-title">NIS2- ja auditointiraportointipaketti</div><div class="doc-desc">Hallituksen ja auditoijan käyttöön tarkoitettu vaatimustenmukaisuus- ja raportointipohja.</div><div class="doc-cta">Avaa dokumentti &rarr;</div></a><a class="doc-card" href="docs/11_PRIORITY_ESCALATION_PROCESS_REVIEW.pdf" target="_blank" rel="noopener"><div class="doc-top"><span class="doc-badge">PDF</span><span class="doc-size">51 KB</span></div><div class="doc-title">Prioriteettieskalointi ja prosessikatselmointi</div><div class="doc-desc">Kriittisten hälytysten eskalointipolku, SLA-tavoitteet ja neljännesvuosittainen katselmointi.</div><div class="doc-cta">Avaa dokumentti &rarr;</div></a><a class="doc-card" href="docs/12_WEBHOOK_ALERT_TEMPLATES.pdf" target="_blank" rel="noopener"><div class="doc-top"><span class="doc-badge">PDF</span><span class="doc-size">66 KB</span></div><div class="doc-title">Slack &amp; Microsoft Teams -hälytysintegraatio-opas</div><div class="doc-desc">Valmiit webhook-pohjat ja allekirjoituksen (HMAC-SHA256) varmistusohje reaaliaikaisiin hälytyksiin.</div><div class="doc-cta">Avaa dokumentti &rarr;</div></a></div></div><div class="doc-group"><h3>AI BEC- ja deepfake-simulaatiopaketti</h3><div class="doc-grid"><a class="doc-card" href="docs/SIM_00_SIMULATION_PACK.pdf" target="_blank" rel="noopener"><div class="doc-top"><span class="doc-badge">PDF</span><span class="doc-size">73 KB</span></div><div class="doc-title">Neljännesvuosittainen AI BEC -simulaatiopaketti</div><div class="doc-desc">Kokonaispaketti harjoitusten läpivientiin, arviointiin ja tulosten raportointiin.</div><div class="doc-cta">Avaa dokumentti &rarr;</div></a><a class="doc-card" href="docs/SIM_ADVANCED_EXEC_DEEPFAKE.pdf" target="_blank" rel="noopener"><div class="doc-top"><span class="doc-badge">PDF</span><span class="doc-size">50 KB</span></div><div class="doc-title">Advanced: CEO/CFO-deepfake-harjoitus</div><div class="doc-desc">Johtotason tekoälyääni- ja videopuheluhuijausskenaario CARIO:n johdolle ja taloushallinnolle.</div><div class="doc-cta">Avaa dokumentti &rarr;</div></a><a class="doc-card" href="docs/SIM_01_EXECUTIVE_IMPERSONATION.pdf" target="_blank" rel="noopener"><div class="doc-top"><span class="doc-badge">PDF</span><span class="doc-size">65 KB</span></div><div class="doc-title">Simulaatio 1: Toimitusjohtajan nimissä tehty pyyntö</div><div class="doc-desc">Kiireellisen luottamuksellisen maksupyynnön sähköpostiskenaario ja arviointikriteerit.</div><div class="doc-cta">Avaa dokumentti &rarr;</div></a><a class="doc-card" href="docs/SIM_02_VENDOR_IBAN_CHANGE.pdf" target="_blank" rel="noopener"><div class="doc-top"><span class="doc-badge">PDF</span><span class="doc-size">66 KB</span></div><div class="doc-title">Simulaatio 2: Toimittajan IBAN-tilinumerohuijaus</div><div class="doc-desc">Väärennetyn laskun ja tilinumeromuutoksen tunnistusharjoitus ostoreskontralle.</div><div class="doc-cta">Avaa dokumentti &rarr;</div></a><a class="doc-card" href="docs/SIM_03_VOICE_DEEPFAKE_CALL.pdf" target="_blank" rel="noopener"><div class="doc-top"><span class="doc-badge">PDF</span><span class="doc-size">47 KB</span></div><div class="doc-title">Simulaatio 3: Äänideepfake-puheluharjoitus</div><div class="doc-desc">Käsikirjoitus ja tarkistuslista puhelimitse tulevien kiirepyyntöjen torjumiseen.</div><div class="doc-cta">Avaa dokumentti &rarr;</div></a><a class="doc-card" href="docs/SIM_REPORT_EVALUATION.pdf" target="_blank" rel="noopener"><div class="doc-top"><span class="doc-badge">PDF</span><span class="doc-size">49 KB</span></div><div class="doc-title">Simulaation arviointi- ja tulosraportti</div><div class="doc-desc">Valmis raporttipohja harjoituksen tulosten ja kehityskohteiden dokumentointiin.</div><div class="doc-cta">Avaa dokumentti &rarr;</div></a><a class="doc-card" href="docs/SIM_QUARTERLY_EXECUTIVE_REPORT.pdf" target="_blank" rel="noopener"><div class="doc-top"><span class="doc-badge">PDF</span><span class="doc-size">49 KB</span></div><div class="doc-title">Neljännesvuosittainen johdon yhteenvetoraportti</div><div class="doc-desc">Hallitukselle ja johdolle koottava neljännesvuosikatsaus BEC-valmiudesta.</div><div class="doc-cta">Avaa dokumentti &rarr;</div></a></div></div>
-  </section>
-  <footer class="footer">
-    <div>CARIO Shield · Advanced / Agent Defense — CARIO Intelligence Oy (cariointel.com)</div>
-    <div>Jatkuva valvonta aktiivinen · 100 % ilmainen staattinen julkaisu · Ei ulkoisia seuranta- tai CDN-riippuvuuksia</div>
-  </footer>
-</div>
-<script>
-(function() {
-  var root = document.documentElement;
-  var saved = null;
-  try { saved = localStorage.getItem("cario_portal_theme"); } catch (e) {}
-  if (saved === "light" || saved === "dark") { root.setAttribute("data-theme", saved); }
-  var btn = document.getElementById("theme-toggle");
-  if (btn) {
-    btn.addEventListener("click", function() {
-      var cur = root.getAttribute("data-theme") === "light" ? "dark" : "light";
-      root.setAttribute("data-theme", cur);
-      try { localStorage.setItem("cario_portal_theme", cur); } catch (e) {}
+  // Connect Hub
+  var conns = P.connectors || [];
+  var cTabs = document.getElementById('conn-tabs');
+  var cBox = document.getElementById('conn-box');
+  function showConn(idx){
+    if (!cBox || !conns[idx]) return;
+    var c = conns[idx];
+    cBox.textContent = '';
+    var hd = el('div', 'card-head');
+    hd.appendChild(el('h3', '', c.name + ' — ' + (c.badge || '')));
+    hd.appendChild(el('span', 'pill good', 'AUTOMAATTINEN PÄIVITYS'));
+    cBox.appendChild(hd);
+    var ol = el('ol', 'step-list');
+    (c.steps_fi || c.steps_en || []).forEach(function(s){ ol.appendChild(el('li', '', s)); });
+    cBox.appendChild(ol);
+    var ub = el('div', 'url-bar');
+    ub.appendChild(el('div', 'url-field', c.feed_url || c.feed_file || ''));
+    var cp = el('button', 'btn sm', 'Kopioi URL'); cp.type = 'button';
+    cp.addEventListener('click', function(){
+      var txt = c.feed_url || c.feed_file || '';
+      if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(txt).then(function(){ toast('URL kopioitu leikepöydälle'); });
+      else toast('URL kopioitu');
+    });
+    ub.appendChild(cp);
+    var op = el('a', 'btn sm primary', 'Avaa / Lataa syöte ↗');
+    op.href = c.feed_file || c.feed_url || '#';
+    op.target = '_blank'; op.rel = 'noopener noreferrer';
+    ub.appendChild(op);
+    cBox.appendChild(ub);
+  }
+  if (cTabs && conns.length){
+    conns.forEach(function(c, i){
+      var b = el('button', 'conn-tab' + (i === 0 ? ' active' : ''), c.name);
+      b.type = 'button';
+      b.addEventListener('click', function(){
+        cTabs.querySelectorAll('.conn-tab').forEach(function(x){ x.classList.remove('active'); });
+        b.classList.add('active');
+        showConn(i);
+      });
+      cTabs.appendChild(b);
+    });
+    showConn(0);
+  }
+
+  // Feature Matrix Explorer (85+ features)
+  var fm = (P.feature_matrix && P.feature_matrix.features) || [];
+  var fmGrid = document.getElementById('fm-grid');
+  var fmQ = document.getElementById('fm-q');
+  var activeTier = 'all';
+  function renderFm(){
+    if (!fmGrid) return;
+    fmGrid.textContent = '';
+    var q = (fmQ ? fmQ.value : '').trim().toLowerCase();
+    var _tr = {starter: 1, professional: 2, advanced: 3};
+    var list = fm.filter(function(f){
+      if (activeTier !== 'all' && (_tr[f.min_tier] || 1) > (_tr[activeTier] || 3)) return false;
+      if (q && (f.name_fi + ' ' + f.description_fi + ' ' + f.category).toLowerCase().indexOf(q) === -1) return false;
+      return true;
+    });
+    list.forEach(function(f){
+      var card = el('div', 'fm-item');
+      var top = el('div', 'fm-top');
+      top.appendChild(el('strong', 'small', f.name_fi || f.name_en));
+      top.appendChild(el('span', 'pill ' + (f.included ? 'good' : 'warn'), f.included ? 'Käytössä' : 'Päivitä'));
+      card.appendChild(top);
+      card.appendChild(el('div', 'small muted', f.description_fi || f.description_en || ''));
+      var meta = el('div', 'pills'); meta.style.marginTop = '8px';
+      meta.appendChild(el('span', 'pill tier', String(f.min_tier || '').toUpperCase()));
+      meta.appendChild(el('span', 'pill', f.category || ''));
+      card.appendChild(meta);
+      fmGrid.appendChild(card);
     });
   }
-  var copyBtns = document.querySelectorAll(".copy-btn");
-  for (var i = 0; i < copyBtns.length; i++) {
-    copyBtns[i].addEventListener("click", function(ev) {
-      var b = ev.currentTarget;
-      var targetId = b.getAttribute("data-copy-target");
-      var el = targetId ? document.getElementById(targetId) : null;
-      if (!el) return;
-      var txt = el.textContent || "";
-      if (navigator.clipboard && navigator.clipboard.writeText) {
-        navigator.clipboard.writeText(txt).then(function() {
-          var prev = b.textContent;
-          b.textContent = "Kopioitu!";
-          setTimeout(function() { b.textContent = prev; }, 1500);
-        });
-      }
+  document.querySelectorAll('[data-fm-tier]').forEach(function(b){
+    b.addEventListener('click', function(){
+      activeTier = b.getAttribute('data-fm-tier');
+      document.querySelectorAll('[data-fm-tier]').forEach(function(x){ x.classList.toggle('active', x === b); });
+      renderFm();
     });
-  }
-  if (location.protocol === "http:" || location.protocol === "https:") {
-    fetch("feeds/threat_watch_live.json", { cache: "no-store" })
-      .then(function(r) { return r.ok ? r.json() : null; })
-      .then(function(d) {
-        if (!d) return;
-        var elL = document.getElementById("tw-home-last");
-        var elN = document.getElementById("tw-home-next");
-        var elS = document.getElementById("tw-home-scans");
-        if (elL && d.last_scan) elL.textContent = d.last_scan;
-        if (elN && d.next_scan) elN.textContent = d.next_scan;
-        if (elS && d.total_scans) elS.textContent = String(d.total_scans);
-      }).catch(function() {});
-  }
+  });
+  if (fmQ) fmQ.addEventListener('input', renderFm);
+  renderFm();
 })();
-</script>
-</body>
-</html>
+</script></body></html>

@@ -1,0 +1,2023 @@
+{
+  "Event": {
+    "uuid": "beb1f967-c2e3-5b4d-b790-6f19b2af0920",
+    "info": "CARIO Shield Active BEC & Ransomware C2 Indicators — CARIO Intelligence Oy (cariointel.com)",
+    "date": "2026-12-28",
+    "threat_level_id": "1",
+    "analysis": "2",
+    "distribution": "1",
+    "Tag": [
+      {
+        "name": "tlp:amber"
+      },
+      {
+        "name": "cario-shield:autoblocker-v2"
+      },
+      {
+        "name": "misp-galaxy:mitre-attack-pattern=\"Phishing - T1566\""
+      }
+    ],
+    "Attribute": [
+      {
+        "uuid": "49ccaccd-cb48-5a66-8395-6f6d0c6dd708",
+        "type": "ip-dst",
+        "category": "Network activity",
+        "to_ids": true,
+        "value": "1.15.233.116",
+        "comment": "Ransomware/Botnet C2 (feodo_tracker)"
+      },
+      {
+        "uuid": "fe8f1b6f-79c3-594c-8880-6e83c10c5438",
+        "type": "ip-dst",
+        "category": "Network activity",
+        "to_ids": true,
+        "value": "1.162.241.239",
+        "comment": "Ransomware/Botnet C2 (feodo_tracker)"
+      },
+      {
+        "uuid": "2c217439-da57-5d12-bc1c-3b2a4c1b220b",
+        "type": "ip-dst",
+        "category": "Network activity",
+        "to_ids": true,
+        "value": "1.214.214.114",
+        "comment": "Ransomware/Botnet C2 (feodo_tracker)"
+      },
+      {
+        "uuid": "5f465409-3de0-5444-9a50-ed6e77159494",
+        "type": "ip-dst",
+        "category": "Network activity",
+        "to_ids": true,
+        "value": "1.222.42.237",
+        "comment": "Ransomware/Botnet C2 (feodo_tracker)"
+      },
+      {
+        "uuid": "8ea94ccc-05f3-53ae-9f2e-a29fab61556e",
+        "type": "ip-dst",
+        "category": "Network activity",
+        "to_ids": true,
+        "value": "1.222.80.212",
+        "comment": "Ransomware/Botnet C2 (feodo_tracker)"
+      },
+      {
+        "uuid": "4aa6ca7f-1fa4-532c-9fcf-36bb3c1e417e",
+        "type": "ip-dst",
+        "category": "Network activity",
+        "to_ids": true,
+        "value": "1.235.192.214",
+        "comment": "Ransomware/Botnet C2 (feodo_tracker)"
+      },
+      {
+        "uuid": "76aff965-0165-5b69-9b50-e7242055d21a",
+        "type": "ip-dst",
+        "category": "Network activity",
+        "to_ids": true,
+        "value": "101.32.189.19",
+        "comment": "Ransomware/Botnet C2 (feodo_tracker)"
+      },
+      {
+        "uuid": "2dbbf295-07dd-5e08-b5c0-c5a7edbb67b0",
+        "type": "ip-dst",
+        "category": "Network activity",
+        "to_ids": true,
+        "value": "101.32.216.220",
+        "comment": "Ransomware/Botnet C2 (feodo_tracker)"
+      },
+      {
+        "uuid": "99d1b0d0-eed0-5b93-bb97-5ba6d1238541",
+        "type": "ip-dst",
+        "category": "Network activity",
+        "to_ids": true,
+        "value": "101.32.240.31",
+        "comment": "Ransomware/Botnet C2 (feodo_tracker)"
+      },
+      {
+        "uuid": "57984122-ad25-5e0e-bfaa-afc94c8847f3",
+        "type": "ip-dst",
+        "category": "Network activity",
+        "to_ids": true,
+        "value": "101.32.241.122",
+        "comment": "Ransomware/Botnet C2 (feodo_tracker)"
+      },
+      {
+        "uuid": "a533fa83-638e-5e57-8e08-5ae0fc5f9907",
+        "type": "ip-dst",
+        "category": "Network activity",
+        "to_ids": true,
+        "value": "101.33.81.242",
+        "comment": "Ransomware/Botnet C2 (feodo_tracker)"
+      },
+      {
+        "uuid": "5f254130-4370-59b7-a710-081646e8f477",
+        "type": "ip-dst",
+        "category": "Network activity",
+        "to_ids": true,
+        "value": "101.35.218.172",
+        "comment": "Ransomware/Botnet C2 (feodo_tracker)"
+      },
+      {
+        "uuid": "69bd78ad-ca97-5e1e-9be1-4513a13f81df",
+        "type": "ip-dst",
+        "category": "Network activity",
+        "to_ids": true,
+        "value": "101.36.116.204",
+        "comment": "Ransomware/Botnet C2 (feodo_tracker)"
+      },
+      {
+        "uuid": "c2cc540f-3283-50c3-916d-296390864ac3",
+        "type": "ip-dst",
+        "category": "Network activity",
+        "to_ids": true,
+        "value": "101.36.118.49",
+        "comment": "Ransomware/Botnet C2 (feodo_tracker)"
+      },
+      {
+        "uuid": "8d4b72f6-6409-5621-9de2-8f2dd2d048c7",
+        "type": "ip-dst",
+        "category": "Network activity",
+        "to_ids": true,
+        "value": "101.36.119.203",
+        "comment": "Ransomware/Botnet C2 (feodo_tracker)"
+      },
+      {
+        "uuid": "f27c72b4-6612-50cc-b639-52d646ab377d",
+        "type": "ip-dst",
+        "category": "Network activity",
+        "to_ids": true,
+        "value": "101.36.127.11",
+        "comment": "Ransomware/Botnet C2 (feodo_tracker)"
+      },
+      {
+        "uuid": "e57222b1-da88-5df5-9898-c8bbfdebaddc",
+        "type": "ip-dst",
+        "category": "Network activity",
+        "to_ids": true,
+        "value": "101.46.67.26",
+        "comment": "Ransomware/Botnet C2 (feodo_tracker)"
+      },
+      {
+        "uuid": "939df14c-56b9-5e53-9c42-07276d806166",
+        "type": "ip-dst",
+        "category": "Network activity",
+        "to_ids": true,
+        "value": "101.47.158.56",
+        "comment": "Ransomware/Botnet C2 (feodo_tracker)"
+      },
+      {
+        "uuid": "82d69a88-e3dd-59e8-a8d4-ac25741b0f70",
+        "type": "ip-dst",
+        "category": "Network activity",
+        "to_ids": true,
+        "value": "101.47.20.56",
+        "comment": "Ransomware/Botnet C2 (feodo_tracker)"
+      },
+      {
+        "uuid": "440fb600-df14-5d75-ab33-10e6c400b76b",
+        "type": "ip-dst",
+        "category": "Network activity",
+        "to_ids": true,
+        "value": "101.47.8.113",
+        "comment": "Ransomware/Botnet C2 (feodo_tracker)"
+      },
+      {
+        "uuid": "7e65f008-e8b6-5f33-99af-38584d4c234f",
+        "type": "ip-dst",
+        "category": "Network activity",
+        "to_ids": true,
+        "value": "101.47.8.188",
+        "comment": "Ransomware/Botnet C2 (feodo_tracker)"
+      },
+      {
+        "uuid": "37e31c7a-916e-5fd3-9dbb-37322efd584a",
+        "type": "ip-dst",
+        "category": "Network activity",
+        "to_ids": true,
+        "value": "101.53.149.146",
+        "comment": "Ransomware/Botnet C2 (feodo_tracker)"
+      },
+      {
+        "uuid": "8fce9151-cedf-5c2c-b2df-6d880ff3019e",
+        "type": "ip-dst",
+        "category": "Network activity",
+        "to_ids": true,
+        "value": "101.53.149.165",
+        "comment": "Ransomware/Botnet C2 (feodo_tracker)"
+      },
+      {
+        "uuid": "4ae678b3-6a85-5dbf-a337-815fb8c96774",
+        "type": "ip-dst",
+        "category": "Network activity",
+        "to_ids": true,
+        "value": "101.91.126.150",
+        "comment": "Ransomware/Botnet C2 (feodo_tracker)"
+      },
+      {
+        "uuid": "32a5e12b-ba5a-5682-a015-aa746d887ef4",
+        "type": "ip-dst",
+        "category": "Network activity",
+        "to_ids": true,
+        "value": "101.96.193.183",
+        "comment": "Ransomware/Botnet C2 (feodo_tracker)"
+      },
+      {
+        "uuid": "7edc8526-68a8-5f81-baec-98f8d2dade6c",
+        "type": "ip-dst",
+        "category": "Network activity",
+        "to_ids": true,
+        "value": "102.140.97.134",
+        "comment": "Ransomware/Botnet C2 (feodo_tracker)"
+      },
+      {
+        "uuid": "45d267a9-5261-5812-af9b-d7a2bd513d6f",
+        "type": "ip-dst",
+        "category": "Network activity",
+        "to_ids": true,
+        "value": "102.210.148.92",
+        "comment": "Ransomware/Botnet C2 (feodo_tracker)"
+      },
+      {
+        "uuid": "d463308b-c6af-59da-8b60-cb5cbfd4410c",
+        "type": "ip-dst",
+        "category": "Network activity",
+        "to_ids": true,
+        "value": "102.210.149.105",
+        "comment": "Ransomware/Botnet C2 (feodo_tracker)"
+      },
+      {
+        "uuid": "8d39313c-4199-5aff-99dd-1632866d8148",
+        "type": "ip-dst",
+        "category": "Network activity",
+        "to_ids": true,
+        "value": "102.216.240.51",
+        "comment": "Ransomware/Botnet C2 (feodo_tracker)"
+      },
+      {
+        "uuid": "f3df7f9a-b326-595f-b071-9d288bd412d9",
+        "type": "ip-dst",
+        "category": "Network activity",
+        "to_ids": true,
+        "value": "102.220.160.153",
+        "comment": "Ransomware/Botnet C2 (feodo_tracker)"
+      },
+      {
+        "uuid": "d6d9ad70-cc7c-5191-a6a1-8137bf1f3659",
+        "type": "ip-dst",
+        "category": "Network activity",
+        "to_ids": true,
+        "value": "102.220.160.67",
+        "comment": "Ransomware/Botnet C2 (feodo_tracker)"
+      },
+      {
+        "uuid": "9c3b495a-6cb7-577e-b098-40d445e113a5",
+        "type": "ip-dst",
+        "category": "Network activity",
+        "to_ids": true,
+        "value": "102.220.161.174",
+        "comment": "Ransomware/Botnet C2 (feodo_tracker)"
+      },
+      {
+        "uuid": "021c5cfe-8acc-5bf3-a865-0f44a67065ef",
+        "type": "ip-dst",
+        "category": "Network activity",
+        "to_ids": true,
+        "value": "102.223.92.101",
+        "comment": "Ransomware/Botnet C2 (feodo_tracker)"
+      },
+      {
+        "uuid": "5ec175bf-d43c-5f6d-a1aa-40c9c737262f",
+        "type": "ip-dst",
+        "category": "Network activity",
+        "to_ids": true,
+        "value": "102.23.122.235",
+        "comment": "Ransomware/Botnet C2 (feodo_tracker)"
+      },
+      {
+        "uuid": "684f3864-2efe-5614-a619-bdfa1eb87859",
+        "type": "ip-dst",
+        "category": "Network activity",
+        "to_ids": true,
+        "value": "102.244.149.213",
+        "comment": "Ransomware/Botnet C2 (feodo_tracker)"
+      },
+      {
+        "uuid": "7b8fe7bd-ece8-5502-b366-4d8a9fe1fe6a",
+        "type": "ip-dst",
+        "category": "Network activity",
+        "to_ids": true,
+        "value": "102.88.137.145",
+        "comment": "Ransomware/Botnet C2 (feodo_tracker)"
+      },
+      {
+        "uuid": "cce1229d-3103-527e-82f1-df0b416792ae",
+        "type": "ip-dst",
+        "category": "Network activity",
+        "to_ids": true,
+        "value": "102.88.137.213",
+        "comment": "Ransomware/Botnet C2 (feodo_tracker)"
+      },
+      {
+        "uuid": "1d9aa55b-9f0e-58f0-9859-a3a12fa65e05",
+        "type": "ip-dst",
+        "category": "Network activity",
+        "to_ids": true,
+        "value": "102.88.137.80",
+        "comment": "Ransomware/Botnet C2 (feodo_tracker)"
+      },
+      {
+        "uuid": "4003f98a-670f-5637-8bdf-ba78ee9022e1",
+        "type": "ip-dst",
+        "category": "Network activity",
+        "to_ids": true,
+        "value": "103.112.54.86",
+        "comment": "Ransomware/Botnet C2 (feodo_tracker)"
+      },
+      {
+        "uuid": "0a0f3092-5d94-5750-9995-850074c9cd24",
+        "type": "ip-dst",
+        "category": "Network activity",
+        "to_ids": true,
+        "value": "103.118.82.254",
+        "comment": "Ransomware/Botnet C2 (feodo_tracker)"
+      },
+      {
+        "uuid": "8f476779-955f-5f34-ba3b-7adc2c3ec164",
+        "type": "ip-dst",
+        "category": "Network activity",
+        "to_ids": true,
+        "value": "103.121.20.18",
+        "comment": "Ransomware/Botnet C2 (feodo_tracker)"
+      },
+      {
+        "uuid": "5e368176-ec72-53a7-9b43-9ca1201218a7",
+        "type": "ip-dst",
+        "category": "Network activity",
+        "to_ids": true,
+        "value": "103.123.53.42",
+        "comment": "Ransomware/Botnet C2 (feodo_tracker)"
+      },
+      {
+        "uuid": "92d5efce-3020-5d88-ba38-83a41562e37c",
+        "type": "ip-dst",
+        "category": "Network activity",
+        "to_ids": true,
+        "value": "103.131.61.136",
+        "comment": "Ransomware/Botnet C2 (feodo_tracker)"
+      },
+      {
+        "uuid": "a37449af-4212-59c6-bd88-3f6e3d13247c",
+        "type": "ip-dst",
+        "category": "Network activity",
+        "to_ids": true,
+        "value": "103.132.243.250",
+        "comment": "Ransomware/Botnet C2 (feodo_tracker)"
+      },
+      {
+        "uuid": "06d53af6-804d-524b-bae3-1fc3dd7f8203",
+        "type": "ip-dst",
+        "category": "Network activity",
+        "to_ids": true,
+        "value": "103.14.33.174",
+        "comment": "Ransomware/Botnet C2 (feodo_tracker)"
+      },
+      {
+        "uuid": "2bf8cda7-2108-5822-adec-51ed1672f32c",
+        "type": "ip-dst",
+        "category": "Network activity",
+        "to_ids": true,
+        "value": "103.14.33.254",
+        "comment": "Ransomware/Botnet C2 (feodo_tracker)"
+      },
+      {
+        "uuid": "4c54f483-b141-5aa4-9552-1d38c8cc7b95",
+        "type": "ip-dst",
+        "category": "Network activity",
+        "to_ids": true,
+        "value": "103.143.10.140",
+        "comment": "Ransomware/Botnet C2 (feodo_tracker)"
+      },
+      {
+        "uuid": "10ec4458-b719-5840-9ab9-d8a37c33bd5d",
+        "type": "ip-dst",
+        "category": "Network activity",
+        "to_ids": true,
+        "value": "103.143.231.24",
+        "comment": "Ransomware/Botnet C2 (feodo_tracker)"
+      },
+      {
+        "uuid": "d7906baf-d6b2-5afd-843a-89cc1beb311a",
+        "type": "ip-dst",
+        "category": "Network activity",
+        "to_ids": true,
+        "value": "103.143.239.201",
+        "comment": "Ransomware/Botnet C2 (feodo_tracker)"
+      },
+      {
+        "uuid": "1357a193-77d5-5429-a3fb-8c2c069218c7",
+        "type": "ip-dst",
+        "category": "Network activity",
+        "to_ids": true,
+        "value": "103.143.239.254",
+        "comment": "Ransomware/Botnet C2 (feodo_tracker)"
+      },
+      {
+        "uuid": "66f8d4e2-1d5f-55dc-8335-64d0fd511b02",
+        "type": "ip-dst",
+        "category": "Network activity",
+        "to_ids": true,
+        "value": "103.144.246.94",
+        "comment": "Ransomware/Botnet C2 (feodo_tracker)"
+      },
+      {
+        "uuid": "1f2f89ee-acc6-5039-ad1c-a51d898c5612",
+        "type": "ip-dst",
+        "category": "Network activity",
+        "to_ids": true,
+        "value": "103.146.159.173",
+        "comment": "Ransomware/Botnet C2 (feodo_tracker)"
+      },
+      {
+        "uuid": "fbc41023-32df-5d24-b10d-62a0303920ce",
+        "type": "ip-dst",
+        "category": "Network activity",
+        "to_ids": true,
+        "value": "103.147.159.91",
+        "comment": "Ransomware/Botnet C2 (feodo_tracker)"
+      },
+      {
+        "uuid": "109eb2e7-22b4-5f4d-a2a6-b3f9a6dbfa2f",
+        "type": "ip-dst",
+        "category": "Network activity",
+        "to_ids": true,
+        "value": "103.154.241.42",
+        "comment": "Ransomware/Botnet C2 (feodo_tracker)"
+      },
+      {
+        "uuid": "9816f3ba-bb90-54a6-b0e3-c9e00b9bc02b",
+        "type": "ip-dst",
+        "category": "Network activity",
+        "to_ids": true,
+        "value": "103.154.62.14",
+        "comment": "Ransomware/Botnet C2 (feodo_tracker)"
+      },
+      {
+        "uuid": "be7ab703-17a2-5bee-9213-68c8e9c74c77",
+        "type": "ip-dst",
+        "category": "Network activity",
+        "to_ids": true,
+        "value": "103.154.77.48",
+        "comment": "Ransomware/Botnet C2 (feodo_tracker)"
+      },
+      {
+        "uuid": "5c4ed613-8b6a-5be5-9a5a-0cad5e76afbf",
+        "type": "ip-dst",
+        "category": "Network activity",
+        "to_ids": true,
+        "value": "103.155.47.50",
+        "comment": "Ransomware/Botnet C2 (feodo_tracker)"
+      },
+      {
+        "uuid": "ec82b563-4e0c-55e6-8006-a4080086e25c",
+        "type": "ip-dst",
+        "category": "Network activity",
+        "to_ids": true,
+        "value": "103.155.85.232",
+        "comment": "Ransomware/Botnet C2 (feodo_tracker)"
+      },
+      {
+        "uuid": "51c50b0b-f8d2-50b6-bfa5-4811c28f2ff4",
+        "type": "ip-dst",
+        "category": "Network activity",
+        "to_ids": true,
+        "value": "103.158.132.163",
+        "comment": "Ransomware/Botnet C2 (feodo_tracker)"
+      },
+      {
+        "uuid": "682b43cd-dc87-5b44-a493-7c1e245b6ede",
+        "type": "ip-dst",
+        "category": "Network activity",
+        "to_ids": true,
+        "value": "103.159.199.43",
+        "comment": "Ransomware/Botnet C2 (feodo_tracker)"
+      },
+      {
+        "uuid": "58360c1e-a4a2-5e19-b27f-0923e106d0de",
+        "type": "ip-dst",
+        "category": "Network activity",
+        "to_ids": true,
+        "value": "103.159.54.61",
+        "comment": "Ransomware/Botnet C2 (feodo_tracker)"
+      },
+      {
+        "uuid": "e73f7291-a38d-5a58-b5e2-55f5272315f5",
+        "type": "ip-dst",
+        "category": "Network activity",
+        "to_ids": true,
+        "value": "103.161.16.196",
+        "comment": "Ransomware/Botnet C2 (feodo_tracker)"
+      },
+      {
+        "uuid": "ca72a482-5b36-5529-8af6-8fbdbcc75028",
+        "type": "ip-dst",
+        "category": "Network activity",
+        "to_ids": true,
+        "value": "103.163.118.115",
+        "comment": "Ransomware/Botnet C2 (feodo_tracker)"
+      },
+      {
+        "uuid": "5455ef15-ad8c-533f-92e5-ea5d41d0a498",
+        "type": "ip-dst",
+        "category": "Network activity",
+        "to_ids": true,
+        "value": "103.164.174.93",
+        "comment": "Ransomware/Botnet C2 (feodo_tracker)"
+      },
+      {
+        "uuid": "39789250-cf8d-578b-914b-2dd86f6c827a",
+        "type": "ip-dst",
+        "category": "Network activity",
+        "to_ids": true,
+        "value": "103.165.212.18",
+        "comment": "Ransomware/Botnet C2 (feodo_tracker)"
+      },
+      {
+        "uuid": "43e3ef71-7b18-52bd-b3c5-bcc3c15cb647",
+        "type": "ip-dst",
+        "category": "Network activity",
+        "to_ids": true,
+        "value": "103.165.227.178",
+        "comment": "Ransomware/Botnet C2 (feodo_tracker)"
+      },
+      {
+        "uuid": "bbfa19ec-627d-56a2-8af2-2303429df5f8",
+        "type": "ip-dst",
+        "category": "Network activity",
+        "to_ids": true,
+        "value": "103.168.135.187",
+        "comment": "Ransomware/Botnet C2 (feodo_tracker)"
+      },
+      {
+        "uuid": "0c6df90e-8224-54f6-b447-5df4f2cd7e9a",
+        "type": "ip-dst",
+        "category": "Network activity",
+        "to_ids": true,
+        "value": "103.170.22.248",
+        "comment": "Ransomware/Botnet C2 (feodo_tracker)"
+      },
+      {
+        "uuid": "ff47e94e-cb8d-5cee-8dd2-883eed26c8c0",
+        "type": "ip-dst",
+        "category": "Network activity",
+        "to_ids": true,
+        "value": "103.170.22.249",
+        "comment": "Ransomware/Botnet C2 (feodo_tracker)"
+      },
+      {
+        "uuid": "db862058-5cc2-56e2-bb60-d1124d9f5919",
+        "type": "ip-dst",
+        "category": "Network activity",
+        "to_ids": true,
+        "value": "103.170.22.250",
+        "comment": "Ransomware/Botnet C2 (feodo_tracker)"
+      },
+      {
+        "uuid": "8af60661-a5f6-595f-9a8f-1700336545ce",
+        "type": "ip-dst",
+        "category": "Network activity",
+        "to_ids": true,
+        "value": "103.170.22.251",
+        "comment": "Ransomware/Botnet C2 (feodo_tracker)"
+      },
+      {
+        "uuid": "7f2f313a-0457-568a-a390-88b52bacf7f1",
+        "type": "ip-dst",
+        "category": "Network activity",
+        "to_ids": true,
+        "value": "103.172.113.196",
+        "comment": "Ransomware/Botnet C2 (feodo_tracker)"
+      },
+      {
+        "uuid": "75f28ca6-0b17-5cd0-ab78-ab73ed7272f0",
+        "type": "ip-dst",
+        "category": "Network activity",
+        "to_ids": true,
+        "value": "103.172.236.15",
+        "comment": "Ransomware/Botnet C2 (feodo_tracker)"
+      },
+      {
+        "uuid": "3fbf21e3-1e1f-5f50-9a8f-7159a0a023ac",
+        "type": "ip-dst",
+        "category": "Network activity",
+        "to_ids": true,
+        "value": "103.172.236.241",
+        "comment": "Ransomware/Botnet C2 (feodo_tracker)"
+      },
+      {
+        "uuid": "fe24d9b5-11d6-525a-9d65-b167bb2b733f",
+        "type": "ip-dst",
+        "category": "Network activity",
+        "to_ids": true,
+        "value": "103.172.28.62",
+        "comment": "Ransomware/Botnet C2 (feodo_tracker)"
+      },
+      {
+        "uuid": "2d3625c6-464e-5573-9767-33c593510ced",
+        "type": "ip-dst",
+        "category": "Network activity",
+        "to_ids": true,
+        "value": "103.174.64.201",
+        "comment": "Ransomware/Botnet C2 (feodo_tracker)"
+      },
+      {
+        "uuid": "c36e1a07-c3f6-5376-8ae9-5b66ee74db65",
+        "type": "ip-dst",
+        "category": "Network activity",
+        "to_ids": true,
+        "value": "103.175.146.252",
+        "comment": "Ransomware/Botnet C2 (feodo_tracker)"
+      },
+      {
+        "uuid": "18b95442-6016-5ded-b430-c25913fc9149",
+        "type": "ip-dst",
+        "category": "Network activity",
+        "to_ids": true,
+        "value": "103.176.20.115",
+        "comment": "Ransomware/Botnet C2 (feodo_tracker)"
+      },
+      {
+        "uuid": "2a62ca17-bb10-56e5-8f0c-cead6923c6da",
+        "type": "ip-dst",
+        "category": "Network activity",
+        "to_ids": true,
+        "value": "103.177.111.164",
+        "comment": "Ransomware/Botnet C2 (feodo_tracker)"
+      },
+      {
+        "uuid": "4b309848-4be7-526a-b325-1c9b3ef9cadd",
+        "type": "ip-dst",
+        "category": "Network activity",
+        "to_ids": true,
+        "value": "103.179.27.226",
+        "comment": "Ransomware/Botnet C2 (feodo_tracker)"
+      },
+      {
+        "uuid": "12b2226c-476f-5de5-905f-9530b4db1d3d",
+        "type": "ip-dst",
+        "category": "Network activity",
+        "to_ids": true,
+        "value": "103.179.95.103",
+        "comment": "Ransomware/Botnet C2 (feodo_tracker)"
+      },
+      {
+        "uuid": "8d2fb909-b3b0-5155-bda8-6c62dbe4a2a8",
+        "type": "ip-dst",
+        "category": "Network activity",
+        "to_ids": true,
+        "value": "103.182.132.154",
+        "comment": "Ransomware/Botnet C2 (feodo_tracker)"
+      },
+      {
+        "uuid": "165f5a39-73fc-54d1-91c7-37ac9ab9fbda",
+        "type": "ip-dst",
+        "category": "Network activity",
+        "to_ids": true,
+        "value": "103.182.223.198",
+        "comment": "Ransomware/Botnet C2 (feodo_tracker)"
+      },
+      {
+        "uuid": "d1386ce2-9644-59a6-9f49-88370a0aadb6",
+        "type": "ip-dst",
+        "category": "Network activity",
+        "to_ids": true,
+        "value": "103.182.235.156",
+        "comment": "Ransomware/Botnet C2 (feodo_tracker)"
+      },
+      {
+        "uuid": "23f169b1-80be-53f6-adca-e8436867188b",
+        "type": "ip-dst",
+        "category": "Network activity",
+        "to_ids": true,
+        "value": "103.186.128.10",
+        "comment": "Ransomware/Botnet C2 (feodo_tracker)"
+      },
+      {
+        "uuid": "e63c5864-77b9-5db7-9bae-f229c21a0b55",
+        "type": "ip-dst",
+        "category": "Network activity",
+        "to_ids": true,
+        "value": "103.187.165.26",
+        "comment": "Ransomware/Botnet C2 (feodo_tracker)"
+      },
+      {
+        "uuid": "732cf2bc-aa95-5dec-98ae-7569a9a44dff",
+        "type": "ip-dst",
+        "category": "Network activity",
+        "to_ids": true,
+        "value": "103.189.208.13",
+        "comment": "Ransomware/Botnet C2 (feodo_tracker)"
+      },
+      {
+        "uuid": "b64bcd64-1b0e-5c1f-921c-58e9035ef6ba",
+        "type": "ip-dst",
+        "category": "Network activity",
+        "to_ids": true,
+        "value": "103.189.234.27",
+        "comment": "Ransomware/Botnet C2 (feodo_tracker)"
+      },
+      {
+        "uuid": "6a1d6841-3bf9-5fa1-b758-f886db860317",
+        "type": "ip-dst",
+        "category": "Network activity",
+        "to_ids": true,
+        "value": "103.189.89.145",
+        "comment": "Ransomware/Botnet C2 (feodo_tracker)"
+      },
+      {
+        "uuid": "bb69b00c-8973-5203-aacb-00d8cbd85fa0",
+        "type": "ip-dst",
+        "category": "Network activity",
+        "to_ids": true,
+        "value": "103.190.7.203",
+        "comment": "Ransomware/Botnet C2 (feodo_tracker)"
+      },
+      {
+        "uuid": "4bc041a0-0df4-51c1-be45-4637150b111c",
+        "type": "ip-dst",
+        "category": "Network activity",
+        "to_ids": true,
+        "value": "103.191.14.243",
+        "comment": "Ransomware/Botnet C2 (feodo_tracker)"
+      },
+      {
+        "uuid": "dd3a02bf-7a4f-509b-a2f6-47a37728e1a8",
+        "type": "ip-dst",
+        "category": "Network activity",
+        "to_ids": true,
+        "value": "103.191.17.155",
+        "comment": "Ransomware/Botnet C2 (feodo_tracker)"
+      },
+      {
+        "uuid": "bd7fc3ab-8417-5c07-aa6e-0eac71981ea9",
+        "type": "ip-dst",
+        "category": "Network activity",
+        "to_ids": true,
+        "value": "103.193.179.139",
+        "comment": "Ransomware/Botnet C2 (feodo_tracker)"
+      },
+      {
+        "uuid": "5a44a35c-99fd-5ba1-84d9-1914112ea2b1",
+        "type": "ip-dst",
+        "category": "Network activity",
+        "to_ids": true,
+        "value": "103.194.243.199",
+        "comment": "Ransomware/Botnet C2 (feodo_tracker)"
+      },
+      {
+        "uuid": "16c72d0d-47ff-5e85-b588-6c5259aa95a1",
+        "type": "ip-dst",
+        "category": "Network activity",
+        "to_ids": true,
+        "value": "103.195.236.196",
+        "comment": "Ransomware/Botnet C2 (feodo_tracker)"
+      },
+      {
+        "uuid": "7e19d35f-7a96-568d-b9d7-19bc6a56932e",
+        "type": "ip-dst",
+        "category": "Network activity",
+        "to_ids": true,
+        "value": "103.195.236.35",
+        "comment": "Ransomware/Botnet C2 (feodo_tracker)"
+      },
+      {
+        "uuid": "3a3540ee-b9fc-5cb9-b0f0-3891493c0a5d",
+        "type": "ip-dst",
+        "category": "Network activity",
+        "to_ids": true,
+        "value": "103.195.237.134",
+        "comment": "Ransomware/Botnet C2 (feodo_tracker)"
+      },
+      {
+        "uuid": "b6fabb0a-588d-5841-9fdb-06efaad1451e",
+        "type": "ip-dst",
+        "category": "Network activity",
+        "to_ids": true,
+        "value": "103.199.18.15",
+        "comment": "Ransomware/Botnet C2 (feodo_tracker)"
+      },
+      {
+        "uuid": "b8439b06-3bc7-56a8-8ff5-9778a6a78ec7",
+        "type": "ip-dst",
+        "category": "Network activity",
+        "to_ids": true,
+        "value": "103.20.122.54",
+        "comment": "Ransomware/Botnet C2 (feodo_tracker)"
+      },
+      {
+        "uuid": "82e8be2d-c86c-5ab1-8b41-8f29ae606606",
+        "type": "ip-dst",
+        "category": "Network activity",
+        "to_ids": true,
+        "value": "103.20.55.57",
+        "comment": "Ransomware/Botnet C2 (feodo_tracker)"
+      },
+      {
+        "uuid": "2eee4cc0-8d33-5eac-896c-29dbc531dda5",
+        "type": "ip-dst",
+        "category": "Network activity",
+        "to_ids": true,
+        "value": "103.20.97.197",
+        "comment": "Ransomware/Botnet C2 (feodo_tracker)"
+      },
+      {
+        "uuid": "b3a42234-fb01-5541-b25f-9a1b1209a390",
+        "type": "ip-dst",
+        "category": "Network activity",
+        "to_ids": true,
+        "value": "103.200.25.198",
+        "comment": "Ransomware/Botnet C2 (feodo_tracker)"
+      },
+      {
+        "uuid": "01dc651d-5640-5e58-a0a1-c4a627e2ec2b",
+        "type": "ip-dst",
+        "category": "Network activity",
+        "to_ids": true,
+        "value": "103.200.25.79",
+        "comment": "Ransomware/Botnet C2 (feodo_tracker)"
+      },
+      {
+        "uuid": "60d0117a-199a-5df6-9d3f-bb403623bdc9",
+        "type": "ip-dst",
+        "category": "Network activity",
+        "to_ids": true,
+        "value": "103.207.9.246",
+        "comment": "Ransomware/Botnet C2 (feodo_tracker)"
+      },
+      {
+        "uuid": "81537da7-65d0-55c0-9341-2ae011479108",
+        "type": "ip-dst",
+        "category": "Network activity",
+        "to_ids": true,
+        "value": "103.214.174.245",
+        "comment": "Ransomware/Botnet C2 (feodo_tracker)"
+      },
+      {
+        "uuid": "4c35de4e-8024-5649-a90c-806f0181071e",
+        "type": "ip-dst",
+        "category": "Network activity",
+        "to_ids": true,
+        "value": "103.214.74.136",
+        "comment": "Ransomware/Botnet C2 (feodo_tracker)"
+      },
+      {
+        "uuid": "9f54b04c-1808-5b76-8f6e-28b806b39cd2",
+        "type": "ip-dst",
+        "category": "Network activity",
+        "to_ids": true,
+        "value": "103.214.74.137",
+        "comment": "Ransomware/Botnet C2 (feodo_tracker)"
+      },
+      {
+        "uuid": "30dac95f-f5a1-5ddb-a34c-ac01a7ab2d94",
+        "type": "ip-dst",
+        "category": "Network activity",
+        "to_ids": true,
+        "value": "103.224.243.145",
+        "comment": "Ransomware/Botnet C2 (feodo_tracker)"
+      },
+      {
+        "uuid": "5b98f2c1-fcbd-5af0-9913-0cc4d36af204",
+        "type": "ip-dst",
+        "category": "Network activity",
+        "to_ids": true,
+        "value": "103.236.108.213",
+        "comment": "Ransomware/Botnet C2 (feodo_tracker)"
+      },
+      {
+        "uuid": "4c33722d-be8d-5e39-89f2-275117098390",
+        "type": "ip-dst",
+        "category": "Network activity",
+        "to_ids": true,
+        "value": "103.241.43.193",
+        "comment": "Ransomware/Botnet C2 (feodo_tracker)"
+      },
+      {
+        "uuid": "d69e549f-b357-5feb-8846-a4c6ad2b1b5d",
+        "type": "ip-dst",
+        "category": "Network activity",
+        "to_ids": true,
+        "value": "103.243.25.44",
+        "comment": "Ransomware/Botnet C2 (feodo_tracker)"
+      },
+      {
+        "uuid": "275833c0-3082-5480-86da-827ac77fa13e",
+        "type": "ip-dst",
+        "category": "Network activity",
+        "to_ids": true,
+        "value": "103.243.27.155",
+        "comment": "Ransomware/Botnet C2 (feodo_tracker)"
+      },
+      {
+        "uuid": "781b468a-bad1-59c9-898a-b5edd3b7eae3",
+        "type": "ip-dst",
+        "category": "Network activity",
+        "to_ids": true,
+        "value": "103.244.245.254",
+        "comment": "Ransomware/Botnet C2 (feodo_tracker)"
+      },
+      {
+        "uuid": "b60ae4c6-da22-5dee-bff2-edfc4a23503f",
+        "type": "ip-dst",
+        "category": "Network activity",
+        "to_ids": true,
+        "value": "103.248.120.6",
+        "comment": "Ransomware/Botnet C2 (feodo_tracker)"
+      },
+      {
+        "uuid": "86eb5c69-49c8-503e-a12f-98aea0e82c8c",
+        "type": "ip-dst",
+        "category": "Network activity",
+        "to_ids": true,
+        "value": "103.25.47.94",
+        "comment": "Ransomware/Botnet C2 (feodo_tracker)"
+      },
+      {
+        "uuid": "9de4a2e8-b577-58fd-8d6b-28b8fde3a815",
+        "type": "ip-dst",
+        "category": "Network activity",
+        "to_ids": true,
+        "value": "103.252.123.105",
+        "comment": "Ransomware/Botnet C2 (feodo_tracker)"
+      },
+      {
+        "uuid": "268a411b-2d51-5ca5-ba09-805de6039ac7",
+        "type": "ip-dst",
+        "category": "Network activity",
+        "to_ids": true,
+        "value": "103.255.109.151",
+        "comment": "Ransomware/Botnet C2 (feodo_tracker)"
+      },
+      {
+        "uuid": "90f125bb-e230-5bb6-920f-d5da1e45aa46",
+        "type": "ip-dst",
+        "category": "Network activity",
+        "to_ids": true,
+        "value": "103.26.136.3",
+        "comment": "Ransomware/Botnet C2 (feodo_tracker)"
+      },
+      {
+        "uuid": "c4c04700-23c1-563f-b8ac-621c572bf3c6",
+        "type": "ip-dst",
+        "category": "Network activity",
+        "to_ids": true,
+        "value": "103.28.112.1",
+        "comment": "Ransomware/Botnet C2 (feodo_tracker)"
+      },
+      {
+        "uuid": "ca571da1-8449-5e34-b010-243b2fe75f15",
+        "type": "ip-dst",
+        "category": "Network activity",
+        "to_ids": true,
+        "value": "103.28.38.166",
+        "comment": "Ransomware/Botnet C2 (feodo_tracker)"
+      },
+      {
+        "uuid": "424ca24b-75fe-5b5d-899a-eb03fc51b657",
+        "type": "ip-dst",
+        "category": "Network activity",
+        "to_ids": true,
+        "value": "103.42.115.3",
+        "comment": "Ransomware/Botnet C2 (feodo_tracker)"
+      },
+      {
+        "uuid": "1f497547-0dd5-5952-a9bf-6f539a9e78b9",
+        "type": "ip-dst",
+        "category": "Network activity",
+        "to_ids": true,
+        "value": "103.42.57.15",
+        "comment": "Ransomware/Botnet C2 (feodo_tracker)"
+      },
+      {
+        "uuid": "8ee645a8-e0f6-5928-8032-305944e7c535",
+        "type": "ip-dst",
+        "category": "Network activity",
+        "to_ids": true,
+        "value": "103.43.191.43",
+        "comment": "Ransomware/Botnet C2 (feodo_tracker)"
+      },
+      {
+        "uuid": "285547e9-f9fa-5bb9-9db4-47c2673b9225",
+        "type": "ip-dst",
+        "category": "Network activity",
+        "to_ids": true,
+        "value": "103.47.145.182",
+        "comment": "Ransomware/Botnet C2 (feodo_tracker)"
+      },
+      {
+        "uuid": "24016269-e33d-53ae-8193-0f2022b3b47f",
+        "type": "ip-dst",
+        "category": "Network activity",
+        "to_ids": true,
+        "value": "103.48.192.48",
+        "comment": "Ransomware/Botnet C2 (feodo_tracker)"
+      },
+      {
+        "uuid": "aa67c20a-b9c6-5b0f-87f0-8232a24af069",
+        "type": "ip-dst",
+        "category": "Network activity",
+        "to_ids": true,
+        "value": "103.52.115.189",
+        "comment": "Ransomware/Botnet C2 (feodo_tracker)"
+      },
+      {
+        "uuid": "a609c064-df1d-5094-95f5-db2de6403ad1",
+        "type": "ip-dst",
+        "category": "Network activity",
+        "to_ids": true,
+        "value": "103.53.158.121",
+        "comment": "Ransomware/Botnet C2 (feodo_tracker)"
+      },
+      {
+        "uuid": "1495196b-dfe2-5d94-b1d2-f8de80d75e37",
+        "type": "ip-dst",
+        "category": "Network activity",
+        "to_ids": true,
+        "value": "103.60.180.150",
+        "comment": "Ransomware/Botnet C2 (feodo_tracker)"
+      },
+      {
+        "uuid": "b690fc11-6967-5b39-9d32-c0d446ff6ca8",
+        "type": "ip-dst",
+        "category": "Network activity",
+        "to_ids": true,
+        "value": "103.61.44.43",
+        "comment": "Ransomware/Botnet C2 (feodo_tracker)"
+      },
+      {
+        "uuid": "139351a5-8c1f-5722-8f43-b30f795bfe85",
+        "type": "ip-dst",
+        "category": "Network activity",
+        "to_ids": true,
+        "value": "103.63.101.24",
+        "comment": "Ransomware/Botnet C2 (feodo_tracker)"
+      },
+      {
+        "uuid": "5f35fa91-07ea-5cef-a35e-d6bd4bd732ad",
+        "type": "ip-dst",
+        "category": "Network activity",
+        "to_ids": true,
+        "value": "103.63.108.25",
+        "comment": "Ransomware/Botnet C2 (feodo_tracker)"
+      },
+      {
+        "uuid": "924e6153-f19b-545f-aa6d-289d5bd2687d",
+        "type": "ip-dst",
+        "category": "Network activity",
+        "to_ids": true,
+        "value": "103.67.162.139",
+        "comment": "Ransomware/Botnet C2 (feodo_tracker)"
+      },
+      {
+        "uuid": "a6191662-0833-5e9b-b820-d6af8ed10b9b",
+        "type": "ip-dst",
+        "category": "Network activity",
+        "to_ids": true,
+        "value": "103.69.96.120",
+        "comment": "Ransomware/Botnet C2 (feodo_tracker)"
+      },
+      {
+        "uuid": "d0a68d21-1200-5d94-acc1-e6eea8c7e8b8",
+        "type": "ip-dst",
+        "category": "Network activity",
+        "to_ids": true,
+        "value": "103.70.40.36",
+        "comment": "Ransomware/Botnet C2 (feodo_tracker)"
+      },
+      {
+        "uuid": "569cee47-4a0f-552b-b1ae-2aa039fcb555",
+        "type": "ip-dst",
+        "category": "Network activity",
+        "to_ids": true,
+        "value": "103.75.54.27",
+        "comment": "Ransomware/Botnet C2 (feodo_tracker)"
+      },
+      {
+        "uuid": "e1943ed1-cfb7-570a-8b93-a720c3b675c8",
+        "type": "ip-dst",
+        "category": "Network activity",
+        "to_ids": true,
+        "value": "103.76.15.174",
+        "comment": "Ransomware/Botnet C2 (feodo_tracker)"
+      },
+      {
+        "uuid": "441c8286-ab16-56c1-a15f-89f3dcbdc1e7",
+        "type": "ip-dst",
+        "category": "Network activity",
+        "to_ids": true,
+        "value": "103.77.126.52",
+        "comment": "Ransomware/Botnet C2 (feodo_tracker)"
+      },
+      {
+        "uuid": "f8830875-2125-5c22-875e-3dab8e40e553",
+        "type": "ip-dst",
+        "category": "Network activity",
+        "to_ids": true,
+        "value": "103.77.210.65",
+        "comment": "Ransomware/Botnet C2 (feodo_tracker)"
+      },
+      {
+        "uuid": "a9fed510-861a-55f3-8373-578b47c917fb",
+        "type": "ip-dst",
+        "category": "Network activity",
+        "to_ids": true,
+        "value": "103.77.210.83",
+        "comment": "Ransomware/Botnet C2 (feodo_tracker)"
+      },
+      {
+        "uuid": "4ba7ed40-e536-5b87-a5c7-2aa774b3b264",
+        "type": "ip-dst",
+        "category": "Network activity",
+        "to_ids": true,
+        "value": "103.77.210.85",
+        "comment": "Ransomware/Botnet C2 (feodo_tracker)"
+      },
+      {
+        "uuid": "1a5e9e8c-7c37-5c59-ba34-9e57c2b48da6",
+        "type": "ip-dst",
+        "category": "Network activity",
+        "to_ids": true,
+        "value": "103.77.210.87",
+        "comment": "Ransomware/Botnet C2 (feodo_tracker)"
+      },
+      {
+        "uuid": "bf08bc0b-e5fe-54fd-b1c9-60d4556c7880",
+        "type": "ip-dst",
+        "category": "Network activity",
+        "to_ids": true,
+        "value": "103.77.240.239",
+        "comment": "Ransomware/Botnet C2 (feodo_tracker)"
+      },
+      {
+        "uuid": "b188c264-9e23-5b37-b7ed-8cf9dcf5c3b6",
+        "type": "ip-dst",
+        "category": "Network activity",
+        "to_ids": true,
+        "value": "103.81.87.164",
+        "comment": "Ransomware/Botnet C2 (feodo_tracker)"
+      },
+      {
+        "uuid": "bb7c616b-d893-5691-93a6-e3269f126dda",
+        "type": "ip-dst",
+        "category": "Network activity",
+        "to_ids": true,
+        "value": "103.82.21.8",
+        "comment": "Ransomware/Botnet C2 (feodo_tracker)"
+      },
+      {
+        "uuid": "6092140a-c814-560e-9b5c-431b0a7469ac",
+        "type": "ip-dst",
+        "category": "Network activity",
+        "to_ids": true,
+        "value": "103.86.197.214",
+        "comment": "Ransomware/Botnet C2 (feodo_tracker)"
+      },
+      {
+        "uuid": "7ea77952-8adb-5315-beca-92646efd0fe8",
+        "type": "ip-dst",
+        "category": "Network activity",
+        "to_ids": true,
+        "value": "103.86.198.162",
+        "comment": "Ransomware/Botnet C2 (feodo_tracker)"
+      },
+      {
+        "uuid": "14c042e0-11d9-584f-b465-f202d6ed2baa",
+        "type": "ip-dst",
+        "category": "Network activity",
+        "to_ids": true,
+        "value": "103.88.76.27",
+        "comment": "Ransomware/Botnet C2 (feodo_tracker)"
+      },
+      {
+        "uuid": "a79b6717-91bc-5882-a5ee-8725986bae9f",
+        "type": "ip-dst",
+        "category": "Network activity",
+        "to_ids": true,
+        "value": "103.89.136.111",
+        "comment": "Ransomware/Botnet C2 (feodo_tracker)"
+      },
+      {
+        "uuid": "51196bf7-3233-5f6f-a0f2-1c91a28d3946",
+        "type": "ip-dst",
+        "category": "Network activity",
+        "to_ids": true,
+        "value": "103.91.246.101",
+        "comment": "Ransomware/Botnet C2 (feodo_tracker)"
+      },
+      {
+        "uuid": "29f2d164-e98e-5b86-bddf-126f89dd0e5c",
+        "type": "ip-dst",
+        "category": "Network activity",
+        "to_ids": true,
+        "value": "103.93.90.3",
+        "comment": "Ransomware/Botnet C2 (feodo_tracker)"
+      },
+      {
+        "uuid": "b1d1f685-eced-52fe-904c-dd24f682af1f",
+        "type": "ip-dst",
+        "category": "Network activity",
+        "to_ids": true,
+        "value": "103.95.40.58",
+        "comment": "Ransomware/Botnet C2 (feodo_tracker)"
+      },
+      {
+        "uuid": "f30ef5ff-91d8-5586-91b9-154aa5f424b7",
+        "type": "ip-dst",
+        "category": "Network activity",
+        "to_ids": true,
+        "value": "103.97.135.244",
+        "comment": "Ransomware/Botnet C2 (feodo_tracker)"
+      },
+      {
+        "uuid": "0b3f8f74-7c70-5f37-adfa-f46de6599e29",
+        "type": "ip-dst",
+        "category": "Network activity",
+        "to_ids": true,
+        "value": "103.98.152.181",
+        "comment": "Ransomware/Botnet C2 (feodo_tracker)"
+      },
+      {
+        "uuid": "7f588bb7-b52b-5bdb-8140-fe4b6fa37f05",
+        "type": "ip-dst",
+        "category": "Network activity",
+        "to_ids": true,
+        "value": "103.98.176.164",
+        "comment": "Ransomware/Botnet C2 (feodo_tracker)"
+      },
+      {
+        "uuid": "ddad912e-bc2f-5dc0-a4f6-2f4d2ed2fb6b",
+        "type": "ip-dst",
+        "category": "Network activity",
+        "to_ids": true,
+        "value": "104.129.54.73",
+        "comment": "Ransomware/Botnet C2 (feodo_tracker)"
+      },
+      {
+        "uuid": "420511f6-a017-5258-b8e1-9d2c4683a187",
+        "type": "ip-dst",
+        "category": "Network activity",
+        "to_ids": true,
+        "value": "104.143.77.9",
+        "comment": "Ransomware/Botnet C2 (feodo_tracker)"
+      },
+      {
+        "uuid": "42269ef9-6867-556b-a4b2-d9d99405fc3d",
+        "type": "ip-dst",
+        "category": "Network activity",
+        "to_ids": true,
+        "value": "104.194.154.196",
+        "comment": "Ransomware/Botnet C2 (feodo_tracker)"
+      },
+      {
+        "uuid": "d5b18767-daf0-57e2-b5d4-eb668ef7c3c0",
+        "type": "ip-dst",
+        "category": "Network activity",
+        "to_ids": true,
+        "value": "104.199.176.250",
+        "comment": "Ransomware/Botnet C2 (feodo_tracker)"
+      },
+      {
+        "uuid": "fbde9d24-ecd7-5e0c-9387-f6335b1805b7",
+        "type": "ip-dst",
+        "category": "Network activity",
+        "to_ids": true,
+        "value": "104.207.64.134",
+        "comment": "Ransomware/Botnet C2 (feodo_tracker)"
+      },
+      {
+        "uuid": "15a7637a-b8ef-5393-8c9e-eef14e042001",
+        "type": "ip-dst",
+        "category": "Network activity",
+        "to_ids": true,
+        "value": "104.208.108.166",
+        "comment": "Ransomware/Botnet C2 (feodo_tracker)"
+      },
+      {
+        "uuid": "f8d99846-58b7-5e38-8e05-eb040968600a",
+        "type": "ip-dst",
+        "category": "Network activity",
+        "to_ids": true,
+        "value": "104.233.0.38",
+        "comment": "Ransomware/Botnet C2 (feodo_tracker)"
+      },
+      {
+        "uuid": "0319d21b-37a4-53b2-9c11-9b58c5fcd7f3",
+        "type": "ip-dst",
+        "category": "Network activity",
+        "to_ids": true,
+        "value": "104.244.74.84",
+        "comment": "Ransomware/Botnet C2 (feodo_tracker)"
+      },
+      {
+        "uuid": "749b1230-d373-5006-aced-3be7cf594b10",
+        "type": "ip-dst",
+        "category": "Network activity",
+        "to_ids": true,
+        "value": "104.248.160.169",
+        "comment": "Ransomware/Botnet C2 (feodo_tracker)"
+      },
+      {
+        "uuid": "d1461bac-ba41-5aff-932c-fa5014cae87c",
+        "type": "ip-dst",
+        "category": "Network activity",
+        "to_ids": true,
+        "value": "104.248.201.187",
+        "comment": "Ransomware/Botnet C2 (feodo_tracker)"
+      },
+      {
+        "uuid": "5c42074c-17e8-59f7-8ec4-4515f0701419",
+        "type": "ip-dst",
+        "category": "Network activity",
+        "to_ids": true,
+        "value": "104.248.53.105",
+        "comment": "Ransomware/Botnet C2 (feodo_tracker)"
+      },
+      {
+        "uuid": "4b9200d9-dc86-5a68-b8a2-b81937398460",
+        "type": "ip-dst",
+        "category": "Network activity",
+        "to_ids": true,
+        "value": "104.28.233.73",
+        "comment": "Ransomware/Botnet C2 (feodo_tracker)"
+      },
+      {
+        "uuid": "78f48040-3fa9-5168-92f6-5c00e1ea3185",
+        "type": "ip-dst",
+        "category": "Network activity",
+        "to_ids": true,
+        "value": "104.46.209.135",
+        "comment": "Ransomware/Botnet C2 (feodo_tracker)"
+      },
+      {
+        "uuid": "59ad6bbb-b640-5fed-bc78-14963cb00521",
+        "type": "ip-dst",
+        "category": "Network activity",
+        "to_ids": true,
+        "value": "106.119.165.24",
+        "comment": "Ransomware/Botnet C2 (feodo_tracker)"
+      },
+      {
+        "uuid": "7ec4aaea-f244-5eeb-8807-0dc70abe198f",
+        "type": "ip-dst",
+        "category": "Network activity",
+        "to_ids": true,
+        "value": "106.12.179.53",
+        "comment": "Ransomware/Botnet C2 (feodo_tracker)"
+      },
+      {
+        "uuid": "1c188d88-83e3-5eed-b465-f5c2025b87ad",
+        "type": "ip-dst",
+        "category": "Network activity",
+        "to_ids": true,
+        "value": "106.13.48.135",
+        "comment": "Ransomware/Botnet C2 (feodo_tracker)"
+      },
+      {
+        "uuid": "7108543d-4b9b-5365-a879-2da9ced52a81",
+        "type": "ip-dst",
+        "category": "Network activity",
+        "to_ids": true,
+        "value": "106.222.201.38",
+        "comment": "Ransomware/Botnet C2 (feodo_tracker)"
+      },
+      {
+        "uuid": "c003bdc6-129e-5600-9e63-4c6d34ca4067",
+        "type": "ip-dst",
+        "category": "Network activity",
+        "to_ids": true,
+        "value": "106.227.80.77",
+        "comment": "Ransomware/Botnet C2 (feodo_tracker)"
+      },
+      {
+        "uuid": "4c5f3c9c-a953-511d-91d6-0c5e36307d97",
+        "type": "ip-dst",
+        "category": "Network activity",
+        "to_ids": true,
+        "value": "106.241.54.211",
+        "comment": "Ransomware/Botnet C2 (feodo_tracker)"
+      },
+      {
+        "uuid": "6b4bb466-a7bd-5965-a929-abb32ed7337f",
+        "type": "ip-dst",
+        "category": "Network activity",
+        "to_ids": true,
+        "value": "106.251.244.178",
+        "comment": "Ransomware/Botnet C2 (feodo_tracker)"
+      },
+      {
+        "uuid": "b15d9a7c-ed79-5b2e-a346-5a732caf65a1",
+        "type": "ip-dst",
+        "category": "Network activity",
+        "to_ids": true,
+        "value": "106.51.72.246",
+        "comment": "Ransomware/Botnet C2 (feodo_tracker)"
+      },
+      {
+        "uuid": "29afb94e-3f16-5d8f-b027-b769b7ea8958",
+        "type": "ip-dst",
+        "category": "Network activity",
+        "to_ids": true,
+        "value": "106.51.92.114",
+        "comment": "Ransomware/Botnet C2 (feodo_tracker)"
+      },
+      {
+        "uuid": "1ce8fc31-885e-58ce-bbac-e8e954727630",
+        "type": "ip-dst",
+        "category": "Network activity",
+        "to_ids": true,
+        "value": "106.55.25.189",
+        "comment": "Ransomware/Botnet C2 (feodo_tracker)"
+      },
+      {
+        "uuid": "9eb1eb02-90c2-54d9-af67-ad846310c370",
+        "type": "ip-dst",
+        "category": "Network activity",
+        "to_ids": true,
+        "value": "107.150.105.116",
+        "comment": "Ransomware/Botnet C2 (feodo_tracker)"
+      },
+      {
+        "uuid": "83663d31-a486-50f1-865b-844369e94498",
+        "type": "ip-dst",
+        "category": "Network activity",
+        "to_ids": true,
+        "value": "107.150.105.153",
+        "comment": "Ransomware/Botnet C2 (feodo_tracker)"
+      },
+      {
+        "uuid": "95297d81-3181-5de6-b8d1-1d7cc0a988be",
+        "type": "ip-dst",
+        "category": "Network activity",
+        "to_ids": true,
+        "value": "107.150.26.9",
+        "comment": "Ransomware/Botnet C2 (feodo_tracker)"
+      },
+      {
+        "uuid": "2b1c56c2-89a1-5631-8bd2-37fd638de646",
+        "type": "ip-dst",
+        "category": "Network activity",
+        "to_ids": true,
+        "value": "107.150.96.71",
+        "comment": "Ransomware/Botnet C2 (feodo_tracker)"
+      },
+      {
+        "uuid": "11cc981a-e155-5720-9816-fd5c82b760c7",
+        "type": "ip-dst",
+        "category": "Network activity",
+        "to_ids": true,
+        "value": "107.155.15.218",
+        "comment": "Ransomware/Botnet C2 (feodo_tracker)"
+      },
+      {
+        "uuid": "1679572c-af21-5899-90f5-c00c2a570e22",
+        "type": "ip-dst",
+        "category": "Network activity",
+        "to_ids": true,
+        "value": "107.161.168.228",
+        "comment": "Ransomware/Botnet C2 (feodo_tracker)"
+      },
+      {
+        "uuid": "cb180552-7109-5a4d-89d3-d14126bd0a87",
+        "type": "ip-dst",
+        "category": "Network activity",
+        "to_ids": true,
+        "value": "107.172.206.91",
+        "comment": "Ransomware/Botnet C2 (feodo_tracker)"
+      },
+      {
+        "uuid": "e8603c15-bcd2-588d-9a96-39f88d7fcb8d",
+        "type": "ip-dst",
+        "category": "Network activity",
+        "to_ids": true,
+        "value": "107.172.23.110",
+        "comment": "Ransomware/Botnet C2 (feodo_tracker)"
+      },
+      {
+        "uuid": "d1114f5d-34a0-5d2f-8bfc-b4bd9841faec",
+        "type": "ip-dst",
+        "category": "Network activity",
+        "to_ids": true,
+        "value": "107.173.127.185",
+        "comment": "Ransomware/Botnet C2 (feodo_tracker)"
+      },
+      {
+        "uuid": "092a3774-d42f-58d9-b759-e7e55fcc809e",
+        "type": "ip-dst",
+        "category": "Network activity",
+        "to_ids": true,
+        "value": "107.173.227.151",
+        "comment": "Ransomware/Botnet C2 (feodo_tracker)"
+      },
+      {
+        "uuid": "f300edb1-6f20-5cfb-86c8-222d1c8c9169",
+        "type": "ip-dst",
+        "category": "Network activity",
+        "to_ids": true,
+        "value": "107.174.30.94",
+        "comment": "Ransomware/Botnet C2 (feodo_tracker)"
+      },
+      {
+        "uuid": "e6006c6d-b9e1-5bb2-b1f0-4e8a746e8c85",
+        "type": "ip-dst",
+        "category": "Network activity",
+        "to_ids": true,
+        "value": "107.174.48.232",
+        "comment": "Ransomware/Botnet C2 (feodo_tracker)"
+      },
+      {
+        "uuid": "51b6bbe9-5104-5bb7-aa5a-b77aa423bc04",
+        "type": "ip-dst",
+        "category": "Network activity",
+        "to_ids": true,
+        "value": "107.175.137.45",
+        "comment": "Ransomware/Botnet C2 (feodo_tracker)"
+      },
+      {
+        "uuid": "05be4c6a-7cec-5ea8-be74-47ffb2a8913e",
+        "type": "ip-dst",
+        "category": "Network activity",
+        "to_ids": true,
+        "value": "107.180.88.176",
+        "comment": "Ransomware/Botnet C2 (feodo_tracker)"
+      },
+      {
+        "uuid": "f34e78a8-6cf4-593b-a518-80972d59e4b7",
+        "type": "ip-dst",
+        "category": "Network activity",
+        "to_ids": true,
+        "value": "108.174.145.192",
+        "comment": "Ransomware/Botnet C2 (feodo_tracker)"
+      },
+      {
+        "uuid": "899cd956-8c9f-57fe-8b40-ff4cc415520b",
+        "type": "ip-dst",
+        "category": "Network activity",
+        "to_ids": true,
+        "value": "108.174.146.228",
+        "comment": "Ransomware/Botnet C2 (feodo_tracker)"
+      },
+      {
+        "uuid": "c1f956df-ea57-5d34-b770-853f9f10c5ea",
+        "type": "ip-dst",
+        "category": "Network activity",
+        "to_ids": true,
+        "value": "108.174.147.36",
+        "comment": "Ransomware/Botnet C2 (feodo_tracker)"
+      },
+      {
+        "uuid": "ee594757-5bf1-53b5-b0d3-e661bc596c9e",
+        "type": "ip-dst",
+        "category": "Network activity",
+        "to_ids": true,
+        "value": "108.174.156.122",
+        "comment": "Ransomware/Botnet C2 (feodo_tracker)"
+      },
+      {
+        "uuid": "61c931ea-5086-55c3-b063-92834a27a49e",
+        "type": "ip-dst",
+        "category": "Network activity",
+        "to_ids": true,
+        "value": "109.194.108.203",
+        "comment": "Ransomware/Botnet C2 (feodo_tracker)"
+      },
+      {
+        "uuid": "1793f848-a7a8-5276-bc20-b309afdf6526",
+        "type": "ip-dst",
+        "category": "Network activity",
+        "to_ids": true,
+        "value": "109.205.211.34",
+        "comment": "Ransomware/Botnet C2 (feodo_tracker)"
+      },
+      {
+        "uuid": "52291be6-8e3c-5ed7-ad10-206a0cd4bfd8",
+        "type": "ip-dst",
+        "category": "Network activity",
+        "to_ids": true,
+        "value": "110.166.64.59",
+        "comment": "Ransomware/Botnet C2 (feodo_tracker)"
+      },
+      {
+        "uuid": "469dc9c6-d0a5-502a-96ab-c197864ac354",
+        "type": "ip-dst",
+        "category": "Network activity",
+        "to_ids": true,
+        "value": "110.166.67.189",
+        "comment": "Ransomware/Botnet C2 (feodo_tracker)"
+      },
+      {
+        "uuid": "be040c06-8f9f-5853-981b-37a4c54bc939",
+        "type": "ip-dst",
+        "category": "Network activity",
+        "to_ids": true,
+        "value": "110.49.76.244",
+        "comment": "Ransomware/Botnet C2 (feodo_tracker)"
+      },
+      {
+        "uuid": "8ad90448-1503-56bb-8502-731fa95d6dc3",
+        "type": "ip-dst",
+        "category": "Network activity",
+        "to_ids": true,
+        "value": "111.230.133.173",
+        "comment": "Ransomware/Botnet C2 (feodo_tracker)"
+      },
+      {
+        "uuid": "6a5eb59b-129f-5c4a-bf62-e8d023879c3c",
+        "type": "ip-dst",
+        "category": "Network activity",
+        "to_ids": true,
+        "value": "111.230.137.115",
+        "comment": "Ransomware/Botnet C2 (feodo_tracker)"
+      },
+      {
+        "uuid": "ea734018-5f89-5ae7-b57a-8e31f15a6250",
+        "type": "ip-dst",
+        "category": "Network activity",
+        "to_ids": true,
+        "value": "111.238.174.6",
+        "comment": "Ransomware/Botnet C2 (feodo_tracker)"
+      },
+      {
+        "uuid": "5a8f8763-2c0d-5f2b-b4f6-2db6d9ad9455",
+        "type": "ip-dst",
+        "category": "Network activity",
+        "to_ids": true,
+        "value": "111.26.181.186",
+        "comment": "Ransomware/Botnet C2 (feodo_tracker)"
+      },
+      {
+        "uuid": "caf539eb-facc-50e7-80cd-f5972e39165b",
+        "type": "ip-dst",
+        "category": "Network activity",
+        "to_ids": true,
+        "value": "111.68.107.91",
+        "comment": "Ransomware/Botnet C2 (feodo_tracker)"
+      },
+      {
+        "uuid": "8ee2f03a-6217-5094-9b3f-bf84d7b5e6aa",
+        "type": "ip-dst",
+        "category": "Network activity",
+        "to_ids": true,
+        "value": "112.104.246.63",
+        "comment": "Ransomware/Botnet C2 (feodo_tracker)"
+      },
+      {
+        "uuid": "ed6b9c46-3d83-570c-b9c2-7a277750cb70",
+        "type": "ip-dst",
+        "category": "Network activity",
+        "to_ids": true,
+        "value": "112.151.168.124",
+        "comment": "Ransomware/Botnet C2 (feodo_tracker)"
+      },
+      {
+        "uuid": "1bb098da-62bf-5aae-83dc-917824bb3676",
+        "type": "ip-dst",
+        "category": "Network activity",
+        "to_ids": true,
+        "value": "112.161.75.207",
+        "comment": "Ransomware/Botnet C2 (feodo_tracker)"
+      },
+      {
+        "uuid": "283f16ca-5a2b-5dff-a29c-346311cab049",
+        "type": "ip-dst",
+        "category": "Network activity",
+        "to_ids": true,
+        "value": "112.172.218.72",
+        "comment": "Ransomware/Botnet C2 (feodo_tracker)"
+      },
+      {
+        "uuid": "ef99a247-aa55-5192-8172-bc04d63eb000",
+        "type": "ip-dst",
+        "category": "Network activity",
+        "to_ids": true,
+        "value": "112.199.113.210",
+        "comment": "Ransomware/Botnet C2 (feodo_tracker)"
+      },
+      {
+        "uuid": "cea68690-39ff-593b-9285-e8adb5dea50c",
+        "type": "ip-dst",
+        "category": "Network activity",
+        "to_ids": true,
+        "value": "112.217.188.122",
+        "comment": "Ransomware/Botnet C2 (feodo_tracker)"
+      },
+      {
+        "uuid": "06e96aeb-523c-5efd-b086-7e132bc0c56b",
+        "type": "ip-dst",
+        "category": "Network activity",
+        "to_ids": true,
+        "value": "112.219.151.50",
+        "comment": "Ransomware/Botnet C2 (feodo_tracker)"
+      },
+      {
+        "uuid": "2fa61705-daac-569c-87fd-f0f45ac08deb",
+        "type": "ip-dst",
+        "category": "Network activity",
+        "to_ids": true,
+        "value": "112.220.250.20",
+        "comment": "Ransomware/Botnet C2 (feodo_tracker)"
+      },
+      {
+        "uuid": "8fb8f0d7-fab7-5aef-a786-1dc7a724fa45",
+        "type": "ip-dst",
+        "category": "Network activity",
+        "to_ids": true,
+        "value": "112.28.234.158",
+        "comment": "Ransomware/Botnet C2 (feodo_tracker)"
+      },
+      {
+        "uuid": "5175fdc8-005a-5bed-8ac3-0d51187a352c",
+        "type": "ip-dst",
+        "category": "Network activity",
+        "to_ids": true,
+        "value": "112.54.142.215",
+        "comment": "Ransomware/Botnet C2 (feodo_tracker)"
+      },
+      {
+        "uuid": "4509a746-88fb-5c90-9092-adc90c09788b",
+        "type": "ip-dst",
+        "category": "Network activity",
+        "to_ids": true,
+        "value": "113.161.149.20",
+        "comment": "Ransomware/Botnet C2 (feodo_tracker)"
+      },
+      {
+        "uuid": "3a53bb8c-ce8d-5673-ae1e-50083319e067",
+        "type": "ip-dst",
+        "category": "Network activity",
+        "to_ids": true,
+        "value": "113.161.16.38",
+        "comment": "Ransomware/Botnet C2 (feodo_tracker)"
+      },
+      {
+        "uuid": "3b0e5f1c-82de-5e61-b555-c353881daf5c",
+        "type": "ip-dst",
+        "category": "Network activity",
+        "to_ids": true,
+        "value": "113.161.222.150",
+        "comment": "Ransomware/Botnet C2 (feodo_tracker)"
+      },
+      {
+        "uuid": "349d76c5-a5fd-5adb-a2c3-462f39287e76",
+        "type": "ip-dst",
+        "category": "Network activity",
+        "to_ids": true,
+        "value": "113.161.39.122",
+        "comment": "Ransomware/Botnet C2 (feodo_tracker)"
+      },
+      {
+        "uuid": "14227547-83d1-52fc-b20b-96408a173ce0",
+        "type": "ip-dst",
+        "category": "Network activity",
+        "to_ids": true,
+        "value": "113.166.127.6",
+        "comment": "Ransomware/Botnet C2 (feodo_tracker)"
+      },
+      {
+        "uuid": "89e0de6d-7fe6-5b32-a02b-d8a748d84135",
+        "type": "ip-dst",
+        "category": "Network activity",
+        "to_ids": true,
+        "value": "113.177.27.200",
+        "comment": "Ransomware/Botnet C2 (feodo_tracker)"
+      },
+      {
+        "uuid": "1565847e-70b4-5d14-a412-ceb28b4ee42e",
+        "type": "ip-dst",
+        "category": "Network activity",
+        "to_ids": true,
+        "value": "113.193.234.210",
+        "comment": "Ransomware/Botnet C2 (feodo_tracker)"
+      },
+      {
+        "uuid": "5ce7bb5a-7d99-56c0-9cf1-2fba321eb62b",
+        "type": "ip-dst",
+        "category": "Network activity",
+        "to_ids": true,
+        "value": "113.57.128.135",
+        "comment": "Ransomware/Botnet C2 (feodo_tracker)"
+      },
+      {
+        "uuid": "29d9721b-40b2-5dfd-89a4-ae42cd343b93",
+        "type": "ip-dst",
+        "category": "Network activity",
+        "to_ids": true,
+        "value": "114.111.21.42",
+        "comment": "Ransomware/Botnet C2 (feodo_tracker)"
+      },
+      {
+        "uuid": "7077c04f-fc3d-5f61-8d3c-737dbcefd6c8",
+        "type": "ip-dst",
+        "category": "Network activity",
+        "to_ids": true,
+        "value": "114.130.85.36",
+        "comment": "Ransomware/Botnet C2 (feodo_tracker)"
+      },
+      {
+        "uuid": "e85aa5fb-f422-5c51-844c-5494a6f18a52",
+        "type": "ip-dst",
+        "category": "Network activity",
+        "to_ids": true,
+        "value": "114.34.106.146",
+        "comment": "Ransomware/Botnet C2 (feodo_tracker)"
+      },
+      {
+        "uuid": "83634cfa-4525-5fd6-98a0-806e5f627927",
+        "type": "ip-dst",
+        "category": "Network activity",
+        "to_ids": true,
+        "value": "114.34.130.221",
+        "comment": "Ransomware/Botnet C2 (feodo_tracker)"
+      },
+      {
+        "uuid": "e5893062-963f-5d29-bf74-9aced1de3384",
+        "type": "ip-dst",
+        "category": "Network activity",
+        "to_ids": true,
+        "value": "114.35.59.237",
+        "comment": "Ransomware/Botnet C2 (feodo_tracker)"
+      },
+      {
+        "uuid": "ec02723b-ad09-5b02-b884-277ba8d0872a",
+        "type": "ip-dst",
+        "category": "Network activity",
+        "to_ids": true,
+        "value": "114.80.110.123",
+        "comment": "Ransomware/Botnet C2 (feodo_tracker)"
+      },
+      {
+        "uuid": "63bb4817-a962-5537-a04f-38d7baead972",
+        "type": "ip-dst",
+        "category": "Network activity",
+        "to_ids": true,
+        "value": "115.132.203.61",
+        "comment": "Ransomware/Botnet C2 (feodo_tracker)"
+      },
+      {
+        "uuid": "61b9aac7-4cdd-56cb-9182-846a4d44df18",
+        "type": "ip-dst",
+        "category": "Network activity",
+        "to_ids": true,
+        "value": "115.160.97.208",
+        "comment": "Ransomware/Botnet C2 (feodo_tracker)"
+      },
+      {
+        "uuid": "e07720fa-3c97-5c4b-95dc-d3b2614ab052",
+        "type": "ip-dst",
+        "category": "Network activity",
+        "to_ids": true,
+        "value": "115.178.75.242",
+        "comment": "Ransomware/Botnet C2 (feodo_tracker)"
+      },
+      {
+        "uuid": "f7d9112d-a503-5d39-9878-720edd812290",
+        "type": "ip-dst",
+        "category": "Network activity",
+        "to_ids": true,
+        "value": "115.178.75.243",
+        "comment": "Ransomware/Botnet C2 (feodo_tracker)"
+      },
+      {
+        "uuid": "3a03ce8c-f8d6-5c9f-8b0c-fd9b13a3224d",
+        "type": "ip-dst",
+        "category": "Network activity",
+        "to_ids": true,
+        "value": "115.186.129.71",
+        "comment": "Ransomware/Botnet C2 (feodo_tracker)"
+      },
+      {
+        "uuid": "043fc433-89da-5446-aa9b-7b2584f22fa4",
+        "type": "ip-dst",
+        "category": "Network activity",
+        "to_ids": true,
+        "value": "115.191.30.208",
+        "comment": "Ransomware/Botnet C2 (feodo_tracker)"
+      },
+      {
+        "uuid": "3174e6ee-df15-5394-ac94-fa89e4375e9c",
+        "type": "ip-dst",
+        "category": "Network activity",
+        "to_ids": true,
+        "value": "115.243.248.82",
+        "comment": "Ransomware/Botnet C2 (feodo_tracker)"
+      },
+      {
+        "uuid": "5ded100e-2192-578a-a1ef-739f812b2277",
+        "type": "ip-dst",
+        "category": "Network activity",
+        "to_ids": true,
+        "value": "115.68.208.117",
+        "comment": "Ransomware/Botnet C2 (feodo_tracker)"
+      },
+      {
+        "uuid": "70ec34d0-9489-5d40-ada3-6af0f9165fa9",
+        "type": "ip-dst",
+        "category": "Network activity",
+        "to_ids": true,
+        "value": "115.78.226.174",
+        "comment": "Ransomware/Botnet C2 (feodo_tracker)"
+      },
+      {
+        "uuid": "34dc5fa6-8afc-51df-9f36-46759f0342e6",
+        "type": "ip-dst",
+        "category": "Network activity",
+        "to_ids": true,
+        "value": "115.79.125.54",
+        "comment": "Ransomware/Botnet C2 (feodo_tracker)"
+      },
+      {
+        "uuid": "dc3d9437-e5b5-540d-a3fe-bba33773affe",
+        "type": "ip-dst",
+        "category": "Network activity",
+        "to_ids": true,
+        "value": "115.79.192.73",
+        "comment": "Ransomware/Botnet C2 (feodo_tracker)"
+      },
+      {
+        "uuid": "c590a80f-2d4e-5de0-991c-34fd972ebe97",
+        "type": "ip-dst",
+        "category": "Network activity",
+        "to_ids": true,
+        "value": "115.90.65.46",
+        "comment": "Ransomware/Botnet C2 (feodo_tracker)"
+      },
+      {
+        "uuid": "de05be20-9bd4-5720-8c1d-92c188978789",
+        "type": "ip-dst",
+        "category": "Network activity",
+        "to_ids": true,
+        "value": "116.110.0.49",
+        "comment": "Ransomware/Botnet C2 (feodo_tracker)"
+      },
+      {
+        "uuid": "a7fd8453-e3da-5aa7-bb89-25ee5fd03331",
+        "type": "ip-dst",
+        "category": "Network activity",
+        "to_ids": true,
+        "value": "116.110.144.187",
+        "comment": "Ransomware/Botnet C2 (feodo_tracker)"
+      },
+      {
+        "uuid": "00152655-3e38-5a4f-8593-edb1f7404d91",
+        "type": "ip-dst",
+        "category": "Network activity",
+        "to_ids": true,
+        "value": "116.110.145.132",
+        "comment": "Ransomware/Botnet C2 (feodo_tracker)"
+      },
+      {
+        "uuid": "e8e7bd5a-ab78-5dc8-a8e7-6c6bcc171580",
+        "type": "ip-dst",
+        "category": "Network activity",
+        "to_ids": true,
+        "value": "116.110.152.56",
+        "comment": "Ransomware/Botnet C2 (feodo_tracker)"
+      },
+      {
+        "uuid": "3946124d-a1db-5a13-964b-80951356253e",
+        "type": "ip-dst",
+        "category": "Network activity",
+        "to_ids": true,
+        "value": "116.110.154.143",
+        "comment": "Ransomware/Botnet C2 (feodo_tracker)"
+      },
+      {
+        "uuid": "bb58e12b-1224-5e8f-8d5e-3ab03cccee14",
+        "type": "ip-dst",
+        "category": "Network activity",
+        "to_ids": true,
+        "value": "116.110.156.203",
+        "comment": "Ransomware/Botnet C2 (feodo_tracker)"
+      },
+      {
+        "uuid": "5aebe675-3e77-523b-a74a-01d2a34c12a5",
+        "type": "ip-dst",
+        "category": "Network activity",
+        "to_ids": true,
+        "value": "116.110.157.241",
+        "comment": "Ransomware/Botnet C2 (feodo_tracker)"
+      },
+      {
+        "uuid": "c08b2c69-9467-5af3-bb8f-f45b491fc826",
+        "type": "ip-dst",
+        "category": "Network activity",
+        "to_ids": true,
+        "value": "116.110.209.135",
+        "comment": "Ransomware/Botnet C2 (feodo_tracker)"
+      },
+      {
+        "uuid": "334956d9-8a23-5a9c-822f-0e3384a27a05",
+        "type": "ip-dst",
+        "category": "Network activity",
+        "to_ids": true,
+        "value": "116.110.209.180",
+        "comment": "Ransomware/Botnet C2 (feodo_tracker)"
+      }
+    ]
+  }
+}
