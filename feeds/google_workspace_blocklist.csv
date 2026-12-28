@@ -1,0 +1,7 @@
+Domain,Action,RuleID,Category,Severity,Reason,FirstBlockedAt
+resen.com,REJECT_AND_QUARANTINE,AUTO_BLOCK_MALICIOUS_VENDOR_LOOKALIKE,vendor_impersonation,CRITICAL,Suspicious active lookalike of monitored vendor Resend (resend.com),2026-12-28T12:53:17Z
+vercel.eu,REJECT_AND_QUARANTINE,AUTO_BLOCK_MALICIOUS_VENDOR_LOOKALIKE,vendor_impersonation,CRITICAL,Suspicious active lookalike of monitored vendor Vercel (vercel.com),2026-12-28T12:52:31Z
+vercel.net,REJECT_AND_QUARANTINE,AUTO_BLOCK_MALICIOUS_VENDOR_LOOKALIKE,vendor_impersonation,CRITICAL,Suspicious active lookalike of monitored vendor Vercel (vercel.com),2026-12-28T12:52:31Z
+billing-google.com,REJECT_AND_QUARANTINE,AUTO_BLOCK_MALICIOUS_VENDOR_LOOKALIKE,vendor_impersonation,HIGH,Suspicious active lookalike of monitored vendor Google Workspace (google.com),2026-12-28T12:52:24Z
+resend.net,REJECT_AND_QUARANTINE,AUTO_BLOCK_MALICIOUS_VENDOR_LOOKALIKE,vendor_impersonation,HIGH,Suspicious active lookalike of monitored vendor Resend (resend.com),2026-12-28T12:53:17Z
+strip.com,REJECT_AND_QUARANTINE,AUTO_BLOCK_MALICIOUS_VENDOR_LOOKALIKE,vendor_impersonation,HIGH,Suspicious active lookalike of monitored vendor Stripe (stripe.com),2026-12-28T12:53:09Z

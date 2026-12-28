@@ -251,6 +251,44 @@ body {
 .doc-title { font-weight: 700; font-size: 14px; margin-bottom: 6px; }
 .doc-desc { font-size: 12px; color: var(--muted); margin-bottom: 12px; }
 .doc-cta { font-size: 12px; font-weight: 700; color: var(--accent); }
+.live-badge {
+  display: inline-flex; align-items: center; gap: 7px; padding: 5px 12px; border-radius: 999px;
+  font-size: 11px; font-weight: 800; letter-spacing: 0.4px;
+  background: rgba(34,197,94,0.16); border: 1px solid var(--good); color: var(--good);
+}
+.panel-box {
+  background: var(--surface); border: 1px solid var(--border); border-radius: 14px;
+  padding: 20px 22px; box-shadow: var(--shadow);
+}
+.tw-grid {
+  display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; margin: 14px 0 16px;
+}
+@media (max-width: 900px) { .tw-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 520px) { .tw-grid { grid-template-columns: 1fr; } }
+.tw-stat {
+  background: var(--surface-2); border: 1px solid var(--border); border-radius: 10px; padding: 12px 14px;
+}
+.tw-stat .lbl { font-size: 11px; color: var(--muted); text-transform: uppercase; font-weight: 700; letter-spacing: 0.4px; }
+.tw-stat .val { font-size: 16px; font-weight: 800; margin-top: 4px; color: var(--text); }
+.tbl-wrap { overflow-x: auto; margin-top: 10px; }
+.tbl { width: 100%; border-collapse: collapse; font-size: 13px; }
+.tbl th, .tbl td { text-align: left; padding: 9px 10px; border-bottom: 1px solid var(--border); vertical-align: top; }
+.tbl th { font-size: 11px; text-transform: uppercase; letter-spacing: 0.4px; color: var(--muted); }
+.tag-pill { display: inline-block; padding: 2px 8px; border-radius: 999px; font-size: 11px; font-weight: 700; border: 1px solid var(--border); background: var(--surface-2); color: var(--text); }
+.tag-pill.good { background: rgba(34,197,94,0.14); border-color: var(--good); color: var(--good); }
+.tag-pill.crit { background: rgba(239,68,68,0.14); border-color: var(--crit); color: var(--crit); }
+.tag-pill.high { background: rgba(249,115,22,0.14); border-color: var(--high); color: var(--high); }
+.feed-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; margin-top: 12px; }
+@media (max-width: 900px) { .feed-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 560px) { .feed-grid { grid-template-columns: 1fr; } }
+.feed-card {
+  display: flex; flex-direction: column; gap: 4px; padding: 12px 14px; border-radius: 10px;
+  background: var(--surface-2); border: 1px solid var(--border); text-decoration: none; color: var(--text);
+  transition: border-color 0.15s;
+}
+.feed-card:hover { border-color: var(--accent); }
+.feed-card strong { color: var(--accent); font-size: 13px; }
+.feed-card span { color: var(--muted); font-size: 12px; }
 .footer {
   margin-top: 44px; padding-top: 18px; border-top: 1px solid var(--border);
   display: flex; justify-content: space-between; gap: 12px; flex-wrap: wrap; font-size: 12px; color: var(--muted);
@@ -269,29 +307,29 @@ body {
     <div class="hero-right">
       <button type="button" class="theme-btn" id="theme-toggle">Vaihda teema (Vaalea / Tumma)</button>
       <div>Viimeisin live-skannaus: <strong>2026-12-28 14:56 EET (UTC+2)</strong></div>
-      <div>Portaali päivitetty: <strong>2026-12-28 15:35 EET (UTC+2)</strong></div>
+      <div>Portaali päivitetty: <strong>2026-12-28 16:27 EET (UTC+2)</strong></div>
     </div>
   </section>
   <section class="kpi-grid" aria-label="Reaaliaikainen tilannekuva">
     <div class="kpi-card">
       <div class="kpi-label">BEC-riskipisteet</div>
-      <div class="kpi-value" style="color:var(--warn)">59 <span style="font-size:15px;color:var(--muted)">/ 100</span></div>
+      <div class="kpi-value" style="color:var(--warn)">46 <span style="font-size:15px;color:var(--muted)">/ 100</span></div>
       <div class="kpi-sub">Riskitaso: <strong>Kohonnut</strong></div>
     </div>
     <div class="kpi-card">
       <div class="kpi-label">Puolustusvalmius</div>
-      <div class="kpi-value" style="color:var(--accent)">41 <span style="font-size:15px;color:var(--muted)">/ 100</span></div>
+      <div class="kpi-value" style="color:var(--accent)">54 <span style="font-size:15px;color:var(--muted)">/ 100</span></div>
       <div class="kpi-sub">5 pilarin yhdistelmäarvio</div>
     </div>
     <div class="kpi-card">
       <div class="kpi-label">Aktiiviset hälytykset</div>
-      <div class="kpi-value" style="color:var(--high)">18</div>
-      <div class="kpi-sub">5 kriittistä · 3 korkeaa · 10 keskitasoa</div>
+      <div class="kpi-value" style="color:var(--high)">16</div>
+      <div class="kpi-sub">3 kriittistä · 3 korkeaa · 10 keskitasoa</div>
     </div>
     <div class="kpi-card">
       <div class="kpi-label">Sähköpostin todennus</div>
       <div class="kpi-value" style="color:var(--crit)">F <span style="font-size:15px;color:var(--muted)">(36/100)</span></div>
-      <div class="kpi-sub">cariointel.com · 2/25 lookalikea · 4 toimittajaa</div>
+      <div class="kpi-sub">cariointel.com · 0/25 lookalikea · 4 toimittajaa</div>
     </div>
   </section>
   <h2 class="section-title">
@@ -323,6 +361,56 @@ body {
       </div>
       <span class="action-btn">Avaa Operaattorikonsoli &rarr;</span>
     </a>
+  </section>
+  <h2 class="section-title">
+    <span>24/7 Automaattinen uhkavalvonta (Live Threat Watch)</span>
+    <span class="live-badge"><span class="live-dot"></span> LIVE 24/7 AKTIIVINEN</span>
+  </h2>
+  <section class="panel-box" id="threat-watch-home">
+    <p style="margin:0;color:var(--muted);font-size:13px">Jatkuva ympärivuorokautinen valvonta (4h GitHub Actions -pilviautomaatio + 6h paikallinen valvonta-agentti): verkkotunnusjäljitelmät, toimittajat, tietovuodot ja eurooppalaiset viranomaisuhkasyötteet.</p>
+    <div class="tw-grid">
+      <div class="tw-stat"><div class="lbl">Viimeisin skannaus</div><div class="val" id="tw-home-last">2026-12-28 14:56 EET (UTC+2)</div></div>
+      <div class="tw-stat"><div class="lbl">Seuraava automaattiskannaus</div><div class="val" id="tw-home-next">2026-12-28 20:27 EET (UTC+2)</div></div>
+      <div class="tw-stat"><div class="lbl">Suoritettuja skannauksia</div><div class="val" id="tw-home-scans">8</div></div>
+      <div class="tw-stat"><div class="lbl">Suodatetut ei-liittyvät yritykset</div><div class="val" style="color:var(--good)">2</div><div style="font-size:11px;color:var(--muted);margin-top:2px">Automaattisesti pois hälytyksistä (ariointel.com, caiointel.com)</div></div>
+    </div>
+    <div style="font-size:12.5px;color:var(--muted);margin-bottom:14px"><strong>Valvotut kohteet:</strong> 1 pääverkkotunnus · 4 toimittajaa · 3 avainhenkilöä · 25 jäljitelmää · 5 viranomaisuhkasyötettä</div>
+    <h3 style="margin:12px 0 6px;font-size:15px">Reaaliaikainen eurooppalainen ja globaali BEC-uhkasyöte (CISA KEV · CERT-EU · NCSC-FI · CERT.PL)</h3>
+    <div class="tbl-wrap">
+      <table class="tbl">
+        <thead><tr><th>Lähde</th><th>Uhkatiedote / Haavoittuvuus</th><th>Päiväys</th><th>Alue</th><th>Lähde</th></tr></thead>
+        <tbody id="tw-home-advisories"><tr><td><span class="tag-pill">CISA Known Exploited Vulnerabilities</span></td><td><strong>CVE-2026-151754: Barracuda Networks Email Security Gateway (ESG) — Barracuda Email Security Gateway OS Command Injection Vulnerability</strong></td><td style="white-space:nowrap;color:var(--muted)">2026-12-17</td><td><span class="tag-pill good">GLOBAL</span></td><td style="white-space:nowrap"><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-151754" target="_blank" rel="noopener" style="color:var(--accent);font-weight:700;text-decoration:none">Avaa &rarr;</a></td></tr><tr><td><span class="tag-pill">CISA Known Exploited Vulnerabilities</span></td><td><strong>CVE-2026-133146: Ping Identity PingAM — Ping Identity PingAM Incomplete List of Disallowed Inputs Vulnerability</strong></td><td style="white-space:nowrap;color:var(--muted)">2026-12-17</td><td><span class="tag-pill good">GLOBAL</span></td><td style="white-space:nowrap"><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-133146" target="_blank" rel="noopener" style="color:var(--accent);font-weight:700;text-decoration:none">Avaa &rarr;</a></td></tr><tr><td><span class="tag-pill">CISA Known Exploited Vulnerabilities</span></td><td><strong>CVE-2026-120017: SAP NetWeaver AS ABAP and ABAP Platform — SAP NetWeaver AS ABAP and ABAP Platform Improper Verification of Cryptographic Signature Vulnerability</strong></td><td style="white-space:nowrap;color:var(--muted)">2026-12-16</td><td><span class="tag-pill good">GLOBAL</span></td><td style="white-space:nowrap"><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-120017" target="_blank" rel="noopener" style="color:var(--accent);font-weight:700;text-decoration:none">Avaa &rarr;</a></td></tr><tr><td><span class="tag-pill">CISA Known Exploited Vulnerabilities</span></td><td><strong>CVE-2026-58073: Veeam Service Provider Console — Veeam Service Provider Console Authentication Bypass Using an Alternate Path or Channel Vulnerability</strong></td><td style="white-space:nowrap;color:var(--muted)">2026-12-16</td><td><span class="tag-pill good">GLOBAL</span></td><td style="white-space:nowrap"><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-58073" target="_blank" rel="noopener" style="color:var(--accent);font-weight:700;text-decoration:none">Avaa &rarr;</a></td></tr><tr><td><span class="tag-pill">CISA Known Exploited Vulnerabilities</span></td><td><strong>CVE-2026-136858: JetBrains TeamCity — JetBrains TeamCity Authorization Bypass Through User-Controlled Key Vulnerability</strong></td><td style="white-space:nowrap;color:var(--muted)">2026-12-10</td><td><span class="tag-pill good">GLOBAL</span></td><td style="white-space:nowrap"><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-136858" target="_blank" rel="noopener" style="color:var(--accent);font-weight:700;text-decoration:none">Avaa &rarr;</a></td></tr><tr><td><span class="tag-pill">CISA Known Exploited Vulnerabilities</span></td><td><strong>CVE-2026-131530: Cisco Secure Email Gateway — Cisco Secure Email Gateway Improper Neutralization of Directives in Dynamically Evaluated Code Vulnerability</strong></td><td style="white-space:nowrap;color:var(--muted)">2026-12-09</td><td><span class="tag-pill good">GLOBAL</span></td><td style="white-space:nowrap"><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-131530" target="_blank" rel="noopener" style="color:var(--accent);font-weight:700;text-decoration:none">Avaa &rarr;</a></td></tr><tr><td><span class="tag-pill">CISA Known Exploited Vulnerabilities</span></td><td><strong>CVE-2026-145693: Microsoft Exchange Server — Microsoft Exchange Server Improper Neutralization of Input During Web Page Generation (Cross-site Scripting) Vulnerability</strong></td><td style="white-space:nowrap;color:var(--muted)">2026-12-07</td><td><span class="tag-pill good">GLOBAL</span></td><td style="white-space:nowrap"><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-145693" target="_blank" rel="noopener" style="color:var(--accent);font-weight:700;text-decoration:none">Avaa &rarr;</a></td></tr><tr><td><span class="tag-pill">CISA Known Exploited Vulnerabilities</span></td><td><strong>CVE-2026-132224: Optimizely Web Experimentation — Optimizely Web Experimentation External Control of Critical State Data Vulnerability</strong></td><td style="white-space:nowrap;color:var(--muted)">2026-11-24</td><td><span class="tag-pill good">GLOBAL</span></td><td style="white-space:nowrap"><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-132224" target="_blank" rel="noopener" style="color:var(--accent);font-weight:700;text-decoration:none">Avaa &rarr;</a></td></tr></tbody>
+      </table>
+    </div>
+  </section>
+  <h2 class="section-title">
+    <span>Automaattiset estolistat &amp; Auto-Blocker</span>
+    <span class="tag-pill good">5 SÄÄNTÖÄ AKTIIVISENA</span>
+  </h2>
+  <section class="panel-box" id="autoblocker-home">
+    <p style="margin:0 0 12px;color:var(--muted);font-size:13px">Deterministinen automaattiestomoottori arvioi jokaisen skannauksen ja julkaisee 5 suoraan sähköposti- ja DNS-järjestelmiin liitettävää estolistasyötettä.</p>
+    <div class="tbl-wrap">
+      <table class="tbl">
+        <thead><tr><th>Auto-Blocker-sääntö</th><th>Tila</th><th>Osumat</th></tr></thead>
+        <tbody><tr><td><strong>Varmistetun brändijäljitelmän automaattiesto</strong><div style="font-size:12px;color:var(--muted)">Estää automaattisesti jokaisen CONFIRMED_IMPERSONATION-luokitellun huijausverkkotunnuksen (brändijäljittely, kirjautumissivu, BEC-etuliite tai IDN-homoglyfi).</div></td><td><span class="tag-pill good">ACTIVE</span></td><td style="font-weight:700">0</td></tr><tr><td><strong>Aktiivisen BEC-sähköposti- / kalasteludomainin automaattiesto</strong><div style="font-size:12px;color:var(--muted)">Estää automaattisesti jokaisen SUSPICIOUS_WATCH-domainin, jolla on aktiivinen MX + SPF -sähköpostikyvykkyys tai salasanakalastelulomake.</div></td><td><span class="tag-pill good">ACTIVE</span></td><td style="font-weight:700">0</td></tr><tr><td><strong>Haitallisen toimittajajäljitelmän automaattiesto</strong><div style="font-size:12px;color:var(--muted)">Estää valvottujen kriittisten toimittajien epäilyttävät ja haitalliset jäljitelmäverkkotunnukset (pois lukien toimittajan omat tai sallitut domainit).</div></td><td><span class="tag-pill good">ACTIVE</span></td><td style="font-weight:700">6</td></tr><tr><td><strong>Tuoreiden jäljitelmädomainien (&lt;30 pv) automaattikaranteeni</strong><div style="font-size:12px;color:var(--muted)">Asettaa alle 30 päivää sitten rekisteröidyt vahvistamattomat jäljitelmädomainit automaattisesti karanteeniin.</div></td><td><span class="tag-pill good">ACTIVE</span></td><td style="font-weight:700">0</td></tr><tr><td><strong>Todentamattoman väärennetyn sähköpostin esto (DMARC/SPF)</strong><div style="font-size:12px;color:var(--muted)">Estää tai asettaa karanteeniin todentamattomat viestit, jotka yrittävät esiintyä organisaation verkkotunnuksen tai johdon nimissä.</div></td><td><span class="tag-pill good">ACTIVE</span></td><td style="font-weight:700">1</td></tr></tbody>
+      </table>
+    </div>
+    <h3 style="margin:18px 0 6px;font-size:15px">Automaattisesti estetyt verkkotunnukset (6 kpl)</h3>
+    <div style="padding:10px 14px;border-radius:10px;background:rgba(34,197,94,0.12);border:1px solid rgba(34,197,94,0.35);color:var(--good);font-size:13px;font-weight:700;margin:10px 0 14px">&#10003; 0 varmistettua CARIO Intelligence Oy:hyn kohdistuvaa huijausdomainia aktiivisena juuri nyt — 24/7-valvonta ja automaattiesto päällä.</div>
+    <div class="tbl-wrap">
+      <table class="tbl">
+        <thead><tr><th>Estetty domain</th><th>Vakavuus</th><th>Kategoria</th><th>Peruste</th></tr></thead>
+        <tbody><tr><td><code><strong>resen.com</strong></code></td><td><span class="tag-pill crit">CRITICAL</span></td><td>Toimittajajäljitelmä</td><td style="font-size:12px">Suspicious active lookalike of monitored vendor Resend (resend.com)</td></tr><tr><td><code><strong>vercel.eu</strong></code></td><td><span class="tag-pill crit">CRITICAL</span></td><td>Toimittajajäljitelmä</td><td style="font-size:12px">Suspicious active lookalike of monitored vendor Vercel (vercel.com)</td></tr><tr><td><code><strong>vercel.net</strong></code></td><td><span class="tag-pill crit">CRITICAL</span></td><td>Toimittajajäljitelmä</td><td style="font-size:12px">Suspicious active lookalike of monitored vendor Vercel (vercel.com)</td></tr><tr><td><code><strong>billing-google.com</strong></code></td><td><span class="tag-pill high">HIGH</span></td><td>Toimittajajäljitelmä</td><td style="font-size:12px">Suspicious active lookalike of monitored vendor Google Workspace (google.com)</td></tr><tr><td><code><strong>resend.net</strong></code></td><td><span class="tag-pill high">HIGH</span></td><td>Toimittajajäljitelmä</td><td style="font-size:12px">Suspicious active lookalike of monitored vendor Resend (resend.com)</td></tr><tr><td><code><strong>strip.com</strong></code></td><td><span class="tag-pill high">HIGH</span></td><td>Toimittajajäljitelmä</td><td style="font-size:12px">Suspicious active lookalike of monitored vendor Stripe (stripe.com)</td></tr></tbody>
+      </table>
+    </div>
+    <h3 style="margin:18px 0 4px;font-size:15px">Suoraan tilattavat live-estolistasyötteet (Auto-Updating Feeds)</h3>
+    <div class="feed-grid">
+      <a class="feed-card" href="feeds/blocked_domains.txt" target="_blank" rel="noopener"><strong>blocked_domains.txt</strong><span>Pi-hole, NextDNS, DNS-palomuurit ja postisuodattimet</span></a>
+      <a class="feed-card" href="feeds/blocked_domains.json" target="_blank" rel="noopener"><strong>blocked_domains.json</strong><span>Rakenteinen JSON + säännöt + SHA-256-tarkistussumma</span></a>
+      <a class="feed-card" href="feeds/google_workspace_blocklist.csv" target="_blank" rel="noopener"><strong>google_workspace_blocklist.csv</strong><span>Google Workspace Admin -estolista (.csv)</span></a>
+      <a class="feed-card" href="feeds/m365_transport_rule.ps1" target="_blank" rel="noopener"><strong>m365_transport_rule.ps1</strong><span>Microsoft 365 Exchange Online PowerShell -skripti</span></a>
+      <a class="feed-card" href="feeds/cloudflare_gateway_list.csv" target="_blank" rel="noopener"><strong>cloudflare_gateway_list.csv</strong><span>Cloudflare Zero Trust Gateway DNS -estolista</span></a>
+    </div>
   </section>
   <h2 class="section-title">
     <span>Nopea parannus: sähköpostisuojaus (cariointel.com)</span>
@@ -376,6 +464,19 @@ body {
         });
       }
     });
+  }
+  if (location.protocol === "http:" || location.protocol === "https:") {
+    fetch("feeds/threat_watch_live.json", { cache: "no-store" })
+      .then(function(r) { return r.ok ? r.json() : null; })
+      .then(function(d) {
+        if (!d) return;
+        var elL = document.getElementById("tw-home-last");
+        var elN = document.getElementById("tw-home-next");
+        var elS = document.getElementById("tw-home-scans");
+        if (elL && d.last_scan) elL.textContent = d.last_scan;
+        if (elN && d.next_scan) elN.textContent = d.next_scan;
+        if (elS && d.total_scans) elS.textContent = String(d.total_scans);
+      }).catch(function() {});
   }
 })();
 </script>

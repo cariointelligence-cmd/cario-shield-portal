@@ -20,8 +20,11 @@ jobs:
         uses: actions/checkout@v4
       - name: Assemble static site and decode PDF deliverables
         run: |
-          mkdir -p _site/docs
+          mkdir -p _site/docs _site/feeds
           cp index.html board.html ops.html operator.html .nojekyll _site/
+          if [ -d feeds ]; then
+            cp -r feeds/* _site/feeds/
+          fi
           if [ -d docs_b64 ]; then
             for f in docs_b64/*.pdf.b64; do
               [ -f "$f" ] || continue
