@@ -1,0 +1,160 @@
+CARIO SHIELD CARIO Intelligence Oy · Advanced / Agent Defense -paketti
+Luottamuksellinen – vain yrityksen CARIO Intelligence Oy sisäiseen käyttöön · CARIO Intelligence Oy 1
+Esimerkkihälytykset ja toimintaohjeet
+Asiakas CARIO Intelligence Oy
+Ensisijainen
+verkkotunnus /
+tunnukset
+cariointel.com
+Toimiala B2B SaaS, AI & Cyber Defense
+Maa Suomi
+Kieli suomi
+Avainhenkilöt Aki Tähti (Toimitusjohtaja ja perustaja (CEO / Founder)); Taloushallinto (rooli
+nimeämättä) (Talousjohto / CFO (avoin rooli)); Ostoreskontra ja maksuliikenne
+(rooli nimeämättä) (Ostoreskontra / AP-hyväksyjä (avoin rooli))
+Päivämäärä 2026-12-28
+Tämä paketti näyttää, miltä CARIO Shield -valvonnan hälytykset näyttävät ja miten yrityksen
+CARIO Intelligence Oy tulisi niihin reagoida. Jokainen alla oleva hälytys on [EXAMPLE ALERT]
+(esimerkkihälytys): asiakastietojen perusteella laadittu havainnollistus, ei reaaliaikainen
+valvontatulos. Todelliset hälytykset tuottaa valvontapalvelu, ja ne sisältävät havaitun näytön
+aikaleimoineen.
+Avainhenkilöt: Aki Tähti (Toimitusjohtaja ja perustaja (CEO / Founder)); Taloushallinto (rooli
+nimeämättä) (Talousjohto / CFO (avoin rooli)); Ostoreskontra ja maksuliikenne (rooli nimeämättä)
+(Ostoreskontra / AP-hyväksyjä (avoin rooli))
+Jokaisella todellisella hälytyksellä on sama rakenne: vakavuus, näyttö, suositeltu toimenpide
+ja viittaus toimintaohjeeseen.
+1. Hälytys samankaltaisesta verkkotunnuksesta / tekeytymisestä
+[EXAMPLE ALERT] Hälytys samankaltaisesta verkkotunnuksesta / tekeytymisestä
+Kenttä Sisältö
+Hälytyksen tunnus EXAMPLE-01
+Hälytystyyppi MX_NEWLY_ADDED
+Vakavuus CRITICAL [EXAMPLE ALERT]
+Kohde Samankaltainen verkkotunnus cario-intel.com (muistuttaa tunnusta cariointel.com)
+Näyttö Vain esimerkki: samankaltainen verkkotunnus on rekisteröity, ja sille on äskettäin
+julkaistu MX-tietueet, joten se voi vastaanottaa sähköpostia. Todellisessa
+hälytyksessä olisi liitteenä rekisteröinti-, DNS- ja varmennejulkisuuslokien tiedot.
+Suositeltu toimenpide Varoita taloushallintoa/ostoreskontraa ja johtoa; estä verkkotunnus
+sähköpostiyhdyskäytävässä; säilytä näyttö.
+Toimintaohje playbooks/lookalike_impersonation_response.md#mx_newly_added
+Toimintaohje
+1 Alustava arvio (samana päivänä, IT): avaa hälytyksen näyttö ja tarkista rekisteröinti, MX,
+verkkosivusto ja TLS. Tarkista omistajaa koskeva vihje: monet samankaltaiset tunnukset
+kuuluvat itse brändille tai liittymättömälle lailliselle yritykselle.
+2 Omistajan määritys: oma / kumppanin / liittymätön / epäilyttävä. Kirjaa päätös
+seurantalistalle.
+3 Rajaaminen: jos tunnus on epäilyttävä ja voi vastaanottaa postia tai ylläpitää sivustoa, estä
+se sähköpostiyhdyskäytävässä ja verkkosuodattimessa.
+
+-- 1 of 4 --
+
+CARIO SHIELD CARIO Intelligence Oy · Advanced / Agent Defense -paketti
+Luottamuksellinen – vain yrityksen CARIO Intelligence Oy sisäiseen käyttöön · CARIO Intelligence Oy 2
+4 Varoitus: kerro henkilöille Ostoreskontra ja maksuliikenne (rooli nimeämättä) (Ostoreskontra /
+AP-hyväksyjä (avoin rooli)), Taloushallinto (rooli nimeämättä) ja Aki Tähti, ettei
+verkkotunnuksen viesteihin vastata, sille ei makseta eikä sen linkkejä avata.
+5 Haku: tarkista sähköpostilokeista viimeisten 90 päivän viestit, jotka on lähetetty tästä
+verkkotunnuksesta tai siihen.
+6 Eskalointi: jos viestejä on vastaanotettu tai joku on reagoinut niihin, toimi häiriötilanteiden
+toimintaohjeen (04) mukaisesti.
+7 Jatkotoimet: harkitse ilmoitusta rekisteröijälle tai ylläpitäjälle sekä suojaavaa rekisteröintiä;
+jatka valvontaa.
+2. Hälytys julkisesta vuodosta / johdon kirjautumistietojen
+paljastumisesta
+[EXAMPLE ALERT] Hälytys julkisesta vuodosta / johdon kirjautumistietojen
+paljastumisesta
+Kenttä Sisältö
+Hälytyksen tunnus EXAMPLE-02
+Hälytystyyppi CREDENTIAL_EXPOSURE
+Vakavuus HIGH [EXAMPLE ALERT]
+Kohde Verkkotunnuksen cariointel.com osoitteen kirjautumistietoja julkisessa vuodossa tai
+paste-lähteessä
+Näyttö Vain esimerkki: julkinen vuotoluettelo sisältää osoitteen, kuten
+aki.tahti@cariointel.com. Todellinen hälytys kertoo lähteen, vuodon päivämäärän ja
+sen, paljastuiko salasanoja tai niiden tiivisteitä, toistamatta itse salaisuutta.
+Suositeltu toimenpide Vaihda salasana, mitätöi aktiiviset istunnot, tarkista MFA ja postilaatikon säännöt.
+Toimintaohje 09_ALERT_PLAYBOOKS_PACK – kohta 2
+Toimintaohje
+1 Varmistus (IT): varmista lähde, koskeeko vuoto salasanaa ja onko salasana voitu käyttää
+uudelleen muissa palveluissa.
+2 Vaihto: pakota kyseisen tilin salasanan vaihto ja mitätöi istunnot ja tunnisteet.
+3 MFA: varmista, että monivaiheinen tunnistautuminen on käytössä, ja tarkista, onko uusia
+MFA-laitteita rekisteröity.
+4 Postilaatikon tarkistus: tarkista edelleenlähetyssäännöt, saapuneiden säännöt, delegaatit ja
+viimeaikaiset kirjautumiset epätavallisista sijainneista.
+5 Vaikutus taloushallintoon: jos tili kuuluu henkilölle Aki Tähti, Taloushallinto (rooli
+nimeämättä) tai Ostoreskontra ja maksuliikenne (rooli nimeämättä), varoita taloushallintoa,
+että tililtä tulevat sähköpostit voivat olla väärennettyjä, kunnes tarkistus on valmis.
+6 Tiedotus: kerro asianomaiselle henkilölle ja henkilölle Taloushallinto (rooli nimeämättä); kirjaa
+tehdyt toimenpiteet.
+7 Jatkotoimet: muistuta, ettei salasanoja käytetä uudelleen; käy vuotovalvonnan tulokset läpi
+kuukausittain.
+3. Hälytys toimittajariskistä / väärentämisestä /
+tilimuutossignaalista
+[EXAMPLE ALERT] Hälytys toimittajariskistä / väärentämisestä / tilimuutossignaalista
+
+-- 2 of 4 --
+
+CARIO SHIELD CARIO Intelligence Oy · Advanced / Agent Defense -paketti
+Luottamuksellinen – vain yrityksen CARIO Intelligence Oy sisäiseen käyttöön · CARIO Intelligence Oy 3
+Kenttä Sisältö
+Hälytyksen tunnus EXAMPLE-03
+Hälytystyyppi VENDOR_BANK_CHANGE_SIGNAL
+Vakavuus HIGH [EXAMPLE ALERT]
+Kohde Pankkitietojen muutos tai väärentämissignaali, joka koskee toimittajaa ”Google
+Workspace”
+Näyttö Vain esimerkki: viesti, joka väittää olevansa toimittajalta ”Google Workspace”,
+pyytää maksamaan uudelle tilille, tai lähettäjän verkkotunnus, kuten
+google-group.com, muistuttaa toimittajan tunnusta. Todellinen hälytys sisältää
+havaitut viestiotsikot tai verkkotunnusta koskevan näytön.
+Suositeltu toimenpide Älä muuta toimittajan pankkitietoja; jäädytä maksut; varmista takaisinsoitolla
+ennalta rekisteröityyn numeroon.
+Toimintaohje 09_ALERT_PLAYBOOKS_PACK – kohta 3
+Toimintaohje
+1 Jäädytys: keskeytä maksut toimittajalle ja aloita 24 tunnin odotusaika (politiikka 07).
+2 Älä vastaa viestiin äläkä käytä siinä annettuja yhteystietoja.
+3 Takaisinsoitto: Ostoreskontra ja maksuliikenne (rooli nimeämättä) soittaa toimittajalle
+ennalta rekisteröityyn numeroon ja varmistaa, onko muutos aito.
+4 Verkkotunnuksen tarkistus: vertaa lähettäjän verkkotunnusta toimittajan tunnettuun
+tunnukseen; etsi samankaltaisia merkkejä.
+5 Päätös: jos muutos vahvistetaan aidoksi, päivitä perustiedot kahden henkilön valvonnassa; jos
+sitä ei vahvisteta, hylkää se ja kirjaa epäiltynä huijauksena.
+6 Eskalointi: ilmoita henkilölle Taloushallinto (rooli nimeämättä); jos maksu on jo tehty, ota heti
+yhteyttä pankkiin (häiriöohje 04).
+7 Muiden varoittaminen: kerro kollegoille, jotka maksavat samalle toimittajalle.
+4. Epäilty aktiivinen AI BEC- tai deepfake-äänihyökkäys
+[EXAMPLE ALERT] Epäilty aktiivinen AI BEC- tai deepfake-äänihyökkäys
+Kenttä Sisältö
+Hälytyksen tunnus EXAMPLE-04
+Hälytystyyppi ACTIVE_BEC_SUSPECTED
+Vakavuus CRITICAL [EXAMPLE ALERT]
+Kohde Kiireellinen maksupyyntö, joka näyttää tulevan henkilöltä Aki Tähti (Toimitusjohtaja
+ja perustaja (CEO / Founder)) henkilölle Taloushallinto (rooli nimeämättä)
+(Talousjohto / CFO (avoin rooli))
+Näyttö Vain esimerkki: kiireellinen, luottamuksellinen pyyntö siirtää varoja sähköpostitse
+tai puheluna tutulta kuulostavalla äänellä, jossa pyydetään ohittamaan normaali
+hyväksyntä. Todellisen tapauksen ilmoittaa henkilöstö.
+Suositeltu toimenpide Pysäytä maksu; varmista tunnetusta sisäisestä numerosta; eskaloi henkilöille
+Taloushallinto (rooli nimeämättä) ja Aki Tähti.
+Toimintaohje 09_ALERT_PLAYBOOKS_PACK – kohta 4
+Toimintaohje
+1 Pysäytys: älä tee maksua äläkä anna lisätietoja.
+2 Varmistus: lopeta puhelu tai poistu ketjusta; ota yhteyttä henkilöön tunnetusta sisäisestä
+numerosta tai henkilökohtaisesti. Käytä sovittua tarkistuskysymystä.
+
+-- 3 of 4 --
+
+CARIO SHIELD CARIO Intelligence Oy · Advanced / Agent Defense -paketti
+Luottamuksellinen – vain yrityksen CARIO Intelligence Oy sisäiseen käyttöön · CARIO Intelligence Oy 4
+3 Muista: johdolla ei ole ohitusoikeutta (politiikka 06); kiire ja salailu ovat varoitusmerkkejä.
+4 Eskalointi: ilmoita henkilöille Taloushallinto (rooli nimeämättä) ja Aki Tähti; ota IT mukaan
+tarkistamaan postilaatikot ja kirjautumislokit.
+5 Jos rahaa on lähetetty: soita heti pankkiin siirron peruuttamiseksi, säilytä todisteet ja toimi
+häiriötilanteiden toimintaohjeen (04) mukaisesti; tee ilmoitus poliisille.
+6 Kirjaus: kirjaa aika, kanava, soittajan numero, pyyntö ja lopputulos.
+7 Oppiminen: käy tapaus läpi taloushallinnon tiimin kanssa ja sisällytä se seuraavan
+simulaation arviointiin.
+Muistutus: esimerkkihälytykset ovat havainnollistuksia. Niitä ei pidä koskaan pitää yritystä CARIO
+Intelligence Oy tai sen toimittajia koskevina havaintoina.
+
+-- 4 of 4 --
+

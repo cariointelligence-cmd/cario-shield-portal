@@ -1,0 +1,204 @@
+CARIO SHIELD CARIO Intelligence Oy · Advanced / Agent Defense -paketti
+Luottamuksellinen – vain yrityksen CARIO Intelligence Oy sisäiseen käyttöön · CARIO Intelligence Oy 1
+Priorisoitu eskalointipolku ja
+neljännesvuosittainen prosessikatselmus –
+CARIO Intelligence Oy
+Asiakas CARIO Intelligence Oy
+Ensisijainen
+verkkotunnus /
+tunnukset
+cariointel.com
+Toimiala B2B SaaS, AI & Cyber Defense
+Maa Suomi
+Kieli suomi
+Avainhenkilöt Aki Tähti (Toimitusjohtaja ja perustaja (CEO / Founder)); Taloushallinto (rooli
+nimeämättä) (Talousjohto / CFO (avoin rooli)); Ostoreskontra ja maksuliikenne
+(rooli nimeämättä) (Ostoreskontra / AP-hyväksyjä (avoin rooli))
+Päivämäärä 2026-12-28
+1. Priorisoitu eskalointipolku (15 minuutin SLA)
+Tavoitteena on, että yritystä CARIO Intelligence Oy koskeva epäilty maksupetos tai
+esiintyminen toisen nimissä otetaan vastaan ja eskaloidaan 15 minuutin kuluessa
+taloushallinnon työaikana. Tavoite on johdon vahvistettava prosessisitoumus. Se ei ole mitattu
+tulos.
+Taso Kuka Nimetty henkilö Milloin eskaloidaan SLA Toimenpide
+1 Ostore
+skontr
+a /
+talous
+Ostoreskontra ja
+maksuliikenne (rooli
+nimeämättä)
+(Ostoreskontra /
+AP-hyväksyjä (avoin
+rooli))
+Mikä tahansa maksun
+muutos, kiireellinen
+siirtopyyntö tai
+valvontahälytys
+Vastaanotto 15
+minuutin kuluessa
+Jäädytä maksu. Älä
+vastaa samaa
+kanavaa pitkin. Aloita
+takaisinsoittoloki.
+1 Hankin
+ta
+[hankintavastaavan
+nimi] (hankinta)
+Toimittajan
+perustietojen tai
+pankkitietojen
+muutos
+Vastaanotto 15
+minuutin kuluessa
+Pidätä
+toimittajamuutos ja
+ilmoita tason 1
+taloudelle.
+2 Talousj
+ohtaja
+Taloushallinto (rooli
+nimeämättä)
+(Talousjohto / CFO
+(avoin rooli))
+Taso 1 ei pysty
+varmistamaan,
+summa ylittää 10 000
+EUR tai kyse on
+johdon nimissä
+esiintymisestä
+15 minuutin
+kuluessa tason 1
+eskaloinnista
+Jäädytys- tai
+vapautuspäätös vasta
+toisen kanavan
+varmistuksen jälkeen.
+2 Toimit
+usjohta
+ja
+Aki Tähti
+(Toimitusjohtaja ja
+perustaja (CEO /
+Founder))
+Pyyntö väittää
+tulevansa
+toimitusjohtajalta tai
+talousjohtajalta, tai
+tason 2 talous ei ole
+tavoitettavissa
+15 minuutin
+kuluessa
+Vahvista tai kiistä
+pyyntö tunnettua
+kanavaa pitkin.
+
+-- 1 of 3 --
+
+CARIO SHIELD CARIO Intelligence Oy · Advanced / Agent Defense -paketti
+Luottamuksellinen – vain yrityksen CARIO Intelligence Oy sisäiseen käyttöön · CARIO Intelligence Oy 2
+Taso Kuka Nimetty henkilö Milloin eskaloidaan SLA Toimenpide
+3 Pankin
+petost
+orjunta
+pankkinne
+yritysasiakaspalvelu
+(käytä tiliotteessa tai
+pankkikortissa olevaa
+numeroa, älä koskaan
+sähköpostissa
+annettua numeroa)
+Maksu on jo lähtenyt
+tai pankkitiedot on
+muutettu ja varat
+voivat siirtyä
+Heti sisäisen
+rajaamispäätöksen
+jälkeen
+Pyydä pankkia
+palauttamaan tai
+jäädyttämään maksu.
+3 IT Johdon nimeämä:
+____________________
+Epäilty postilaatikon
+kaappaus,
+samankaltainen
+verkkotunnus tai
+väärennetty posti
+15 minuutin
+kuluessa
+Säilytä otsakkeet,
+nollaa
+käyttöoikeudet,
+tarkista
+SPF/DKIM/DMARC.
+3 CARIO
+Shield
+Palvelusopimuksessa
+nimetty CARIO Shield
+-yhteys
+Valvontahälytys
+tarvitsee
+analyysitukea
+15 minuutin
+kuluessa asiakkaan
+pyynnöstä
+Tuki näytön
+läpikäyntiin. CARIO
+Shield ei siirrä varoja.
+3 Kansall
+inen
+CSIRT /
+poliisi
+NCSC-FI (Kyberturvalli
+suuskeskus,
+Traficom)
+Merkittävä häiriö tai
+varat on jo menetetty
+Lain edellyttämällä
+tavalla; sisäinen
+tieto 15 minuutin
+kuluessa
+Käytä asiakirjan 10
+tyhjiä
+ilmoitusluonnoksia.
+Toisen kanavan varmistus käyttää puhelinnumeroa, joka yrityksellä CARIO Intelligence Oy on jo
+hallussa, ei koskaan epäilyttävässä viestissä annettua numeroa.
+Polun avainhenkilöt
+Aki Tähti (Toimitusjohtaja ja perustaja (CEO / Founder)); Taloushallinto (rooli nimeämättä)
+(Talousjohto / CFO (avoin rooli)); Ostoreskontra ja maksuliikenne (rooli nimeämättä)
+(Ostoreskontra / AP-hyväksyjä (avoin rooli))
+Käyttöönotossa ilmoitetut pankki- ja toimittajayhteydet
+Yhteyshenkilö Organisaatio Puhelin Lähde
+Google Workspace Google Workspace ____________ —
+Vercel Vercel ____________ —
+Stripe Stripe ____________ —
+Resend Resend ____________ —
+2. Neljännesvuosittainen talouden ja maksukontrollien
+prosessikatselmus
+[TYHJÄ POHJA — TÄYTETÄÄN KATSELMUKSESSA, EI KÄYTTÖÖNOTOSSA]
+Neljännes: __________ Tarkistaja: __________ Yritys: CARIO Intelligence Oy Verkkotunnus:
+cariointel.com
+Kaksoisvalvonta: otos yli 2 500 EUR maksuista osoittaa kaksi riippumatonta hyväksyntää.
+Takaisinsoittoloki: maksujen muutokset ja kiireelliset siirtopyynnöt on varmistettu tunnetusta
+numerosta.
+Toimittajien perustiedot: pankkitiedot on pistokokein verrattu aiemmin varmennettuun tietoon.
+DMARC / SPF / DKIM: nykyinen DNS on verrattu käyttöönoton lähtötasoon ja muutokset on
+kirjattu.
+Koulutus: talous, ostoreskontra ja hankinta ovat suorittaneet koulutusmoduulit.
+Simulaatio: neljännesvuosittainen harjoitus on pidetty, ja tyhjä arviointipohja on täytetty vasta
+sen jälkeen.
+
+-- 2 of 3 --
+
+CARIO SHIELD CARIO Intelligence Oy · Advanced / Agent Defense -paketti
+Luottamuksellinen – vain yrityksen CARIO Intelligence Oy sisäiseen käyttöön · CARIO Intelligence Oy 3
+Eskalointi: otos hälytyksistä osoittaa vastaanoton 15 minuutin tavoitteessa, tai poikkeus on
+kirjattu.
+Valvonta: hälytysten vastuuhenkilöt on nimetty, ja webhook-osoitteet ovat vain
+ympäristömuuttujissa.
+Havainto (tyhjä katselmukseen asti) Vastuuhenkilö Määräpäivä Suljettu
+Hyväksyntä: Taloushallinto (rooli nimeämättä) ____________________ Aki Tähti ____________________
+
+-- 3 of 3 --
+

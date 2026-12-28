@@ -1,0 +1,278 @@
+CARIO SHIELD CARIO Intelligence Oy · Advanced / Agent Defense -paketti
+Luottamuksellinen – vain yrityksen CARIO Intelligence Oy sisäiseen käyttöön · CARIO Intelligence Oy 1
+Auditointi- ja NIS2-valmis raportointipaketti
+– CARIO Intelligence Oy
+Asiakas CARIO Intelligence Oy
+Ensisijainen
+verkkotunnus /
+tunnukset
+cariointel.com
+Toimiala B2B SaaS, AI & Cyber Defense
+Maa Suomi
+Kieli suomi
+Avainhenkilöt Aki Tähti (Toimitusjohtaja ja perustaja (CEO / Founder)); Taloushallinto (rooli
+nimeämättä) (Talousjohto / CFO (avoin rooli)); Ostoreskontra ja maksuliikenne
+(rooli nimeämättä) (Ostoreskontra / AP-hyväksyjä (avoin rooli))
+Päivämäärä 2026-12-28
+[TYHJÄ POHJA — EI VALMIS AUDITOINTI EIKÄ AUDITOINTILAUSUNTO]
+Tämä paketti auttaa yritystä CARIO Intelligence Oy (cariointel.com) valmistelemaan näyttöä ja
+häiriöilmoitusluonnoksia NIS2-direktiiviä (EU) 2022/2555 varten. Kyseessä on työpohja. Se ei ole
+auditointi, ei sertifiointi eikä toteamus siitä, että CARIO Intelligence Oy kuuluu soveltamisalaan
+tai on vaatimusten mukainen. CARIO Shield ei ole arvioinut yhtään tämän asiakirjan
+valvontatulosta käyttöönoton yhteydessä.
+1. Tarkoitus ja rajaukset
+• Kartoittaa yrityksen CARIO Intelligence Oy käyttämät CARIO Shield -kontrollit NIS2-direktiivin
+21 artiklan 2 kohtaan.
+• Antaa ilmoitusluonnokset: ennakkovaroitus 24 tunnin kuluessa, häiriöilmoitus 72 tunnin
+kuluessa ja loppuraportti kuukauden kuluessa.
+• Antaa tyhjä auditointinäyttöjen rekisteri ja tyhjä neljännesvuosittainen hyväksyntä henkilöille
+Aki Tähti ja Taloushallinto (rooli nimeämättä).
+NIS2 koskee keskeisiä ja tärkeitä toimijoita EU:n jäsenvaltioissa kansallisen täytäntöönpanolain
+mukaisesti. Koko- tai toimialarajan alle jäävä yritys voi silti käyttää pakettia hyvänä käytäntönä.
+Soveltamisalan vahvistaa johto tai oikeudellinen neuvonantaja, ei tämä pohja.
+2. CARIO Shield -kontrollien kartoitus NIS2 21 artiklan 2 kohtaan
+NIS2
+21 art.
+2
+kohta
+Aihe CARIO Shield -kontrolli Kerättävä näyttö (tyhjä
+tarkistukseen asti)
+Tila
+(a) Riskianalyysi ja
+tietojärjestelmien
+turvallisuuspolitiikat
+Maksupetosten skenaariot
+koulutuksessa,
+kaksoishyväksynnän
+toimintaohje ja talouspolitiikat
+Hyväksytyt politiikkaversiot,
+riskimuistiinpanot, jotka
+Taloushallinto (rooli
+nimeämättä) on
+allekirjoittanut
+Ei arvi
+oitu
+(b) Häiriöiden käsittely Yhden sivun häiriökortti
+taloudelle/ostoreskontralle,
+hälytysten toimintaohjeet,
+eskalointipolku (11)
+Häiriöloki, eskaloinnin
+aikaleimat, takaisinsoittojen
+kirjaukset
+Ei arvi
+oitu
+
+-- 1 of 4 --
+
+CARIO SHIELD CARIO Intelligence Oy · Advanced / Agent Defense -paketti
+Luottamuksellinen – vain yrityksen CARIO Intelligence Oy sisäiseen käyttöön · CARIO Intelligence Oy 2
+NIS2
+21 art.
+2
+kohta
+Aihe CARIO Shield -kontrolli Kerättävä näyttö (tyhjä
+tarkistukseen asti)
+Tila
+(c) Toiminnan jatkuvuus ja
+kriisinhallinta
+Maksun jäädytys ja varmistus
+toisella kanavalla, kun
+maksuohje on epäilyttävä
+Jäädytyspäätösten kirjaus;
+jatkuvuuden vastuuhenkilö
+Ei arvi
+oitu
+(d) Toimitusketjun
+turvallisuus
+Toimittajien
+käyttöönottopolitiikka,
+perustietojen tarkistukset,
+toimittajamuutosten valvonta
+Toimittajien perustietojen
+pistokokeet, muutosloki
+Ei arvi
+oitu
+(e) Hankinnan, kehittämisen
+ja ylläpidon turvallisuus
+Verkkotunnuksen ja
+sähköpostin tunnistautumisen
+lähtötaso (SPF, DKIM, DMARC)
+DNS-lähtötaso tässä
+käyttöönottopaketissa;
+myöhemmät
+muutostarkistukset
+Ei arvi
+oitu
+(f) Vaikuttavuuden arviointi Neljännesvuosittainen
+prosessikatselmus (11) ja
+neljännesvuosittainen
+simulaatio
+Täytetty katselmuslista ja
+simulaation arviointipohja
+Ei arvi
+oitu
+(g) Perustason kyberhygienia
+ja koulutus
+Koulutuspaketti, jossa
+käytetään yrityksen CARIO
+Intelligence Oy nimiä ja
+skenaarioita
+Osallistujalista, suorituspäivät Ei arvi
+oitu
+(h) Kryptografia ja salaus DMARC/SPF/DKIM-ohje; ei
+väitetä, että salausta olisi
+testattu
+Sähköpostin
+tunnistautumistietueet
+Ei arvi
+oitu
+(i) Henkilöstöturvallisuus,
+pääsynhallinta ja
+omaisuudenhallinta
+Kaksoisvalvonta ja nimetyt
+hyväksyjät (Aki Tähti,
+Taloushallinto (rooli
+nimeämättä), Ostoreskontra ja
+maksuliikenne (rooli
+nimeämättä))
+Maksujärjestelmien
+käyttöoikeuslista;
+hyväksyjärekisteri
+Ei arvi
+oitu
+(j) Monivaiheinen
+tunnistautuminen ja
+suojattu viestintä
+Varmistus toisella kanavalla
+tunnettuun numeroon;
+haastekortti äänipyyntöihin
+Takaisinsoittoloki; IT:n
+kirjaama MFA-tila
+Ei arvi
+oitu
+Sähköpostin tunnistautuminen tukee 21 artiklan toimenpiteitä. Se ei yksin osoita
+NIS2-vaatimustenmukaisuutta.
+3. Häiriöilmoitusten määräajat (NIS2 23 artikla)
+Määräaika alkaa, kun toimija saa tiedon merkittävästä häiriöstä.
+Vaihe Määräaika Mitä luonnoksen tulee sisältää
+Ennakkova
+roitus
+24 tunnin kuluessa Epäilläänkö lainvastaista tai haitallista toimintaa;
+epäilläänkö rajat ylittäviä vaikutuksia
+Häiriöilmoi
+tus
+72 tunnin kuluessa Kuvaus, vakavuus ja vaikutus, mahdolliset
+tunkeutumisen indikaattorit, toteutetut toimet
+Väliraportti CSIRT-toimijan tai toimivaltaisen
+viranomaisen pyynnöstä
+Tilanteen päivitys
+Loppurapo
+rtti
+Kuukauden kuluessa häiriöilmoituksesta Yksityiskohtainen kuvaus, juurisyy, vaikutusten
+rajoittaminen, rajat ylittävät vaikutukset
+Merkittävän taloudellisen menetyksen aiheuttava toimitusjohtajahuijaus voi olla merkittävä
+häiriö. Sen, onko yksittäinen tapahtuma ilmoitettava, ratkaisee CARIO Intelligence Oy
+
+-- 2 of 4 --
+
+CARIO SHIELD CARIO Intelligence Oy · Advanced / Agent Defense -paketti
+Luottamuksellinen – vain yrityksen CARIO Intelligence Oy sisäiseen käyttöön · CARIO Intelligence Oy 3
+sovellettavan lain perusteella. Tämä pohja ei ratkaise kysymystä.
+4. Kansallinen CSIRT-ilmoitusyhteys
+Suomessa toimivan toimijan kansallinen CSIRT-yhteys näissä luonnoksissa on NCSC-FI, Liikenne-
+ja viestintävirasto Traficomin Kyberturvallisuuskeskus. Ajantasainen ilmoituskanava varmistetaan
+ennen todellista ilmoitusta. Alla olevat luonnokset ovat tyhjiä.
+5. Luonnos – ennakkovaroitus 24 tunnin kuluessa
+[TYHJÄ POHJA — EI VALMIS AUDITOINTI EIKÄ AUDITOINTILAUSUNTO]
+Kenttä Merkintä
+Toimija CARIO Intelligence Oy
+Verkkotunnus cariointel.com
+Maa Suomi
+Yhteyshenkilö Taloushallinto (rooli nimeämättä) (Talousjohto / CFO (avoin
+rooli))
+Aika, jolloin toimija sai tiedon ____________________
+Epäilty lainvastainen tai haitallinen
+toiminta
+Kyllä / Ei / Ei tiedossa
+Epäilty rajat ylittävä vaikutus Kyllä / Ei / Ei tiedossa
+Lyhyt kuvaus ____________________
+Ilmoitettu taholle NCSC-FI (Kyberturvallisuuskeskus, Traficom)
+Ilmoitusaika ____________________
+6. Luonnos – häiriöilmoitus 72 tunnin kuluessa
+[TYHJÄ POHJA — EI VALMIS AUDITOINTI EIKÄ AUDITOINTILAUSUNTO]
+Kenttä Merkintä
+Toimija CARIO Intelligence Oy
+Ennakkovaroituksen viite ____________________
+Häiriön kuvaus ____________________
+Vakavuus ja toiminnallinen vaikutus ____________________
+Taloudellinen vaikutus, jos tiedossa ____________________
+Tunkeutumisen indikaattorit ____________________
+Jo toteutetut toimet ____________________
+Maksu jäädytetty / pankkiin otettu yhteyttä Kyllä / Ei — ____________________
+Ilmoitusaika ____________________
+7. Luonnos – loppuraportti (yksi kuukausi)
+[TYHJÄ POHJA — EI VALMIS AUDITOINTI EIKÄ AUDITOINTILAUSUNTO]
+Kenttä Merkintä
+Toimija CARIO Intelligence Oy
+Yksityiskohtainen kuvaus ____________________
+
+-- 3 of 4 --
+
+CARIO SHIELD CARIO Intelligence Oy · Advanced / Agent Defense -paketti
+Luottamuksellinen – vain yrityksen CARIO Intelligence Oy sisäiseen käyttöön · CARIO Intelligence Oy 4
+Kenttä Merkintä
+Juurisyy ____________________
+Toteutetut rajoitustoimet ____________________
+Rajat ylittävä vaikutus ____________________
+Opit maksukontrolleille ____________________
+Toimitusaika ____________________
+8. Tyhjä auditointinäyttöjen rekisteri
+[TYHJÄ POHJA — EI VALMIS AUDITOINTI EIKÄ AUDITOINTILAUSUNTO]
+ID Kontrolli Näyt
+tö
+Sijai
+nti
+Vastuuhenkilö Tarki
+stettu
+Tulos
+E-01 Maksujen kaksoishyväksyntä Taloushallinto (rooli nimeämättä)
+E-02 Toisen kanavan varmistusloki Ostoreskontra ja maksuliikenne
+(rooli nimeämättä)
+E-03 Toimittajien perustietojen
+tarkistukset
+[hankintavastaavan nimi]
+E-04 SPF / DKIM / DMARC
+-lähtötaso
+IT
+E-05 Koulutuksen suorittaminen Aki Tähti
+E-06 Neljännesvuosittaisen
+simulaation kirjaus
+Taloushallinto (rooli nimeämättä)
+E-07 Häiriö- ja eskalointiloki Ostoreskontra ja maksuliikenne
+(rooli nimeämättä)
+E-08 Valvontahälytysten käsittely Taloushallinto (rooli nimeämättä)
+Tulos-sarake jätetään tyhjäksi, kunnes näyttö on todella tarkistettu. Hyväksyttyä tai hylättyä
+tulosta ei merkitä etukäteen.
+9. Tyhjä neljännesvuosittainen vaatimustenmukaisuuden
+hyväksyntä
+[TYHJÄ POHJA — EI VALMIS AUDITOINTI EIKÄ AUDITOINTILAUSUNTO]
+Rooli Nimi Neljän
+nes
+Päätö
+s
+Allekirjoit
+us
+Päivä
+määrä
+Toimitusjohtaja Aki Tähti
+Talousjohtaja Taloushallinto (rooli nimeämättä)
+Ostoreskontra /
+maksut
+Ostoreskontra ja maksuliikenne (rooli
+nimeämättä)
+Hankinta [hankintavastaavan nimi]
+Päätös jätetään tyhjäksi. Allekirjoitus vahvistaa vain sen, minkä tarkistaja on itse käynyt läpi. Se
+ei ole ulkoisen auditoijan lausunto.
+
+-- 4 of 4 --
+

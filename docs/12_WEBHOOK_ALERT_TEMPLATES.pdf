@@ -1,0 +1,66 @@
+CARIO SHIELD CARIO Intelligence Oy · Advanced / Agent Defense -paketti
+Luottamuksellinen – vain yrityksen CARIO Intelligence Oy sisäiseen käyttöön · CARIO Intelligence Oy 1
+Slack- ja Microsoft Teams
+-hälytyswebhookien käyttöönotto – CARIO
+Intelligence Oy
+Asiakas CARIO Intelligence Oy
+Ensisijainen
+verkkotunnus /
+tunnukset
+cariointel.com
+Toimiala B2B SaaS, AI & Cyber Defense
+Maa Suomi
+Kieli suomi
+Avainhenkilöt Aki Tähti (Toimitusjohtaja ja perustaja (CEO / Founder)); Taloushallinto (rooli
+nimeämättä) (Talousjohto / CFO (avoin rooli)); Ostoreskontra ja maksuliikenne
+(rooli nimeämättä) (Ostoreskontra / AP-hyväksyjä (avoin rooli))
+Päivämäärä 2026-12-28
+1. Tarkoitus
+Tämä ohje yhdistää CARIO Shieldin autonomisen valvonta-agentin hälytykset Slackiin tai
+Microsoft Teamsiin yritykselle CARIO Intelligence Oy (cariointel.com). Kansion webhooks/
+JSON-tiedostot ovat esimerkkisisältöjä. Ne eivät ole live-hälytyksiä eivätkä sisällä
+valvontatuloksia.
+[EXAMPLE ALERT] Tiedostot slack_alert_template.json ja teams_alert_template.json
+ovat vain esimerkkejä.
+2. Slack Incoming Webhook
+1 Luo tai valitse Slackissa kanava talous- ja turvallisuushälytyksille.
+2 Luo Slack-sovellus yritykselle CARIO Intelligence Oy, ota Incoming Webhooks käyttöön ja lisää
+webhook kyseiseen kanavaan.
+3 Tallenna webhook-osoite ympäristömuuttujaan CARIO_SLACK_WEBHOOK_URL. Älä liitä sitä
+asiakirjoihin, tiketteihin tai versionhallintaan.
+4 Kun agentti on käytettävissä, käynnistä se näin:
+python3 -m monitor.cli agent-run --config clients/cario_intelligence_oy.json --interval 21600 --sla
+ck-webhook "$CARIO_SLACK_WEBHOOK_URL"
+1 Tee testi vain esimerkkisisällöllä ja varmista, että kanavalla näkyy [EXAMPLE ALERT], ennen
+kuin kanavaa pidetään tuotantokäytössä.
+3. Microsoft Teams Workflows / webhook
+1 Avaa Microsoft Teamsissa talous- ja turvallisuushälytysten kanava.
+2 Luo työnkulku, joka vastaanottaa webhook-pyynnön ja julkaisee Adaptive Card -kortin
+kanavalle.
+3 Tallenna työnkulun osoite muuttujaan CARIO_TEAMS_WEBHOOK_URL. Älä koskaan tallenna
+osoitetta versionhallintaan.
+4 Käynnistä agentti:
+
+-- 1 of 2 --
+
+CARIO SHIELD CARIO Intelligence Oy · Advanced / Agent Defense -paketti
+Luottamuksellinen – vain yrityksen CARIO Intelligence Oy sisäiseen käyttöön · CARIO Intelligence Oy 2
+python3 -m monitor.cli agent-run --config clients/cario_intelligence_oy.json --interval 21600 --tea
+ms-webhook "$CARIO_TEAMS_WEBHOOK_URL"
+1 Lähetä testinä webhooks/teams_alert_template.json. Se on Adaptive Card, versio 1.4, ja
+siinä on merkintä [EXAMPLE ALERT].
+4. Turvakäytännöt
+• Säilytä webhook-osoitteet ympäristömuuttujissa tai salaisuuksien hallinnassa.
+• Älä koskaan tallenna webhook-osoitteita versionhallintaan äläkä asiakkaan aineistoihin.
+• Rajaa hälytyskanava asiakirjan 11 eskalointipolun henkilöihin.
+• Vaihda webhook, jos se paljastuu.
+• Käsittele jokainen pankkitietojen muutosta pyytävä viesti varmentamattomana, kunnes toisen
+kanavan tarkistus on tehty, myös silloin kun viesti tulee hälytyskanavalle.
+5. Esimerkkisisältöjen sisältö
+Molemmat esimerkkitiedostot nimeävät yrityksen CARIO Intelligence Oy ja verkkotunnuksen
+cariointel.com ja sisältävät merkinnän [EXAMPLE ALERT]. Vakavuus, näyttö ja suositeltu
+toimenpide ovat niissä havainnollistavia paikkamerkkejä, eivät skannauksen havaintoja.
+Käyttöönotto ei käynnistä agenttia eikä lähetä webhookia.
+
+-- 2 of 2 --
+
