@@ -1,10 +1,14 @@
 {
-  "schema_version": "2.0",
-  "generated_at": "2026-12-28T18:39:25Z",
+  "schema_version": "2.1",
+  "generated_at": "2026-12-28T20:29:43Z",
   "primary_domain": "cariointel.com",
   "tier": "advanced",
-  "sha256": "95bee449bb439dfe48e83e88f51748471c33709b8c9b70efc7e3bdf85ad762a0",
+  "sha256": "20befcdbdba3a8cdcad1b4c44a53ee8b4ca233dbbe91bdccf50118ed4deb1a2f",
+  "honest_status_note_fi": "Syötteet ja asennustiedostot on luotu ja validoitu valmiiksi, mutta liittimiä ei ole vielä kytketty suoraan asiakkaan sähköposti- tai palomuuriympäristöön.",
   "enabled_count": 9,
+  "ready_to_connect_count": 9,
+  "live_connected_count": 0,
+  "validated_feeds_count": 9,
   "total_connectors": 9,
   "connectors": [
     {
@@ -18,7 +22,23 @@
       "setup_time": "2 min",
       "one_line_cmd": "Admin Console -> Apps -> Google Workspace -> Gmail -> Spam, Phishing & Malware -> Blocked Senders -> Import CSV",
       "instructions_en": "Upload google_workspace_blocklist.csv in Google Admin Console to block all confirmed impersonation domains immediately.",
-      "instructions_fi": "Lataa google_workspace_blocklist.csv Google Admin Consoleen estääksesi varmistetut huijausverkkotunnukset välittömästi."
+      "instructions_fi": "Lataa google_workspace_blocklist.csv Google Admin Consoleen estääksesi varmistetut huijausverkkotunnukset välittömästi.",
+      "feed_ready": true,
+      "is_live_connected": false,
+      "connection_state": "ready_to_connect",
+      "connection_label_fi": "Valmis yhdistettäväksi (syöte luotu, ei vielä kytketty)",
+      "connection_label_en": "Ready to connect (feed generated, not yet linked)",
+      "validation": {
+        "valid": true,
+        "format": "csv",
+        "entries": 0,
+        "bytes": 66,
+        "checks_passed": [
+          "rfc4180_csv",
+          "columns:6"
+        ],
+        "error": null
+      }
     },
     {
       "id": "firewall_domain_edl",
@@ -31,7 +51,23 @@
       "setup_time": "1 min",
       "one_line_cmd": "curl -fsSL https://<portal-host>/feeds/blocked_domains.txt -o /etc/cario-shield/blocked_domains.txt",
       "instructions_en": "Point Palo Alto EDL, Fortinet Threat Feed, pfSense pfBlockerNG, Pi-hole, or NextDNS directly to blocked_domains.txt.",
-      "instructions_fi": "Osoita Palo Alto EDL, Fortinet, pfSense, Pi-hole tai NextDNS suoraan blocked_domains.txt-syötteeseen."
+      "instructions_fi": "Osoita Palo Alto EDL, Fortinet, pfSense, Pi-hole tai NextDNS suoraan blocked_domains.txt-syötteeseen.",
+      "feed_ready": true,
+      "is_live_connected": false,
+      "connection_state": "ready_to_connect",
+      "connection_label_fi": "Valmis yhdistettäväksi (syöte luotu, ei vielä kytketty)",
+      "connection_label_en": "Ready to connect (feed generated, not yet linked)",
+      "validation": {
+        "valid": true,
+        "format": "edl_domain_txt",
+        "entries": 0,
+        "bytes": 285,
+        "checks_passed": [
+          "non_empty_header",
+          "valid_fqdn_lines"
+        ],
+        "error": null
+      }
     },
     {
       "id": "m365_exchange_online",
@@ -44,7 +80,23 @@
       "setup_time": "2 min",
       "one_line_cmd": "pwsh -File ./feeds/m365_transport_rule.ps1",
       "instructions_en": "Idempotent script: creates or updates the CARIO Shield BEC transport rule safely without errors on repeat runs.",
-      "instructions_fi": "Idempotentti skripti: luo tai päivittää Exchange Online BEC-säännön turvallisesti ilman virheitä toistuvilla ajoilla."
+      "instructions_fi": "Idempotentti skripti: luo tai päivittää Exchange Online BEC-säännön turvallisesti ilman virheitä toistuvilla ajoilla.",
+      "feed_ready": true,
+      "is_live_connected": false,
+      "connection_state": "ready_to_connect",
+      "connection_label_fi": "Valmis yhdistettäväksi (syöte luotu, ei vielä kytketty)",
+      "connection_label_en": "Ready to connect (feed generated, not yet linked)",
+      "validation": {
+        "valid": true,
+        "format": "powershell",
+        "entries": 0,
+        "bytes": 1461,
+        "checks_passed": [
+          "exchange_online_cmdlets",
+          "idempotent_guard"
+        ],
+        "error": null
+      }
     },
     {
       "id": "m365_defender_tab",
@@ -57,7 +109,23 @@
       "setup_time": "2 min",
       "one_line_cmd": "security.microsoft.com -> Policies & Rules -> Threat policies -> Tenant Allow/Block Lists -> Domains -> Import CSV",
       "instructions_en": "Import m365_defender_tab_list.csv directly into Microsoft Defender Tenant Allow/Block Lists.",
-      "instructions_fi": "Tuo m365_defender_tab_list.csv suoraan Microsoft Defenderin Tenant Allow/Block -listaan."
+      "instructions_fi": "Tuo m365_defender_tab_list.csv suoraan Microsoft Defenderin Tenant Allow/Block -listaan.",
+      "feed_ready": true,
+      "is_live_connected": false,
+      "connection_state": "ready_to_connect",
+      "connection_label_fi": "Valmis yhdistettäväksi (syöte luotu, ei vielä kytketty)",
+      "connection_label_en": "Ready to connect (feed generated, not yet linked)",
+      "validation": {
+        "valid": true,
+        "format": "csv",
+        "entries": 0,
+        "bytes": 35,
+        "checks_passed": [
+          "rfc4180_csv",
+          "columns:4"
+        ],
+        "error": null
+      }
     },
     {
       "id": "cloudflare_gateway_csv",
@@ -70,7 +138,23 @@
       "setup_time": "2 min",
       "one_line_cmd": "Zero Trust Dashboard -> My Team -> Lists -> Upload CSV (cloudflare_gateway_list.csv)",
       "instructions_en": "Upload CSV to Cloudflare Zero Trust Gateway Lists and bind to a DNS Block policy.",
-      "instructions_fi": "Lataa CSV Cloudflare Zero Trust Gateway -listaksi ja liitä DNS-estosääntöön."
+      "instructions_fi": "Lataa CSV Cloudflare Zero Trust Gateway -listaksi ja liitä DNS-estosääntöön.",
+      "feed_ready": true,
+      "is_live_connected": false,
+      "connection_state": "ready_to_connect",
+      "connection_label_fi": "Valmis yhdistettäväksi (syöte luotu, ei vielä kytketty)",
+      "connection_label_en": "Ready to connect (feed generated, not yet linked)",
+      "validation": {
+        "valid": true,
+        "format": "csv",
+        "entries": 0,
+        "bytes": 19,
+        "checks_passed": [
+          "rfc4180_csv",
+          "columns:2"
+        ],
+        "error": null
+      }
     },
     {
       "id": "dns_rpz",
@@ -83,7 +167,23 @@
       "setup_time": "3 min",
       "one_line_cmd": "rndc reload rpz.cario-shield.local",
       "instructions_en": "Load dns_rpz.txt as an RPZ zone in BIND9, Unbound, or AdGuard Home to sinkhole blocked domains company-wide.",
-      "instructions_fi": "Lataa dns_rpz.txt RPZ-vyöhykkeenä BIND9-, Unbound- tai AdGuard-palvelimeen estääksesi huijausdomainit koko verkossa."
+      "instructions_fi": "Lataa dns_rpz.txt RPZ-vyöhykkeenä BIND9-, Unbound- tai AdGuard-palvelimeen estääksesi huijausdomainit koko verkossa.",
+      "feed_ready": true,
+      "is_live_connected": false,
+      "connection_state": "ready_to_connect",
+      "connection_label_fi": "Valmis yhdistettäväksi (syöte luotu, ei vielä kytketty)",
+      "connection_label_en": "Ready to connect (feed generated, not yet linked)",
+      "validation": {
+        "valid": true,
+        "format": "bind_rpz",
+        "entries": 0,
+        "bytes": 256,
+        "checks_passed": [
+          "bind_rpz_header",
+          "soa_record_ok"
+        ],
+        "error": null
+      }
     },
     {
       "id": "firewall_c2_ip_edl",
@@ -96,7 +196,23 @@
       "setup_time": "1 min",
       "one_line_cmd": "curl -fsSL https://<portal-host>/feeds/blocked_ips.txt -o /etc/cario-shield/blocked_ips.txt",
       "instructions_en": "Live abuse.ch Feodo Tracker & ThreatFox active botnet/ransomware C2 IP blocklist for perimeter firewalls.",
-      "instructions_fi": "Reaaliaikainen abuse.ch Feodo Tracker & ThreatFox -kiristysohjelma- ja bottiverkko-C2-IP-estolista palomuureille."
+      "instructions_fi": "Reaaliaikainen abuse.ch Feodo Tracker & ThreatFox -kiristysohjelma- ja bottiverkko-C2-IP-estolista palomuureille.",
+      "feed_ready": true,
+      "is_live_connected": false,
+      "connection_state": "ready_to_connect",
+      "connection_label_fi": "Valmis yhdistettäväksi (syöte luotu, ei vielä kytketty)",
+      "connection_label_en": "Ready to connect (feed generated, not yet linked)",
+      "validation": {
+        "valid": true,
+        "format": "edl_ip_txt",
+        "entries": 500,
+        "bytes": 7630,
+        "checks_passed": [
+          "valid_ip_syntax",
+          "public_routable_only"
+        ],
+        "error": null
+      }
     },
     {
       "id": "cloudflare_api_sync",
@@ -109,7 +225,23 @@
       "setup_time": "1 min",
       "one_line_cmd": "CF_API_TOKEN=*** CF_ACCOUNT_ID=*** bash ./feeds/cloudflare_sync.sh ./feeds/blocked_domains.txt",
       "instructions_en": "Automated bash connector reading CF_API_TOKEN and CF_ACCOUNT_ID from environment variables (zero hardcoded secrets).",
-      "instructions_fi": "Automaattinen bash-synkronointiskripti (lukee CF_API_TOKEN & CF_ACCOUNT_ID ympäristömuuttujista)."
+      "instructions_fi": "Automaattinen bash-synkronointiskripti (lukee CF_API_TOKEN & CF_ACCOUNT_ID ympäristömuuttujista).",
+      "feed_ready": true,
+      "is_live_connected": false,
+      "connection_state": "ready_to_connect",
+      "connection_label_fi": "Valmis yhdistettäväksi (syöte luotu, ei vielä kytketty)",
+      "connection_label_en": "Ready to connect (feed generated, not yet linked)",
+      "validation": {
+        "valid": true,
+        "format": "bash",
+        "entries": 0,
+        "bytes": 1956,
+        "checks_passed": [
+          "strict_bash",
+          "env_var_auth_only"
+        ],
+        "error": null
+      }
     },
     {
       "id": "stix21_siem_soar",
@@ -122,7 +254,23 @@
       "setup_time": "3 min",
       "one_line_cmd": "Ingest feeds/stix21_bundle.json via TAXII / Sentinel TI / Splunk Enterprise Security",
       "instructions_en": "Standards-compliant STIX 2.1 JSON threat bundle with deterministic indicator IDs and confidence scores.",
-      "instructions_fi": "Standardinmukainen STIX 2.1 -uhkatietopaketti Microsoft Sentineliin, Splunkiin, QRadariin ja Wazuhiin."
+      "instructions_fi": "Standardinmukainen STIX 2.1 -uhkatietopaketti Microsoft Sentineliin, Splunkiin, QRadariin ja Wazuhiin.",
+      "feed_ready": true,
+      "is_live_connected": false,
+      "connection_state": "ready_to_connect",
+      "connection_label_fi": "Valmis yhdistettäväksi (syöte luotu, ei vielä kytketty)",
+      "connection_label_en": "Ready to connect (feed generated, not yet linked)",
+      "validation": {
+        "valid": true,
+        "format": "stix21_json",
+        "entries": 751,
+        "bytes": 388021,
+        "checks_passed": [
+          "oasis_stix21_bundle",
+          "objects:751"
+        ],
+        "error": null
+      }
     }
   ]
 }

@@ -1,16 +1,16 @@
 {
   "engine_version": "2.0",
-  "generated_at": "2026-12-28T16:56:06Z",
+  "generated_at": "2026-12-28T20:29:43Z",
   "tier": "advanced",
   "company_legal_name": "CARIO Intelligence Oy",
   "primary_domain": "cariointel.com",
-  "sha256": "95bee449bb439dfe48e83e88f51748471c33709b8c9b70efc7e3bdf85ad762a0",
+  "sha256": "20befcdbdba3a8cdcad1b4c44a53ee8b4ca233dbbe91bdccf50118ed4deb1a2f",
   "rules": [
     {
       "rule_id": "AUTO_BLOCK_CONFIRMED_IMPERSONATION",
       "name_en": "Confirmed Brand Impersonation Auto-Block",
       "name_fi": "Varmistetun brändijäljitelmän automaattiesto",
-      "enforcement": "ACTIVE_AUTO_BLOCK",
+      "enforcement": "FEED_READY_AUTO_BLOCK",
       "severity": "CRITICAL",
       "description_en": "Immediately blocks any lookalike domain with confirmed brand cloning, login form, BEC prefix, or IDN homoglyph (score >= 70).",
       "description_fi": "Estää automaattisesti jokaisen varmistetun brändijäljitelmän, kalastelulomakkeen, BEC-etuliitteen tai IDN-homoglyfin (pisteet >= 70).",
@@ -20,7 +20,7 @@
       "rule_id": "AUTO_BLOCK_ACTIVE_BEC_LOOKALIKE",
       "name_en": "Active BEC Mail/Credential Lookalike Auto-Block",
       "name_fi": "Aktiivisen BEC-sähköposti- / kalasteludomainin automaattiesto",
-      "enforcement": "ACTIVE_AUTO_BLOCK",
+      "enforcement": "FEED_READY_AUTO_BLOCK",
       "severity": "CRITICAL",
       "description_en": "Blocks lookalike domains with active MX + SPF or credential-harvesting login forms ready for BEC attacks.",
       "description_fi": "Estää jäljitelmädomainit, joilla on aktiivinen MX + SPF -sähköpostivalmius tai salasanakalastelulomake.",
@@ -30,7 +30,7 @@
       "rule_id": "AUTO_BLOCK_MALICIOUS_VENDOR_LOOKALIKE",
       "name_en": "Malicious Vendor Lookalike Auto-Block",
       "name_fi": "Haitallisen toimittajajäljitelmän automaattiesto",
-      "enforcement": "ACTIVE_AUTO_BLOCK",
+      "enforcement": "FEED_READY_AUTO_BLOCK",
       "severity": "HIGH",
       "description_en": "Blocks active suspicious/malicious lookalikes of monitored critical vendors (excluding legitimate vendor-owned or allowlisted domains).",
       "description_fi": "Estää valvottujen kriittisten toimittajien epäilyttävät ja haitalliset jäljitelmäverkkotunnukset.",
@@ -40,7 +40,7 @@
       "rule_id": "AUTO_BLOCK_RANSOMWARE_C2_FEED",
       "name_en": "Live Ransomware & APT C2 Feed Auto-Block (abuse.ch)",
       "name_fi": "Kiristysohjelma- ja APT-C2-syötteen automaattiesto (abuse.ch)",
-      "enforcement": "ACTIVE_AUTO_BLOCK",
+      "enforcement": "FEED_READY_AUTO_BLOCK",
       "severity": "CRITICAL",
       "description_en": "Blocks active ransomware/banking-botnet C2 IPs and malware domains from live Feodo Tracker, URLhaus, and ThreatFox feeds (Advanced).",
       "description_fi": "Estää aktiiviset kiristysohjelma- ja bottiverkko-C2-IP-osoitteet ja haittaohjelmadomainit (Advanced).",
@@ -250,7 +250,7 @@
       "confidence": 95
     },
     {
-      "ip": "101.35.218.172",
+      "ip": "101.36.113.213",
       "source": "feodo_tracker",
       "malware": "botnet_c2",
       "confidence": 95
@@ -359,12 +359,6 @@
     },
     {
       "ip": "102.220.160.153",
-      "source": "feodo_tracker",
-      "malware": "botnet_c2",
-      "confidence": 95
-    },
-    {
-      "ip": "102.220.160.67",
       "source": "feodo_tracker",
       "malware": "botnet_c2",
       "confidence": 95
@@ -497,6 +491,12 @@
     },
     {
       "ip": "103.147.159.91",
+      "source": "feodo_tracker",
+      "malware": "botnet_c2",
+      "confidence": 95
+    },
+    {
+      "ip": "103.154.158.60",
       "source": "feodo_tracker",
       "malware": "botnet_c2",
       "confidence": 95
@@ -701,12 +701,6 @@
     },
     {
       "ip": "103.189.208.13",
-      "source": "feodo_tracker",
-      "malware": "botnet_c2",
-      "confidence": 95
-    },
-    {
-      "ip": "103.189.234.27",
       "source": "feodo_tracker",
       "malware": "botnet_c2",
       "confidence": 95
@@ -1114,6 +1108,12 @@
       "confidence": 95
     },
     {
+      "ip": "104.131.86.63",
+      "source": "feodo_tracker",
+      "malware": "botnet_c2",
+      "confidence": 95
+    },
+    {
       "ip": "104.143.77.9",
       "source": "feodo_tracker",
       "malware": "botnet_c2",
@@ -1168,12 +1168,6 @@
       "confidence": 95
     },
     {
-      "ip": "104.248.53.105",
-      "source": "feodo_tracker",
-      "malware": "botnet_c2",
-      "confidence": 95
-    },
-    {
       "ip": "104.28.233.73",
       "source": "feodo_tracker",
       "malware": "botnet_c2",
@@ -1192,25 +1186,7 @@
       "confidence": 95
     },
     {
-      "ip": "106.12.179.53",
-      "source": "feodo_tracker",
-      "malware": "botnet_c2",
-      "confidence": 95
-    },
-    {
-      "ip": "106.13.48.135",
-      "source": "feodo_tracker",
-      "malware": "botnet_c2",
-      "confidence": 95
-    },
-    {
       "ip": "106.222.201.38",
-      "source": "feodo_tracker",
-      "malware": "botnet_c2",
-      "confidence": 95
-    },
-    {
-      "ip": "106.227.80.77",
       "source": "feodo_tracker",
       "malware": "botnet_c2",
       "confidence": 95
@@ -1240,7 +1216,19 @@
       "confidence": 95
     },
     {
+      "ip": "106.53.15.196",
+      "source": "feodo_tracker",
+      "malware": "botnet_c2",
+      "confidence": 95
+    },
+    {
       "ip": "106.55.25.189",
+      "source": "feodo_tracker",
+      "malware": "botnet_c2",
+      "confidence": 95
+    },
+    {
+      "ip": "106.75.77.231",
       "source": "feodo_tracker",
       "malware": "botnet_c2",
       "confidence": 95
@@ -1378,7 +1366,19 @@
       "confidence": 95
     },
     {
+      "ip": "110.42.233.121",
+      "source": "feodo_tracker",
+      "malware": "botnet_c2",
+      "confidence": 95
+    },
+    {
       "ip": "110.49.76.244",
+      "source": "feodo_tracker",
+      "malware": "botnet_c2",
+      "confidence": 95
+    },
+    {
+      "ip": "111.10.228.132",
       "source": "feodo_tracker",
       "malware": "botnet_c2",
       "confidence": 95
@@ -1462,13 +1462,7 @@
       "confidence": 95
     },
     {
-      "ip": "112.28.234.158",
-      "source": "feodo_tracker",
-      "malware": "botnet_c2",
-      "confidence": 95
-    },
-    {
-      "ip": "112.54.142.215",
+      "ip": "113.105.112.180",
       "source": "feodo_tracker",
       "malware": "botnet_c2",
       "confidence": 95
@@ -1522,12 +1516,6 @@
       "confidence": 95
     },
     {
-      "ip": "114.111.21.42",
-      "source": "feodo_tracker",
-      "malware": "botnet_c2",
-      "confidence": 95
-    },
-    {
       "ip": "114.130.85.36",
       "source": "feodo_tracker",
       "malware": "botnet_c2",
@@ -1535,12 +1523,6 @@
     },
     {
       "ip": "114.34.106.146",
-      "source": "feodo_tracker",
-      "malware": "botnet_c2",
-      "confidence": 95
-    },
-    {
-      "ip": "114.34.130.221",
       "source": "feodo_tracker",
       "malware": "botnet_c2",
       "confidence": 95
@@ -1583,6 +1565,18 @@
     },
     {
       "ip": "115.186.129.71",
+      "source": "feodo_tracker",
+      "malware": "botnet_c2",
+      "confidence": 95
+    },
+    {
+      "ip": "115.190.192.114",
+      "source": "feodo_tracker",
+      "malware": "botnet_c2",
+      "confidence": 95
+    },
+    {
+      "ip": "115.190.62.199",
       "source": "feodo_tracker",
       "malware": "botnet_c2",
       "confidence": 95
@@ -1642,7 +1636,7 @@
       "confidence": 95
     },
     {
-      "ip": "116.110.145.132",
+      "ip": "116.110.144.34",
       "source": "feodo_tracker",
       "malware": "botnet_c2",
       "confidence": 95
@@ -1655,12 +1649,6 @@
     },
     {
       "ip": "116.110.154.143",
-      "source": "feodo_tracker",
-      "malware": "botnet_c2",
-      "confidence": 95
-    },
-    {
-      "ip": "116.110.156.203",
       "source": "feodo_tracker",
       "malware": "botnet_c2",
       "confidence": 95
@@ -1690,6 +1678,12 @@
       "confidence": 95
     },
     {
+      "ip": "116.110.214.93",
+      "source": "feodo_tracker",
+      "malware": "botnet_c2",
+      "confidence": 95
+    },
+    {
       "ip": "116.110.219.150",
       "source": "feodo_tracker",
       "malware": "botnet_c2",
@@ -1697,12 +1691,6 @@
     },
     {
       "ip": "116.110.220.219",
-      "source": "feodo_tracker",
-      "malware": "botnet_c2",
-      "confidence": 95
-    },
-    {
-      "ip": "116.110.221.112",
       "source": "feodo_tracker",
       "malware": "botnet_c2",
       "confidence": 95
@@ -1768,13 +1756,13 @@
       "confidence": 95
     },
     {
-      "ip": "116.99.172.3",
+      "ip": "116.99.173.151",
       "source": "feodo_tracker",
       "malware": "botnet_c2",
       "confidence": 95
     },
     {
-      "ip": "116.99.173.151",
+      "ip": "116.99.173.98",
       "source": "feodo_tracker",
       "malware": "botnet_c2",
       "confidence": 95
@@ -1793,6 +1781,12 @@
     },
     {
       "ip": "117.102.87.140",
+      "source": "feodo_tracker",
+      "malware": "botnet_c2",
+      "confidence": 95
+    },
+    {
+      "ip": "117.137.24.4",
       "source": "feodo_tracker",
       "malware": "botnet_c2",
       "confidence": 95
@@ -1828,6 +1822,18 @@
       "confidence": 95
     },
     {
+      "ip": "117.50.208.11",
+      "source": "feodo_tracker",
+      "malware": "botnet_c2",
+      "confidence": 95
+    },
+    {
+      "ip": "117.50.44.85",
+      "source": "feodo_tracker",
+      "malware": "botnet_c2",
+      "confidence": 95
+    },
+    {
       "ip": "117.50.70.169",
       "source": "feodo_tracker",
       "malware": "botnet_c2",
@@ -1852,12 +1858,6 @@
       "confidence": 95
     },
     {
-      "ip": "117.72.35.56",
-      "source": "feodo_tracker",
-      "malware": "botnet_c2",
-      "confidence": 95
-    },
-    {
       "ip": "118.105.243.120",
       "source": "feodo_tracker",
       "malware": "botnet_c2",
@@ -1871,6 +1871,12 @@
     },
     {
       "ip": "118.139.164.171",
+      "source": "feodo_tracker",
+      "malware": "botnet_c2",
+      "confidence": 95
+    },
+    {
+      "ip": "118.145.131.27",
       "source": "feodo_tracker",
       "malware": "botnet_c2",
       "confidence": 95
@@ -1919,12 +1925,6 @@
     },
     {
       "ip": "118.194.251.197",
-      "source": "feodo_tracker",
-      "malware": "botnet_c2",
-      "confidence": 95
-    },
-    {
-      "ip": "118.24.138.243",
       "source": "feodo_tracker",
       "malware": "botnet_c2",
       "confidence": 95
@@ -1991,12 +1991,6 @@
     },
     {
       "ip": "119.28.46.114",
-      "source": "feodo_tracker",
-      "malware": "botnet_c2",
-      "confidence": 95
-    },
-    {
-      "ip": "119.45.116.245",
       "source": "feodo_tracker",
       "malware": "botnet_c2",
       "confidence": 95
@@ -2128,12 +2122,6 @@
       "confidence": 95
     },
     {
-      "ip": "121.30.239.86",
-      "source": "feodo_tracker",
-      "malware": "botnet_c2",
-      "confidence": 95
-    },
-    {
       "ip": "121.54.165.62",
       "source": "feodo_tracker",
       "malware": "botnet_c2",
@@ -2249,6 +2237,12 @@
     },
     {
       "ip": "123.58.213.128",
+      "source": "feodo_tracker",
+      "malware": "botnet_c2",
+      "confidence": 95
+    },
+    {
+      "ip": "123.58.215.196",
       "source": "feodo_tracker",
       "malware": "botnet_c2",
       "confidence": 95
@@ -2722,12 +2716,6 @@
       "confidence": 95
     },
     {
-      "ip": "130.12.181.21",
-      "source": "feodo_tracker",
-      "malware": "botnet_c2",
-      "confidence": 95
-    },
-    {
       "ip": "130.12.182.107",
       "source": "feodo_tracker",
       "malware": "botnet_c2",
@@ -3100,12 +3088,6 @@
       "confidence": 95
     },
     {
-      "ip": "141.98.11.11",
-      "source": "feodo_tracker",
-      "malware": "botnet_c2",
-      "confidence": 95
-    },
-    {
       "ip": "142.86.118.77",
       "source": "feodo_tracker",
       "malware": "botnet_c2",
@@ -3160,25 +3142,43 @@
       "confidence": 95
     },
     {
-      "ip": "146.190.208.7",
-      "source": "feodo_tracker",
-      "malware": "botnet_c2",
-      "confidence": 95
-    },
-    {
       "ip": "146.190.210.149",
       "source": "feodo_tracker",
       "malware": "botnet_c2",
       "confidence": 95
     },
     {
-      "ip": "146.190.74.78",
+      "ip": "147.182.238.111",
       "source": "feodo_tracker",
       "malware": "botnet_c2",
       "confidence": 95
     },
     {
-      "ip": "146.70.218.122",
+      "ip": "147.50.103.212",
+      "source": "feodo_tracker",
+      "malware": "botnet_c2",
+      "confidence": 95
+    },
+    {
+      "ip": "147.50.231.135",
+      "source": "feodo_tracker",
+      "malware": "botnet_c2",
+      "confidence": 95
+    },
+    {
+      "ip": "148.113.181.204",
+      "source": "feodo_tracker",
+      "malware": "botnet_c2",
+      "confidence": 95
+    },
+    {
+      "ip": "148.135.86.168",
+      "source": "feodo_tracker",
+      "malware": "botnet_c2",
+      "confidence": 95
+    },
+    {
+      "ip": "148.3.204.56",
       "source": "feodo_tracker",
       "malware": "botnet_c2",
       "confidence": 95

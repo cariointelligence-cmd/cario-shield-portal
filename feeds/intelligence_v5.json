@@ -1,6 +1,6 @@
 {
   "schema_version": "5.0",
-  "generated_at": "2026-12-28T18:39:27Z",
+  "generated_at": "2026-12-28T20:29:45Z",
   "company_legal_name": "CARIO Intelligence Oy",
   "primary_domain": "cariointel.com",
   "country": "FI",
@@ -109,7 +109,7 @@
   ],
   "priority_action_queue": {
     "domain": "cariointel.com",
-    "generated_at": "2026-12-28T18:39:27Z",
+    "generated_at": "2026-12-28T20:29:45Z",
     "total_actions": 5,
     "total_minutes_all": 38,
     "actions": [
@@ -235,7 +235,7 @@
   },
   "what_if_simulator": {
     "domain": "cariointel.com",
-    "generated_at": "2026-12-28T18:39:27Z",
+    "generated_at": "2026-12-28T20:29:45Z",
     "baseline": {
       "defense_readiness": 54.0,
       "bec_risk_score": 46.0,
@@ -382,7 +382,7 @@
   },
   "vendor_contagion": {
     "client_domain": "cariointel.com",
-    "generated_at": "2026-12-28T18:39:26Z",
+    "generated_at": "2026-12-28T20:29:43Z",
     "vendors_analyzed": 4,
     "average_contagion_score": 39.8,
     "highest_contagion_score": 42,
@@ -472,20 +472,20 @@
   },
   "behavioral_anomaly_drift": {
     "domain": "cariointel.com",
-    "snapshot_id": 17,
-    "recorded_at": "2026-12-28T18:39:26Z",
-    "baseline_count": 16,
+    "snapshot_id": 22,
+    "recorded_at": "2026-12-28T20:29:44Z",
+    "baseline_count": 21,
     "baseline_initialized": false,
     "anomalies_count": 0,
     "highest_severity": "NONE",
     "drift_score": 0,
     "anomalies": [],
-    "summary_en": "No behavioral drift detected across 16 historical baseline snapshot(s) for cariointel.com.",
-    "summary_fi": "Ei poikkeamia tai salaisia muutoksia 16 historialliseen vertailupisteeseen nähden (cariointel.com)."
+    "summary_en": "No behavioral drift detected across 21 historical baseline snapshot(s) for cariointel.com.",
+    "summary_fi": "Ei poikkeamia tai salaisia muutoksia 21 historialliseen vertailupisteeseen nähden (cariointel.com)."
   },
   "subdomain_takeover_audit": {
     "domain": "cariointel.com",
-    "checked_at": "2026-12-28T18:39:27Z",
+    "checked_at": "2026-12-28T20:29:45Z",
     "checked_subdomains_count": 8,
     "vulnerable_count": 0,
     "highest_severity": "NONE",
@@ -504,7 +504,7 @@
     "summary_fi": "Ei kaapattavia alidomaineja (8 tarkistettua alidomainia, cariointel.com)."
   },
   "executive_brief": {
-    "generated_at": "2026-12-28T18:39:27Z",
+    "generated_at": "2026-12-28T20:29:45Z",
     "en": {
       "headline": "CARIO Intelligence Oy — Defense Readiness 54.0/100 (Target 98.0/100)",
       "posture_summary": "Current email & fraud defense readiness for cariointel.com is 54.0/100 (estimated annual exposure €118,800). Completing the top quick fixes takes 48 minutes and avoids an estimated €84,800/year in fraud risk.",

@@ -1,25 +1,25 @@
 {
   "schema_version": "1.0",
-  "generated_at_utc": "2026-12-28T18:39:27Z",
+  "generated_at_utc": "2026-12-28T20:29:45Z",
   "company_legal_name": "CARIO Intelligence Oy",
   "primary_domain": "cariointel.com",
   "portal_base_url": "https://cariointelligence-cmd.github.io/cario-shield-portal",
-  "total_features": 120,
-  "executed_features": 120,
-  "total_execution_ms": 53.85,
+  "total_features": 125,
+  "executed_features": 125,
+  "total_execution_ms": 62.33,
   "counts_by_status": {
     "active_verified": 110,
-    "action_required": 9,
-    "alert_triggered": 1
+    "action_required": 11,
+    "alert_triggered": 4
   },
   "counts_by_tier": {
-    "starter": 30,
-    "professional": 40,
-    "advanced": 50
+    "starter": 31,
+    "professional": 42,
+    "advanced": 52
   },
   "counts_by_category": {
-    "email_security": 7,
-    "bec_defense": 10,
+    "email_security": 8,
+    "bec_defense": 11,
     "training_governance": 10,
     "reporting": 10,
     "autoblocker": 7,
@@ -34,7 +34,10 @@
     "gov_compliance": 12,
     "risk_analytics": 3,
     "autonomous_intelligence": 10,
-    "anomaly_defense": 12
+    "anomaly_defense": 12,
+    "lookalike_defense": 1,
+    "vendor_defense": 1,
+    "automation_resilience": 1
   },
   "features": [
     {
@@ -52,8 +55,8 @@
       "backend_module": "monitor.email_audit",
       "automated": true,
       "status": "action_required",
-      "last_executed_utc": "2026-12-28T18:39:27Z",
-      "execution_ms": 0.02,
+      "last_executed_utc": "2026-12-28T20:29:45Z",
+      "execution_ms": 0.01,
       "summary_fi": "Verkkotunnuksen cariointel.com SPF tarkistettu: puuttuu (none), DNS-hakuja 0/10.",
       "summary_en": "SPF audited for cariointel.com: missing (none), 0/10 DNS lookups.",
       "evidence": {
@@ -69,7 +72,7 @@
         "label_fi": "Avaa SPF- ja DNS-tarkistus",
         "label_en": "Open SPF & DNS Audit"
       },
-      "automation_cadence": "4h GitHub Actions + 6h daemon"
+      "automation_cadence": "Paikallinen 6 h automaatio (daemon)"
     },
     {
       "feature_code": "F002",
@@ -86,7 +89,7 @@
       "backend_module": "monitor.email_audit",
       "automated": true,
       "status": "action_required",
-      "last_executed_utc": "2026-12-28T18:39:27Z",
+      "last_executed_utc": "2026-12-28T20:29:45Z",
       "execution_ms": 0.01,
       "summary_fi": "DMARC tarkistettu (cariointel.com): käytäntö 'none' (suositellaan p=reject-päivitystä).",
       "summary_en": "DMARC audited (cariointel.com): policy 'none'.",
@@ -103,7 +106,7 @@
         "label_fi": "Näytä DMARC-korjausohje",
         "label_en": "View DMARC Fix"
       },
-      "automation_cadence": "4h GitHub Actions + 6h daemon"
+      "automation_cadence": "Paikallinen 6 h automaatio (daemon)"
     },
     {
       "feature_code": "F003",
@@ -120,7 +123,7 @@
       "backend_module": "monitor.email_audit",
       "automated": true,
       "status": "action_required",
-      "last_executed_utc": "2026-12-28T18:39:27Z",
+      "last_executed_utc": "2026-12-28T20:29:45Z",
       "execution_ms": 0.01,
       "summary_fi": "DKIM-valitsimet tarkistettu (cariointel.com): 0 aktiivista avainta löydetty (10 valitsinta tutkittu).",
       "summary_en": "DKIM probed (cariointel.com): 0 active keys found across 10 selectors.",
@@ -152,8 +155,8 @@
       "backend_module": "monitor.email_audit",
       "automated": true,
       "status": "action_required",
-      "last_executed_utc": "2026-12-28T18:39:27Z",
-      "execution_ms": 0.0,
+      "last_executed_utc": "2026-12-28T20:29:45Z",
+      "execution_ms": 0.01,
       "summary_fi": "Sähköpostin siirtosalaus (cariointel.com): MTA-STS puuttuu, TLS-RPT puuttuu.",
       "summary_en": "Transport security (cariointel.com): MTA-STS=missing, TLS-RPT=missing.",
       "evidence": {
@@ -184,7 +187,7 @@
       "backend_module": "monitor.email_audit",
       "automated": true,
       "status": "action_required",
-      "last_executed_utc": "2026-12-28T18:39:27Z",
+      "last_executed_utc": "2026-12-28T20:29:45Z",
       "execution_ms": 0.01,
       "summary_fi": "Luottamustietueet (cariointel.com): CAA puuttuu, DNSSEC ei käytössä, BIMI puuttuu.",
       "summary_en": "Trust records (cariointel.com): CAA=False, DNSSEC=False, BIMI=False.",
@@ -217,7 +220,7 @@
       "backend_module": "monitor.email_audit",
       "automated": true,
       "status": "active_verified",
-      "last_executed_utc": "2026-12-28T18:39:27Z",
+      "last_executed_utc": "2026-12-28T20:29:45Z",
       "execution_ms": 0.01,
       "summary_fi": "Valmiita kopioitavia DNS-korjauskomentoja generoitu 12 kpl (Lovable DNS).",
       "summary_en": "Generated 12 copy-ready DNS remediation records (Lovable DNS).",
@@ -250,7 +253,7 @@
       "backend_module": "monitor.bec_shield",
       "automated": true,
       "status": "active_verified",
-      "last_executed_utc": "2026-12-28T18:39:27Z",
+      "last_executed_utc": "2026-12-28T20:29:45Z",
       "execution_ms": 0.01,
       "summary_fi": "Forensinen .eml-analysaattori testattu live-syötteellä: tunnisti huijausviestin (HIGH, 0/100).",
       "summary_en": "Forensic .eml analyzer verified on live probe: verdict HIGH (0/100).",
@@ -283,8 +286,8 @@
       "backend_module": "monitor.bec_shield",
       "automated": true,
       "status": "active_verified",
-      "last_executed_utc": "2026-12-28T18:39:27Z",
-      "execution_ms": 0.01,
+      "last_executed_utc": "2026-12-28T20:29:45Z",
+      "execution_ms": 0.0,
       "summary_fi": "IBAN Mod-97- ja pankkitarkistin testattu: FI-tili varmennettu (Nordea), rajat ylittävät tilimuutokset hälytetään.",
       "summary_en": "IBAN Mod-97 verifier tested: valid=None, country=FI.",
       "evidence": {
@@ -316,7 +319,7 @@
       "backend_module": "onboard",
       "automated": true,
       "status": "active_verified",
-      "last_executed_utc": "2026-12-28T18:39:27Z",
+      "last_executed_utc": "2026-12-28T20:29:45Z",
       "execution_ms": 0.01,
       "summary_fi": "5-kielinen AI BEC -koulutuspaketti generoitu asiakkaalle CARIO Intelligence Oy (60645 tavua, SHA-256: ac42a9c771e2c155).",
       "summary_en": "01_AWARENESS_TRAINING_PACK.pdf generated for CARIO Intelligence Oy (60645 bytes).",
@@ -351,7 +354,7 @@
       "backend_module": "onboard",
       "automated": true,
       "status": "active_verified",
-      "last_executed_utc": "2026-12-28T18:39:27Z",
+      "last_executed_utc": "2026-12-28T20:29:45Z",
       "execution_ms": 0.01,
       "summary_fi": "Kaksoishyväksynnän ja OOB-varmistuksen käsikirja generoitu asiakkaalle CARIO Intelligence Oy (54444 tavua, SHA-256: 6b404152c9519632).",
       "summary_en": "02_DUAL_APPROVAL_OOB_PLAYBOOK.pdf generated for CARIO Intelligence Oy (54444 bytes).",
@@ -386,7 +389,7 @@
       "backend_module": "onboard",
       "automated": true,
       "status": "active_verified",
-      "last_executed_utc": "2026-12-28T18:39:27Z",
+      "last_executed_utc": "2026-12-28T20:29:45Z",
       "execution_ms": 0.0,
       "summary_fi": "DMARC/SPF/DKIM-käyttöönotto-opas generoitu asiakkaalle CARIO Intelligence Oy (71388 tavua, SHA-256: ea24e619a394bb12).",
       "summary_en": "03_DMARC_SPF_DKIM_GUIDE.pdf generated for CARIO Intelligence Oy (71388 bytes).",
@@ -421,7 +424,7 @@
       "backend_module": "onboard",
       "automated": true,
       "status": "active_verified",
-      "last_executed_utc": "2026-12-28T18:39:27Z",
+      "last_executed_utc": "2026-12-28T20:29:45Z",
       "execution_ms": 0.0,
       "summary_fi": "Taloushallinnon 1-sivun kriisitoimintaohje generoitu asiakkaalle CARIO Intelligence Oy (47157 tavua, SHA-256: 84f360150986fc7e).",
       "summary_en": "04_INCIDENT_RESPONSE_SHEET.pdf generated for CARIO Intelligence Oy (47157 bytes).",
@@ -456,7 +459,7 @@
       "backend_module": "onboard",
       "automated": true,
       "status": "active_verified",
-      "last_executed_utc": "2026-12-28T18:39:27Z",
+      "last_executed_utc": "2026-12-28T20:29:45Z",
       "execution_ms": 0.0,
       "summary_fi": "Kuukausittainen uhkakatsaus generoitu asiakkaalle CARIO Intelligence Oy (66172 tavua, SHA-256: c2bbe011105939fe).",
       "summary_en": "05_MONTHLY_THREAT_BRIEF_2026-12.pdf generated for CARIO Intelligence Oy (66172 bytes).",
@@ -491,8 +494,8 @@
       "backend_module": "onboard",
       "automated": true,
       "status": "active_verified",
-      "last_executed_utc": "2026-12-28T18:39:27Z",
-      "execution_ms": 0.01,
+      "last_executed_utc": "2026-12-28T20:29:45Z",
+      "execution_ms": 0.0,
       "summary_fi": "Muuttujapohjainen käyttöönotto varmennettu yritykselle CARIO Intelligence Oy (cariointel.com): 21 PDF-dokumenttia ja 19 live-syötettä valmiina.",
       "summary_en": "Variable-driven onboarding verified for CARIO Intelligence Oy (cariointel.com): 21 PDFs, 19 live feeds.",
       "evidence": {
@@ -525,8 +528,8 @@
       "backend_module": "dashboard_gen",
       "automated": true,
       "status": "active_verified",
-      "last_executed_utc": "2026-12-28T18:39:27Z",
-      "execution_ms": 0.01,
+      "last_executed_utc": "2026-12-28T20:29:45Z",
+      "execution_ms": 0.0,
       "summary_fi": "Johdon ja hallituksen tilannekuvanäkymä julkaistu: puolustustaso 54/100, riskitaso 46/100.",
       "summary_en": "Executive board dashboard live: defense 54/100, risk 46/100.",
       "evidence": {
@@ -558,7 +561,7 @@
       "backend_module": "monitor.autoblocker_v2",
       "automated": true,
       "status": "active_verified",
-      "last_executed_utc": "2026-12-28T18:39:27Z",
+      "last_executed_utc": "2026-12-28T20:29:45Z",
       "execution_ms": 0.01,
       "summary_fi": "Starter-estolistat julkaistu: TXT (6 riviä) ja Google Workspace CSV (1 riviä).",
       "summary_en": "Starter blocklists published: TXT (6 lines) and Google Workspace CSV (1 lines).",
@@ -569,7 +572,7 @@
           "url": "https://cariointelligence-cmd.github.io/cario-shield-portal/feeds/blocked_domains.txt",
           "bytes": 285,
           "lines": 6,
-          "sha256_prefix": "fc38ebc846f7168a"
+          "sha256_prefix": "c07a3dafc7113ce9"
         },
         "google_workspace_csv": {
           "exists": true,
@@ -603,7 +606,7 @@
       "backend_module": "monitor.security",
       "automated": true,
       "status": "active_verified",
-      "last_executed_utc": "2026-12-28T18:39:27Z",
+      "last_executed_utc": "2026-12-28T20:29:45Z",
       "execution_ms": 0.0,
       "summary_fi": "Verkkotunnusvalidointi ja SSRF-suoja testattu: hyväksyi 'cariointel.com' ja esti sisäverkko-osoitteen 169.254.169.254.",
       "summary_en": "Input validation & SSRF guard verified: accepted 'cariointel.com', blocked metadata IP 169.254.169.254.",
@@ -635,8 +638,8 @@
       "backend_module": "pdf_gen",
       "automated": true,
       "status": "active_verified",
-      "last_executed_utc": "2026-12-28T18:39:27Z",
-      "execution_ms": 0.02,
+      "last_executed_utc": "2026-12-28T20:29:45Z",
+      "execution_ms": 0.01,
       "summary_fi": "PDF-dokumenttigeneraattori varmennettu: 21 suomenkielistä PDF-dokumenttia julkaistu (yhteensä 1236 Kt).",
       "summary_en": "PDF pack renderer verified: 21 PDFs published (1236 KB total).",
       "evidence": {
@@ -673,7 +676,7 @@
       "backend_module": "monitor.permutations",
       "automated": true,
       "status": "active_verified",
-      "last_executed_utc": "2026-12-28T18:39:27Z",
+      "last_executed_utc": "2026-12-28T20:29:45Z",
       "execution_ms": 0.01,
       "summary_fi": "Jäljitelmägeneraattori loi 140 variaatiota kohteelle cariointel.com; valvontalistalla 25 seurattua verkkotunnusta.",
       "summary_en": "Lookalike engine generated 140 permutations for cariointel.com; 25 domains tracked on watchlist.",
@@ -706,7 +709,7 @@
       "backend_module": "monitor.autoblocker_v2",
       "automated": true,
       "status": "active_verified",
-      "last_executed_utc": "2026-12-28T18:39:27Z",
+      "last_executed_utc": "2026-12-28T20:29:45Z",
       "execution_ms": 0.02,
       "summary_fi": "Älykäs väärien hälytysten suodatin esti 2 sivullisen yrityksen virhehälytyksen (mm. {'domain': 'ariointel.com', 'reason': 'Unrelated aviation analytics company (ArioIntel | Flight Data Analysis, registered 2024)'}, {'domain': 'caiointel.com', 'reason': 'Unrelated Brazilian AI cost intelligence company (CAIO — Inteligência de custo de IA)'}).",
       "summary_en": "Smart brand collision filter suppressed 2 unrelated-business false positives.",
@@ -740,8 +743,8 @@
       "backend_module": "monitor.checks",
       "automated": true,
       "status": "active_verified",
-      "last_executed_utc": "2026-12-28T18:39:27Z",
-      "execution_ms": 0.01,
+      "last_executed_utc": "2026-12-28T20:29:45Z",
+      "execution_ms": 0.0,
       "summary_fi": "Aktiivisen MX/SPF-kalasteluvalmiuden tarkistus: 0 rekisteröityä jäljitelmää tutkittu, 0 estetty automaattisesti.",
       "summary_en": "Active BEC readiness check: 0 registered lookalikes inspected, 0 auto-blocked.",
       "evidence": {
@@ -772,11 +775,13 @@
       "backend_module": "monitor.attack_surface",
       "automated": true,
       "status": "active_verified",
-      "last_executed_utc": "2026-12-28T18:39:27Z",
-      "execution_ms": 0.02,
+      "last_executed_utc": "2026-12-28T20:29:45Z",
+      "execution_ms": 0.01,
       "summary_fi": "CT-varmennelokien alidomainkartoitus (cariointel.com): tila kunnossa — 2 CT subdomains discovered (0 sensitive)",
       "summary_en": "CT-varmennelokien alidomainkartoitus (cariointel.com): status=pass — 2 CT subdomains discovered (0 sensitive)",
       "evidence": {
+        "check_id": "ct_subdomain_discovery",
+        "check_label": "CT-varmennelokien alidomainkartoitus",
         "domain": "cariointel.com",
         "dns_provider": "Lovable DNS",
         "surface_status": "pass",
@@ -806,11 +811,13 @@
       "backend_module": "monitor.attack_surface",
       "automated": true,
       "status": "action_required",
-      "last_executed_utc": "2026-12-28T18:39:27Z",
+      "last_executed_utc": "2026-12-28T20:29:45Z",
       "execution_ms": 0.01,
       "summary_fi": "HTTP-tietoturvaotsikoiden auditointi (cariointel.com): tila huomioitava — Score 50/100 (0 present, 0 missing)",
       "summary_en": "HTTP-tietoturvaotsikoiden auditointi (cariointel.com): status=warn — Score 50/100 (0 present, 0 missing)",
       "evidence": {
+        "check_id": "http_security_headers_audit",
+        "check_label": "HTTP-tietoturvaotsikoiden auditointi",
         "domain": "cariointel.com",
         "dns_provider": "Lovable DNS",
         "surface_status": "warn",
@@ -840,11 +847,13 @@
       "backend_module": "monitor.attack_surface",
       "automated": true,
       "status": "action_required",
-      "last_executed_utc": "2026-12-28T18:39:27Z",
+      "last_executed_utc": "2026-12-28T20:29:45Z",
       "execution_ms": 0.01,
       "summary_fi": "TLS-varmenteen voimassaolo- ja protokollavalvonta (cariointel.com): tila huomioitava — Not published",
       "summary_en": "TLS-varmenteen voimassaolo- ja protokollavalvonta (cariointel.com): status=warn — Not published",
       "evidence": {
+        "check_id": "tls_certificate_health_watch",
+        "check_label": "TLS-varmenteen voimassaolo- ja protokollavalvonta",
         "domain": "cariointel.com",
         "dns_provider": "Lovable DNS",
         "surface_status": "warn",
@@ -874,11 +883,13 @@
       "backend_module": "monitor.attack_surface",
       "automated": true,
       "status": "active_verified",
-      "last_executed_utc": "2026-12-28T18:39:27Z",
+      "last_executed_utc": "2026-12-28T20:29:45Z",
       "execution_ms": 0.01,
       "summary_fi": "Passiivinen security.txt- ja polkutarkistus (cariointel.com): tila kunnossa — Tarkistettu kohteelle cariointel.com",
       "summary_en": "Passiivinen security.txt- ja polkutarkistus (cariointel.com): status=ok — Tarkistettu kohteelle cariointel.com",
       "evidence": {
+        "check_id": "passive_exposure_security_txt",
+        "check_label": "Passiivinen security.txt- ja polkutarkistus",
         "domain": "cariointel.com",
         "dns_provider": "Lovable DNS",
         "surface_status": "ok",
@@ -908,11 +919,13 @@
       "backend_module": "monitor.attack_surface",
       "automated": true,
       "status": "action_required",
-      "last_executed_utc": "2026-12-28T18:39:27Z",
+      "last_executed_utc": "2026-12-28T20:29:45Z",
       "execution_ms": 0.0,
       "summary_fi": "DNS/NS/MX-kaappausvalvonta (cariointel.com): tila huomioitava — No DMARC record",
       "summary_en": "DNS/NS/MX-kaappausvalvonta (cariointel.com): status=fail — No DMARC record",
       "evidence": {
+        "check_id": "dns_ns_mx_hijack_detection",
+        "check_label": "DNS/NS/MX-kaappausvalvonta",
         "domain": "cariointel.com",
         "dns_provider": "Lovable DNS",
         "surface_status": "fail",
@@ -942,11 +955,13 @@
       "backend_module": "monitor.attack_surface",
       "automated": true,
       "status": "action_required",
-      "last_executed_utc": "2026-12-28T18:39:27Z",
-      "execution_ms": 0.01,
+      "last_executed_utc": "2026-12-28T20:29:45Z",
+      "execution_ms": 0.0,
       "summary_fi": "SPF Shadow-IT -lähettäjämuutosten valvonta (cariointel.com): tila huomioitava — v=spf1 include:_spf.google.com ~all (1/10 DNS lookups)",
       "summary_en": "SPF Shadow-IT -lähettäjämuutosten valvonta (cariointel.com): status=warn — v=spf1 include:_spf.google.com ~all (1/10 DNS lookups)",
       "evidence": {
+        "check_id": "spf_shadow_it_drift_detection",
+        "check_label": "SPF Shadow-IT -lähettäjämuutosten valvonta",
         "domain": "cariointel.com",
         "dns_provider": "Lovable DNS",
         "surface_status": "warn",
@@ -976,11 +991,13 @@
       "backend_module": "monitor.attack_surface",
       "automated": true,
       "status": "active_verified",
-      "last_executed_utc": "2026-12-28T18:39:27Z",
+      "last_executed_utc": "2026-12-28T20:29:45Z",
       "execution_ms": 0.01,
       "summary_fi": "RDAP-verkkotunnuksen vanhenemisvalvonta (cariointel.com): tila kunnossa — Tarkistettu kohteelle cariointel.com",
       "summary_en": "RDAP-verkkotunnuksen vanhenemisvalvonta (cariointel.com): status=ok — Tarkistettu kohteelle cariointel.com",
       "evidence": {
+        "check_id": "rdap_domain_expiry_watch",
+        "check_label": "RDAP-verkkotunnuksen vanhenemisvalvonta",
         "domain": "cariointel.com",
         "dns_provider": "Lovable DNS",
         "surface_status": "ok",
@@ -1010,7 +1027,7 @@
       "backend_module": "monitor.leak_monitor",
       "automated": true,
       "status": "active_verified",
-      "last_executed_utc": "2026-12-28T18:39:27Z",
+      "last_executed_utc": "2026-12-28T20:29:45Z",
       "execution_ms": 0.0,
       "summary_fi": "Julkisten tietovuotojen ja tunnuspaljastumien valvonta aktiivinen kohteelle cariointel.com (2 vuototarkistusta kirjattu).",
       "summary_en": "Public leak & credential monitor active for cariointel.com (2 checks recorded).",
@@ -1043,12 +1060,12 @@
       "backend_module": "monitor.vendor_monitor",
       "automated": true,
       "status": "active_verified",
-      "last_executed_utc": "2026-12-28T18:39:27Z",
+      "last_executed_utc": "2026-12-28T20:29:45Z",
       "execution_ms": 0.01,
-      "summary_fi": "Toimittajien ja toimitusketjun BEC-valvonta aktiivinen: 3 keskeistä toimittajaa jatkuvassa seurannassa.",
-      "summary_en": "Vendor supply-chain BEC monitor active across 3 key vendors.",
+      "summary_fi": "Toimittajien ja toimitusketjun BEC-valvonta aktiivinen: 4 keskeistä toimittajaa jatkuvassa seurannassa.",
+      "summary_en": "Vendor supply-chain BEC monitor active across 4 key vendors.",
       "evidence": {
-        "vendors_monitored": 3,
+        "vendors_monitored": 4,
         "vendor_domains": [
           "lovable.dev",
           "google.com",
@@ -1079,10 +1096,10 @@
       "backend_module": "monitor.autoblocker_v2",
       "automated": true,
       "status": "active_verified",
-      "last_executed_utc": "2026-12-28T18:39:27Z",
+      "last_executed_utc": "2026-12-28T20:29:45Z",
       "execution_ms": 0.01,
       "summary_fi": "Monialustaiset Professional-estosyötteet aktiivisia: 4/4 syötettä ajan tasalla.",
-      "summary_en": "Multi-platform Professional feeds live: 4/4 active.",
+      "summary_en": "Multi-platform Professional feeds ready to connect: 4/4 active.",
       "evidence": {
         "feeds": [
           "google_workspace_blocklist.csv",
@@ -1115,13 +1132,13 @@
       "backend_module": "dashboard_gen",
       "automated": true,
       "status": "active_verified",
-      "last_executed_utc": "2026-12-28T18:39:27Z",
+      "last_executed_utc": "2026-12-28T20:29:45Z",
       "execution_ms": 0.0,
-      "summary_fi": "Operatiivinen SOC-hallintapaneeli aktiivinen: 14 avointa hälytystä, 25 valvottua domainia.",
-      "summary_en": "Operations SOC dashboard live: 14 open alerts, 25 watchlist domains.",
+      "summary_fi": "Operatiivinen SOC-hallintapaneeli aktiivinen: 19 avointa hälytystä, 25 valvottua domainia.",
+      "summary_en": "Operations SOC dashboard live: 19 open alerts, 25 watchlist domains.",
       "evidence": {
         "url": "https://cariointelligence-cmd.github.io/cario-shield-portal/ops.html",
-        "open_alerts": 14,
+        "open_alerts": 19,
         "watchlist_total": 25
       },
       "connected_action": {
@@ -1147,15 +1164,15 @@
       "backend_module": "monitor.watchlist",
       "automated": true,
       "status": "alert_triggered",
-      "last_executed_utc": "2026-12-28T18:39:27Z",
+      "last_executed_utc": "2026-12-28T20:29:45Z",
       "execution_ms": 0.0,
-      "summary_fi": "Hälytysten käsittelytyönkulku ja SLA-seuranta aktiivinen: 14 avointa hälytystä, SLA-ylityksiä 1.",
-      "summary_en": "Alert triage & SLA tracking active: 14 open alerts, 1 SLA breaches.",
+      "summary_fi": "Hälytysten käsittelytyönkulku ja SLA-seuranta aktiivinen: 19 avointa hälytystä, SLA-ylityksiä 5.",
+      "summary_en": "Alert triage & SLA tracking active: 19 open alerts, 5 SLA breaches.",
       "evidence": {
-        "open_total": 14,
-        "open_critical": 1,
-        "open_high": 4,
-        "sla_breached": 1
+        "open_total": 19,
+        "open_critical": 2,
+        "open_high": 5,
+        "sla_breached": 5
       },
       "connected_action": {
         "type": "tab",
@@ -1180,7 +1197,7 @@
       "backend_module": "onboard",
       "automated": true,
       "status": "active_verified",
-      "last_executed_utc": "2026-12-28T18:39:27Z",
+      "last_executed_utc": "2026-12-28T20:29:45Z",
       "execution_ms": 0.0,
       "summary_fi": "Neljännesvuosittainen AI BEC -simulaatiopaketti generoitu asiakkaalle CARIO Intelligence Oy (74989 tavua, SHA-256: c22fc8ba1ad539a6).",
       "summary_en": "SIM_00_SIMULATION_PACK.pdf generated for CARIO Intelligence Oy (74989 bytes).",
@@ -1215,7 +1232,7 @@
       "backend_module": "onboard",
       "automated": true,
       "status": "active_verified",
-      "last_executed_utc": "2026-12-28T18:39:27Z",
+      "last_executed_utc": "2026-12-28T20:29:45Z",
       "execution_ms": 0.0,
       "summary_fi": "Taloushallinnon kaksoiskontrolli- ja maksupolitiikat generoitu asiakkaalle CARIO Intelligence Oy (53263 tavua, SHA-256: 1a25f117d4082029).",
       "summary_en": "06_POLICY_DUAL_CONTROL.pdf generated for CARIO Intelligence Oy (53263 bytes).",
@@ -1250,7 +1267,7 @@
       "backend_module": "onboard",
       "automated": true,
       "status": "active_verified",
-      "last_executed_utc": "2026-12-28T18:39:27Z",
+      "last_executed_utc": "2026-12-28T20:29:45Z",
       "execution_ms": 0.0,
       "summary_fi": "Syventävä toimiala- ja maakohtainen uhkaraportti generoitu asiakkaalle CARIO Intelligence Oy (69569 tavua, SHA-256: c2c696406bfcff0e).",
       "summary_en": "05_MONTHLY_THREAT_BRIEF_DETAILED_2026-12.pdf generated for CARIO Intelligence Oy (69569 bytes).",
@@ -1285,7 +1302,7 @@
       "backend_module": "monitor.alert_engine",
       "automated": true,
       "status": "active_verified",
-      "last_executed_utc": "2026-12-28T18:39:27Z",
+      "last_executed_utc": "2026-12-28T20:29:45Z",
       "execution_ms": 0.0,
       "summary_fi": "Hälytysten reagointikäsikirjat generoitu asiakkaalle CARIO Intelligence Oy (75123 tavua, SHA-256: ab00008fba11da59).",
       "summary_en": "09_ALERT_PLAYBOOKS_PACK.pdf generated for CARIO Intelligence Oy (75123 bytes).",
@@ -1320,13 +1337,13 @@
       "backend_module": "monitor.agent_daemon",
       "automated": true,
       "status": "active_verified",
-      "last_executed_utc": "2026-12-28T18:39:27Z",
+      "last_executed_utc": "2026-12-28T20:29:45Z",
       "execution_ms": 0.01,
-      "summary_fi": "24/7 autonominen uhkavalvonta-agentti käynnissä: 20 suoritettua valvontakierrosta, aikataulu 4h (GitHub Actions) + 6h (paikallinen daemon).",
-      "summary_en": "24/7 autonomous agent active: 20 completed scan cycles (4h GitHub Actions + 6h local daemon).",
+      "summary_fi": "24/7 autonominen uhkavalvonta-agentti käynnissä: 24 suoritettua valvontakierrosta, aikataulu 4h (GitHub Actions) + 6h (paikallinen daemon).",
+      "summary_en": "24/7 autonomous agent active: 24 completed scan cycles (4h GitHub Actions + 6h local daemon).",
       "evidence": {
-        "total_scans": 20,
-        "last_scan": "2026-12-28 17:35 EET (UTC+2)",
+        "total_scans": 24,
+        "last_scan": "2026-12-28 22:26 EET (UTC+2)",
         "schedule": "4h (GitHub Actions 24/7) + 6h (Local Daemon)",
         "db_daemon_runs": 0
       },
@@ -1336,7 +1353,7 @@
         "label_fi": "Näytä 24/7-automaatiotila",
         "label_en": "View 24/7 Heartbeat"
       },
-      "automation_cadence": "4h GitHub Actions + 6h daemon"
+      "automation_cadence": "Paikallinen 6 h automaatio (daemon)"
     },
     {
       "feature_code": "F039",
@@ -1353,7 +1370,7 @@
       "backend_module": "monitor.autoblocker_v2",
       "automated": true,
       "status": "active_verified",
-      "last_executed_utc": "2026-12-28T18:39:27Z",
+      "last_executed_utc": "2026-12-28T20:29:45Z",
       "execution_ms": 0.01,
       "summary_fi": "Auto-Blocker v2 -luottamusmoottori aktiivinen: 0 estetty, 2 sivullista suodatettu, 6 sääntöä.",
       "summary_en": "Auto-Blocker v2 engine active: 0 blocked, 2 filtered.",
@@ -1370,7 +1387,7 @@
           "filtered_unrelated_count": 2,
           "active_rules_count": 6
         },
-        "sha256": "95bee449bb439dfe"
+        "sha256": "20befcdbdba3a8cd"
       },
       "connected_action": {
         "type": "tab",
@@ -1395,17 +1412,16 @@
       "backend_module": "monitor.ransomware_watch",
       "automated": true,
       "status": "active_verified",
-      "last_executed_utc": "2026-12-28T18:39:27Z",
-      "execution_ms": 0.01,
-      "summary_fi": "Feodo Tracker C2 -syöte aktiivinen: 1889 C2 IP-osoitetta seurannassa (500 estolistalla), 15 viranomaistiedotetta, 3/5 lähdettä vastasi.",
-      "summary_en": "Feodo Tracker C2 -syöte active: 1889 C2 IPs tracked (500 published), 15 advisories.",
+      "last_executed_utc": "2026-12-28T20:29:45Z",
+      "execution_ms": 0.02,
+      "summary_fi": "Feodo Tracker C2 -bottiverkkosyöte: aktiivinen (5 aktiivista C2 IP-osoitetta, HTTP 200).",
+      "summary_en": "Feodo Tracker C2 feed: OK (5 C2 IPs, HTTP 200).",
       "evidence": {
-        "c2_ips_total": 1889,
-        "c2_ips_published": 500,
-        "advisories_count": 15,
-        "sources_ok": 3,
-        "sources_total": 5,
-        "updated_at": "2026-12-28 17:59 EET (UTC+2)"
+        "source_id": "feodo_tracker",
+        "ok": true,
+        "http_status": 200,
+        "ips_found": 5,
+        "fetched_at": "2026-12-28T20:26:45Z"
       },
       "connected_action": {
         "type": "feed",
@@ -1413,7 +1429,7 @@
         "label_fi": "Avaa C2 IP -estolista",
         "label_en": "Open C2 IP Feed"
       },
-      "automation_cadence": "4h GitHub Actions + 6h daemon"
+      "automation_cadence": "Paikallinen 6 h automaatio (daemon)"
     },
     {
       "feature_code": "F041",
@@ -1430,25 +1446,24 @@
       "backend_module": "monitor.ransomware_watch",
       "automated": true,
       "status": "active_verified",
-      "last_executed_utc": "2026-12-28T18:39:27Z",
+      "last_executed_utc": "2026-12-28T20:29:45Z",
       "execution_ms": 0.01,
-      "summary_fi": "abuse.ch URLhaus -haittaohjelmasyöte aktiivinen: 1889 C2 IP-osoitetta seurannassa (500 estolistalla), 15 viranomaistiedotetta, 3/5 lähdettä vastasi.",
-      "summary_en": "abuse.ch URLhaus -haittaohjelmasyöte active: 1889 C2 IPs tracked (500 published), 15 advisories.",
+      "summary_fi": "Aktiivisten kalastelu- ja haittaohjelmadomainien syöte (urlhaus_recent): aktiivinen (139 266 domainia seurannassa).",
+      "summary_en": "Active phishing/malware domain feed (urlhaus_recent): OK (139266 domains).",
       "evidence": {
-        "c2_ips_total": 1889,
-        "c2_ips_published": 500,
-        "advisories_count": 15,
-        "sources_ok": 3,
-        "sources_total": 5,
-        "updated_at": "2026-12-28 17:59 EET (UTC+2)"
+        "source_id": "urlhaus_recent",
+        "ok": true,
+        "http_status": 200,
+        "domains_found": 139266,
+        "fetched_at": "2026-12-28T20:26:47Z"
       },
       "connected_action": {
         "type": "feed",
-        "target": "https://cariointelligence-cmd.github.io/cario-shield-portal/feeds/blocked_ips.txt",
-        "label_fi": "Avaa C2 IP -estolista",
-        "label_en": "Open C2 IP Feed"
+        "target": "https://cariointelligence-cmd.github.io/cario-shield-portal/feeds/blocked_domains.txt",
+        "label_fi": "Avaa domain-estolista",
+        "label_en": "Open Domain Feed"
       },
-      "automation_cadence": "4h GitHub Actions + 6h daemon"
+      "automation_cadence": "Paikallinen 6 h automaatio (daemon)"
     },
     {
       "feature_code": "F042",
@@ -1465,17 +1480,16 @@
       "backend_module": "monitor.ransomware_watch",
       "automated": true,
       "status": "active_verified",
-      "last_executed_utc": "2026-12-28T18:39:27Z",
-      "execution_ms": 0.0,
-      "summary_fi": "abuse.ch ThreatFox APT/IOC -syöte aktiivinen: 1889 C2 IP-osoitetta seurannassa (500 estolistalla), 15 viranomaistiedotetta, 3/5 lähdettä vastasi.",
-      "summary_en": "abuse.ch ThreatFox APT/IOC -syöte active: 1889 C2 IPs tracked (500 published), 15 advisories.",
+      "last_executed_utc": "2026-12-28T20:29:45Z",
+      "execution_ms": 0.01,
+      "summary_fi": "Monilähteinen APT/C2-uhka-IP-syöte (threatfox_recent): aktiivinen (21 570 tarkistettua uhka-IP:tä  HTTP 200).",
+      "summary_en": "Multi-source APT/C2 threat IP feed (threatfox_recent): OK (21570 IPs).",
       "evidence": {
-        "c2_ips_total": 1889,
-        "c2_ips_published": 500,
-        "advisories_count": 15,
-        "sources_ok": 3,
-        "sources_total": 5,
-        "updated_at": "2026-12-28 17:59 EET (UTC+2)"
+        "source_id": "threatfox_recent",
+        "ok": true,
+        "http_status": 200,
+        "ips_found": 21570,
+        "fetched_at": "2026-12-28T20:26:49Z"
       },
       "connected_action": {
         "type": "feed",
@@ -1483,7 +1497,7 @@
         "label_fi": "Avaa C2 IP -estolista",
         "label_en": "Open C2 IP Feed"
       },
-      "automation_cadence": "4h GitHub Actions + 6h daemon"
+      "automation_cadence": "Paikallinen 6 h automaatio (daemon)"
     },
     {
       "feature_code": "F043",
@@ -1500,25 +1514,23 @@
       "backend_module": "monitor.intel_feed",
       "automated": true,
       "status": "active_verified",
-      "last_executed_utc": "2026-12-28T18:39:27Z",
-      "execution_ms": 0.01,
-      "summary_fi": "CISA KEV -haavoittuvuussyöte aktiivinen: 1889 C2 IP-osoitetta seurannassa (500 estolistalla), 15 viranomaistiedotetta, 3/5 lähdettä vastasi.",
-      "summary_en": "CISA KEV -haavoittuvuussyöte active: 1889 C2 IPs tracked (500 published), 15 advisories.",
+      "last_executed_utc": "2026-12-28T20:29:45Z",
+      "execution_ms": 0.02,
+      "summary_fi": "CISA KEV -hyväksikäytettyjen haavoittuvuuksien vahti: 15 ajankohtaista KEV-merkintää (CVE-2026-151754: Barracuda Networks Email Security Gateway (ESG) — Bar).",
+      "summary_en": "CISA KEV actively exploited CVE watch: 15 current advisories.",
       "evidence": {
-        "c2_ips_total": 1889,
-        "c2_ips_published": 500,
-        "advisories_count": 15,
-        "sources_ok": 3,
-        "sources_total": 5,
-        "updated_at": "2026-12-28 17:59 EET (UTC+2)"
+        "source_id": "cisa_kev",
+        "kev_advisories_count": 15,
+        "latest_kev": "CVE-2026-151754: Barracuda Networks Email Security Gateway (ESG) — Barracuda Email Security Gateway OS Command Injection",
+        "updated_at": "2026-12-28 22:26 EET (UTC+2)"
       },
       "connected_action": {
         "type": "feed",
-        "target": "https://cariointelligence-cmd.github.io/cario-shield-portal/feeds/blocked_ips.txt",
-        "label_fi": "Avaa C2 IP -estolista",
-        "label_en": "Open C2 IP Feed"
+        "target": "https://cariointelligence-cmd.github.io/cario-shield-portal/feeds/threat_watch_live.json",
+        "label_fi": "Avaa CISA KEV -syöte",
+        "label_en": "Open KEV Feed"
       },
-      "automation_cadence": "4h GitHub Actions + 6h daemon"
+      "automation_cadence": "Paikallinen 6 h automaatio (daemon)"
     },
     {
       "feature_code": "F044",
@@ -1535,25 +1547,25 @@
       "backend_module": "monitor.intel_feed",
       "automated": true,
       "status": "active_verified",
-      "last_executed_utc": "2026-12-28T18:39:27Z",
-      "execution_ms": 0.0,
-      "summary_fi": "Eurooppalainen CSIRT-syöte (CERT-EU, NCSC-FI, CERT.PL) aktiivinen: 1889 C2 IP-osoitetta seurannassa (500 estolistalla), 15 viranomaistiedotetta, 3/5 lähdettä vastasi.",
-      "summary_en": "Eurooppalainen CSIRT-syöte (CERT-EU, NCSC-FI, CERT.PL) active: 1889 C2 IPs tracked (500 published), 15 advisories.",
+      "last_executed_utc": "2026-12-28T20:29:45Z",
+      "execution_ms": 0.03,
+      "summary_fi": "Eurooppalainen CSIRT-viranomaissyöte (CERT-EU, NCSC-FI, CERT.PL): 0 alueellista tiedotetta (15 yhteensä).",
+      "summary_en": "European CSIRT advisories (CERT-EU, NCSC-FI, CERT.PL): 0 regional alerts.",
       "evidence": {
-        "c2_ips_total": 1889,
-        "c2_ips_published": 500,
-        "advisories_count": 15,
-        "sources_ok": 3,
-        "sources_total": 5,
-        "updated_at": "2026-12-28 17:59 EET (UTC+2)"
+        "source_id": "eu_csirt_network",
+        "eu_advisories_count": 0,
+        "total_advisories": 15,
+        "regions": [
+          "GLOBAL"
+        ]
       },
       "connected_action": {
         "type": "feed",
-        "target": "https://cariointelligence-cmd.github.io/cario-shield-portal/feeds/blocked_ips.txt",
-        "label_fi": "Avaa C2 IP -estolista",
-        "label_en": "Open C2 IP Feed"
+        "target": "https://cariointelligence-cmd.github.io/cario-shield-portal/feeds/threat_watch_live.json",
+        "label_fi": "Avaa viranomaistiedotteet",
+        "label_en": "Open CSIRT Advisories"
       },
-      "automation_cadence": "4h GitHub Actions + 6h daemon"
+      "automation_cadence": "Paikallinen 6 h automaatio (daemon)"
     },
     {
       "feature_code": "F045",
@@ -1570,9 +1582,9 @@
       "backend_module": "monitor.autoblocker_v2",
       "automated": true,
       "status": "active_verified",
-      "last_executed_utc": "2026-12-28T18:39:27Z",
-      "execution_ms": 0.0,
-      "summary_fi": "Yhden komennon Cloudflare Zero Trust -synkronointiskripti valmis (1956 tavua, SHA-256: 8ad2d1fa9d99e7db).",
+      "last_executed_utc": "2026-12-28T20:29:45Z",
+      "execution_ms": 0.01,
+      "summary_fi": "Yhden komennon Cloudflare Zero Trust -synkronointiskripti valmis (1956 tavua, SHA-256: d3de486504b79d7c).",
       "summary_en": "One-click Cloudflare Zero Trust API sync script live (1956 bytes).",
       "evidence": {
         "exists": true,
@@ -1580,7 +1592,7 @@
         "url": "https://cariointelligence-cmd.github.io/cario-shield-portal/feeds/cloudflare_sync.sh",
         "bytes": 1956,
         "lines": 29,
-        "sha256_prefix": "8ad2d1fa9d99e7db"
+        "sha256_prefix": "d3de486504b79d7c"
       },
       "connected_action": {
         "type": "connector",
@@ -1605,7 +1617,7 @@
       "backend_module": "monitor.autoblocker_v2",
       "automated": true,
       "status": "active_verified",
-      "last_executed_utc": "2026-12-28T18:39:27Z",
+      "last_executed_utc": "2026-12-28T20:29:45Z",
       "execution_ms": 0.0,
       "summary_fi": "Idempotentti Microsoft 365 Exchange Online PowerShell -liitin valmis (30 riviä, 1461 tavua).",
       "summary_en": "Idempotent M365 Exchange Online PowerShell connector live (30 lines).",
@@ -1615,7 +1627,7 @@
         "url": "https://cariointelligence-cmd.github.io/cario-shield-portal/feeds/m365_transport_rule.ps1",
         "bytes": 1461,
         "lines": 30,
-        "sha256_prefix": "fdac5cbaaa515dc5"
+        "sha256_prefix": "5cec5119dfa94a76"
       },
       "connected_action": {
         "type": "connector",
@@ -1640,8 +1652,8 @@
       "backend_module": "monitor.autoblocker_v2",
       "automated": true,
       "status": "active_verified",
-      "last_executed_utc": "2026-12-28T18:39:27Z",
-      "execution_ms": 0.0,
+      "last_executed_utc": "2026-12-28T20:29:45Z",
+      "execution_ms": 0.01,
       "summary_fi": "Palomuuri-EDL (505 C2 IP-osoitetta) ja DNS RPZ -syöte (5 sääntöä) julkaistu.",
       "summary_en": "Firewall EDL (505 C2 IPs) and DNS RPZ (5 rules) live.",
       "evidence": {
@@ -1649,9 +1661,9 @@
           "exists": true,
           "file": "blocked_ips.txt",
           "url": "https://cariointelligence-cmd.github.io/cario-shield-portal/feeds/blocked_ips.txt",
-          "bytes": 7626,
+          "bytes": 7630,
           "lines": 505,
-          "sha256_prefix": "df2cdb62e358a5aa"
+          "sha256_prefix": "83b10dc73c042807"
         },
         "dns_rpz_txt": {
           "exists": true,
@@ -1659,7 +1671,7 @@
           "url": "https://cariointelligence-cmd.github.io/cario-shield-portal/feeds/dns_rpz.txt",
           "bytes": 256,
           "lines": 5,
-          "sha256_prefix": "c91b269f57aeca11"
+          "sha256_prefix": "00ca4cf7ab3a537b"
         }
       },
       "connected_action": {
@@ -1685,7 +1697,7 @@
       "backend_module": "monitor.autoblocker_v2",
       "automated": true,
       "status": "active_verified",
-      "last_executed_utc": "2026-12-28T18:39:27Z",
+      "last_executed_utc": "2026-12-28T20:29:45Z",
       "execution_ms": 0.0,
       "summary_fi": "OASIS STIX 2.1 -uhkatietopaketti SIEM/SOAR-järjestelmiin julkaistu (378 Kt).",
       "summary_en": "OASIS STIX 2.1 SIEM/SOAR bundle live (378 KB).",
@@ -1695,7 +1707,7 @@
         "url": "https://cariointelligence-cmd.github.io/cario-shield-portal/feeds/stix21_bundle.json",
         "bytes": 388021,
         "lines": 10266,
-        "sha256_prefix": "4d864ec8e025f095"
+        "sha256_prefix": "befee4b961c65a4d"
       },
       "connected_action": {
         "type": "connector",
@@ -1720,8 +1732,8 @@
       "backend_module": "monitor.webhooks",
       "automated": true,
       "status": "active_verified",
-      "last_executed_utc": "2026-12-28T18:39:27Z",
-      "execution_ms": 0.0,
+      "last_executed_utc": "2026-12-28T20:29:45Z",
+      "execution_ms": 0.01,
       "summary_fi": "HMAC-SHA256-allekirjoitetut Slack-, Teams- ja SIEM-webhook-mallit valmiina (67716 tavua).",
       "summary_en": "HMAC-SHA256 signed Slack/Teams/SIEM webhook templates ready.",
       "evidence": {
@@ -1753,13 +1765,13 @@
       "backend_module": "monitor.security",
       "automated": true,
       "status": "active_verified",
-      "last_executed_utc": "2026-12-28T18:39:27Z",
-      "execution_ms": 0.0,
-      "summary_fi": "SHA-256-tiivisteketjutettu auditointiloki tarkistettu: eheys VARMENNETTU (115 ketjutettua tapahtumaa).",
-      "summary_en": "SHA-256 hash-chained audit log verified: intact=True, entries=115.",
+      "last_executed_utc": "2026-12-28T20:29:45Z",
+      "execution_ms": 0.01,
+      "summary_fi": "SHA-256-tiivisteketjutettu auditointiloki tarkistettu: eheys VARMENNETTU (131 ketjutettua tapahtumaa).",
+      "summary_en": "SHA-256 hash-chained audit log verified: intact=True, entries=131.",
       "evidence": {
         "chain_verified": true,
-        "audit_entries": 115,
+        "audit_entries": 131,
         "algorithm": "SHA-256"
       },
       "connected_action": {
@@ -1785,9 +1797,9 @@
       "backend_module": "monitor.risk_engine",
       "automated": true,
       "status": "active_verified",
-      "last_executed_utc": "2026-12-28T18:39:27Z",
+      "last_executed_utc": "2026-12-28T20:29:45Z",
       "execution_ms": 0.01,
-      "summary_fi": "5-pilarin komposiittiriskimoottori laskettu: puolustustaso 54/100 (5 pilaria, 6 aikasarjapisteitä).",
+      "summary_fi": "5-pilarin komposiittiriskimoottori laskettu: puolustustaso 54/100 (5 pilaria, 7 aikasarjapisteitä).",
       "summary_en": "5-pillar composite risk engine computed: defense 54/100 across 5 pillars.",
       "evidence": {
         "defense_score": 54,
@@ -1797,9 +1809,9 @@
           "lookalike": 100,
           "leaks": 100,
           "vendor": 20,
-          "governance": 69
+          "governance": 67
         },
-        "snapshots": 6
+        "snapshots": 7
       },
       "connected_action": {
         "type": "feed",
@@ -1824,7 +1836,7 @@
       "backend_module": "monitor.bec_shield",
       "automated": true,
       "status": "active_verified",
-      "last_executed_utc": "2026-12-28T18:39:27Z",
+      "last_executed_utc": "2026-12-28T20:29:45Z",
       "execution_ms": 0.0,
       "summary_fi": "Johdon deepfake-ääni-/videopuheluiden takaisinsoitto- ja varmistuskoodiprotokolla aktiivinen käsikirjassa ja hätäaputoiminnossa.",
       "summary_en": "Executive deepfake voice/video OOB callback challenge protocol active.",
@@ -1856,7 +1868,7 @@
       "backend_module": "onboard",
       "automated": true,
       "status": "active_verified",
-      "last_executed_utc": "2026-12-28T18:39:27Z",
+      "last_executed_utc": "2026-12-28T20:29:45Z",
       "execution_ms": 0.0,
       "summary_fi": "Johdon deepfake-puhelusimulaatiopaketti generoitu asiakkaalle CARIO Intelligence Oy (51639 tavua, SHA-256: e8fa0c89b7235767).",
       "summary_en": "SIM_ADVANCED_EXEC_DEEPFAKE.pdf generated for CARIO Intelligence Oy (51639 bytes).",
@@ -1891,7 +1903,7 @@
       "backend_module": "onboard",
       "automated": true,
       "status": "active_verified",
-      "last_executed_utc": "2026-12-28T18:39:27Z",
+      "last_executed_utc": "2026-12-28T20:29:45Z",
       "execution_ms": 0.0,
       "summary_fi": "NIS2 24h/72h/30pv -auditointi- ja raportointipaketti generoitu asiakkaalle CARIO Intelligence Oy (58067 tavua, SHA-256: 6a87cfbb71d11602).",
       "summary_en": "10_NIS2_AUDIT_REPORTING_PACK.pdf generated for CARIO Intelligence Oy (58067 bytes).",
@@ -1926,7 +1938,7 @@
       "backend_module": "onboard",
       "automated": true,
       "status": "active_verified",
-      "last_executed_utc": "2026-12-28T18:39:27Z",
+      "last_executed_utc": "2026-12-28T20:29:45Z",
       "execution_ms": 0.0,
       "summary_fi": "Priorisoitu eskalointipolku ja prosessikatselmus generoitu asiakkaalle CARIO Intelligence Oy (52707 tavua, SHA-256: f1a1814bdda008ab).",
       "summary_en": "11_PRIORITY_ESCALATION_PROCESS_REVIEW.pdf generated for CARIO Intelligence Oy (52707 bytes).",
@@ -1961,7 +1973,7 @@
       "backend_module": "dashboard_gen",
       "automated": true,
       "status": "active_verified",
-      "last_executed_utc": "2026-12-28T18:39:27Z",
+      "last_executed_utc": "2026-12-28T20:29:45Z",
       "execution_ms": 0.0,
       "summary_fi": "Moniasiakas-operaattorikonsoli julkaistu: seuraa kaikkien asiakasprofiilien tilaa ja viimeisimpiä skannauksia.",
       "summary_en": "Multi-client operator fleet console live.",
@@ -1993,13 +2005,13 @@
       "backend_module": "monitor.autoblocker_v2",
       "automated": true,
       "status": "active_verified",
-      "last_executed_utc": "2026-12-28T18:39:27Z",
-      "execution_ms": 0.0,
-      "summary_fi": "SHA-256-varmennetut todistepaketit julkaistu (Auto-Blocker: 95bee449bb43…, Liittimet: 95bee449bb43…).",
-      "summary_en": "SHA-256 signed evidence bundles published (AB: 95bee449bb43, Connectors: 95bee449bb43).",
+      "last_executed_utc": "2026-12-28T20:29:45Z",
+      "execution_ms": 0.01,
+      "summary_fi": "SHA-256-varmennetut todistepaketit julkaistu (Auto-Blocker: 20befcdbdba3…, Liittimet: 20befcdbdba3…).",
+      "summary_en": "SHA-256 signed evidence bundles published (AB: 20befcdbdba3, Connectors: 20befcdbdba3).",
       "evidence": {
-        "autoblocker_sha256": "95bee449bb439dfe48e83e88",
-        "connectors_sha256": "95bee449bb439dfe48e83e88",
+        "autoblocker_sha256": "20befcdbdba3a8cdcad1b4c4",
+        "connectors_sha256": "20befcdbdba3a8cdcad1b4c4",
         "verified_feeds": 19
       },
       "connected_action": {
@@ -2025,7 +2037,7 @@
       "backend_module": "monitor.gov_compliance",
       "automated": true,
       "status": "active_verified",
-      "last_executed_utc": "2026-12-28T18:39:27Z",
+      "last_executed_utc": "2026-12-28T20:29:45Z",
       "execution_ms": 0.0,
       "summary_fi": "RFC 7489 DMARC RUA XML -analysaattori valmiina: lataa .xml-tiedosto tai liitä XML-raportti suoraan selaimessa.",
       "summary_en": "RFC 7489 DMARC RUA XML forensic parser active in backend and interactive portal.",
@@ -2061,7 +2073,7 @@
       "backend_module": "monitor.threat_correlation",
       "automated": true,
       "status": "active_verified",
-      "last_executed_utc": "2026-12-28T18:39:27Z",
+      "last_executed_utc": "2026-12-28T20:29:45Z",
       "execution_ms": 0.01,
       "summary_fi": "Monialgoritminen samankaltaisuustarkistus testattu (cariointel.com vs. cari0intel.com): samankaltaisuus 92.0 %.",
       "summary_en": "Multi-algorithm similarity check verified on cariointel.com vs cari0intel.com.",
@@ -2105,7 +2117,7 @@
       "backend_module": "monitor.gov_compliance",
       "automated": true,
       "status": "active_verified",
-      "last_executed_utc": "2026-12-28T18:39:27Z",
+      "last_executed_utc": "2026-12-28T20:29:45Z",
       "execution_ms": 0.0,
       "summary_fi": "Räätälöity YARA BEC -sääntökokoelma julkaistu (34 riviä, 1350 tavua).",
       "summary_en": "Custom YARA BEC ruleset live (34 lines, 1350 bytes).",
@@ -2140,21 +2152,21 @@
       "backend_module": "monitor.attack_path",
       "automated": true,
       "status": "active_verified",
-      "last_executed_utc": "2026-12-28T18:39:27Z",
+      "last_executed_utc": "2026-12-28T20:29:45Z",
       "execution_ms": 0.01,
-      "summary_fi": "Taloudellinen FAIR-riskianalyysi: arvioitu vuotuinen altistus 60 000–210 000 € / v (2 hyökkäyspolkua  3 ROI-korjausta).",
-      "summary_en": "FAIR risk analytics: annual exposure €60,000–€210,000/yr across 2 attack paths.",
+      "summary_fi": "Johdon taloudellinen altistusnäkymä: arvioitu vuotuinen maksupetosriski 60 000–210 000 € / vuosi.",
+      "summary_en": "Executive loss exposure snapshot: €60,000–€210,000/year.",
       "evidence": {
+        "model": "executive_exposure_snapshot",
         "eur_exposure_low": 60000,
         "eur_exposure_high": 210000,
-        "attack_paths": 2,
-        "roi_fixes": 3
+        "currency": "EUR"
       },
       "connected_action": {
         "type": "feed",
         "target": "https://cariointelligence-cmd.github.io/cario-shield-portal/board.html",
-        "label_fi": "Avaa taloudellinen riskisimulaattori",
-        "label_en": "Open Risk Simulator"
+        "label_fi": "Avaa johdon riskinäkymä",
+        "label_en": "Open Executive Risk"
       },
       "automation_cadence": "6h daemon"
     },
@@ -2173,32 +2185,22 @@
       "backend_module": "monitor.mitre_engine",
       "automated": true,
       "status": "active_verified",
-      "last_executed_utc": "2026-12-28T18:39:27Z",
+      "last_executed_utc": "2026-12-28T20:29:45Z",
       "execution_ms": 0.01,
-      "summary_fi": "MITRE ATT&CK -analytiikka aktiivinen: 13 tekniikkaa kartoitettu (9 suojattu, 1 altistunut), Navigator v4.5 JSON julkaistu.",
-      "summary_en": "MITRE ATT&CK analytics live: 13 techniques mapped (9 defended, 1 exposed).",
+      "summary_fi": "MITRE ATT&CK -havaintokartoitus: 13 hyökkäystekniikkaa linkitetty live-tarkistuksiin (9 suojattu, 3 osittain, 1 avoin).",
+      "summary_en": "MITRE ATT&CK finding mapping: 13 techniques linked (9 defended, 3 partial, 1 exposed).",
       "evidence": {
-        "mitre_summary": {
-          "total": 13,
-          "defended": 9,
-          "partial": 3,
-          "exposed": 1
-        },
-        "tactics_count": 6,
-        "navigator_feed": {
-          "exists": true,
-          "file": "mitre_navigator.json",
-          "url": "https://cariointelligence-cmd.github.io/cario-shield-portal/feeds/mitre_navigator.json",
-          "bytes": 5121,
-          "lines": 196,
-          "sha256_prefix": "d4e779dff591b163"
-        }
+        "analytic": "finding_mapping",
+        "total_techniques": 13,
+        "defended": 9,
+        "partial": 3,
+        "exposed": 1
       },
       "connected_action": {
         "type": "tab",
         "target": "analytical",
-        "label_fi": "Avaa MITRE-kartta",
-        "label_en": "Open MITRE Matrix"
+        "label_fi": "Avaa MITRE-kartoitus",
+        "label_en": "Open MITRE Mapping"
       },
       "automation_cadence": "6h daemon"
     },
@@ -2217,32 +2219,28 @@
       "backend_module": "monitor.mitre_engine",
       "automated": true,
       "status": "active_verified",
-      "last_executed_utc": "2026-12-28T18:39:27Z",
-      "execution_ms": 0.0,
-      "summary_fi": "MITRE ATT&CK -analytiikka aktiivinen: 13 tekniikkaa kartoitettu (9 suojattu, 1 altistunut), Navigator v4.5 JSON julkaistu.",
-      "summary_en": "MITRE ATT&CK analytics live: 13 techniques mapped (9 defended, 1 exposed).",
+      "last_executed_utc": "2026-12-28T20:29:45Z",
+      "execution_ms": 0.01,
+      "summary_fi": "MITRE-altistumislämpökartta: 6 taktiikka-aluetta pisteytetty (1 punaista aukkoa, 3 keltaista).",
+      "summary_en": "MITRE exposure heatmap across 6 tactics (1 exposed, 3 partial).",
       "evidence": {
-        "mitre_summary": {
-          "total": 13,
-          "defended": 9,
-          "partial": 3,
-          "exposed": 1
-        },
+        "analytic": "exposure_heatmap",
         "tactics_count": 6,
-        "navigator_feed": {
-          "exists": true,
-          "file": "mitre_navigator.json",
-          "url": "https://cariointelligence-cmd.github.io/cario-shield-portal/feeds/mitre_navigator.json",
-          "bytes": 5121,
-          "lines": 196,
-          "sha256_prefix": "d4e779dff591b163"
-        }
+        "tactics": [
+          "Reconnaissance",
+          "Resource Development",
+          "Initial Access",
+          "Credential Access",
+          "Command & Control",
+          "Impact & Financial Theft"
+        ],
+        "exposed_cells": 1
       },
       "connected_action": {
         "type": "tab",
         "target": "analytical",
-        "label_fi": "Avaa MITRE-kartta",
-        "label_en": "Open MITRE Matrix"
+        "label_fi": "Avaa lämpökartta",
+        "label_en": "Open Heatmap"
       },
       "automation_cadence": "6h daemon"
     },
@@ -2261,15 +2259,14 @@
       "backend_module": "monitor.threat_correlation",
       "automated": true,
       "status": "active_verified",
-      "last_executed_utc": "2026-12-28T18:39:27Z",
+      "last_executed_utc": "2026-12-28T20:29:45Z",
       "execution_ms": 0.0,
-      "summary_fi": "Uhkakorrelointi aktiivinen kohteelle cariointel.com: 1 tunnistettua uhkakampanjaa, 25 domainia analysoitu monisignaalisesti.",
-      "summary_en": "Threat correlation active for cariointel.com: 1 campaigns clustered across 25 watchlist domains.",
+      "summary_fi": "Unicode/IDN-homoglyfianalytiikka (cariointel.com): testikandidaatti cari0intel.com tunnistettu normalisoiduksi brändijäljitelmäksi (pisteet 90).",
+      "summary_en": "Unicode/IDN homoglyph analytics verified for cariointel.com.",
       "evidence": {
-        "domain": "cariointel.com",
-        "campaigns_clustered": 1,
-        "watchlist_analyzed": 25,
-        "similarity_probe": {
+        "detector": "unicode_idn_homoglyph",
+        "target_domain": "cariointel.com",
+        "probe": {
           "target_domain": "cariointel.com",
           "candidate_domain": "cari0intel.com",
           "normalized_candidate": "cariointel",
@@ -2286,8 +2283,8 @@
       "connected_action": {
         "type": "tab",
         "target": "analytical",
-        "label_fi": "Avaa kampanja-analyysi",
-        "label_en": "Open Campaign Analysis"
+        "label_fi": "Avaa uhkakorrelointi",
+        "label_en": "Open Threat Correlation"
       },
       "automation_cadence": "6h daemon"
     },
@@ -2306,33 +2303,21 @@
       "backend_module": "monitor.threat_correlation",
       "automated": true,
       "status": "active_verified",
-      "last_executed_utc": "2026-12-28T18:39:27Z",
+      "last_executed_utc": "2026-12-28T20:29:45Z",
       "execution_ms": 0.0,
-      "summary_fi": "Uhkakorrelointi aktiivinen kohteelle cariointel.com: 1 tunnistettua uhkakampanjaa, 25 domainia analysoitu monisignaalisesti.",
-      "summary_en": "Threat correlation active for cariointel.com: 1 campaigns clustered across 25 watchlist domains.",
+      "summary_fi": "Foneettinen ja QWERTY-näppäinvirhemallinnus (cariointel.com): 25 muunnosta arvioitu visuaalisen ja näppäinetäisyyden mukaan.",
+      "summary_en": "Phonetic & QWERTY typo modeling across 25 candidates for cariointel.com.",
       "evidence": {
-        "domain": "cariointel.com",
-        "campaigns_clustered": 1,
-        "watchlist_analyzed": 25,
-        "similarity_probe": {
-          "target_domain": "cariointel.com",
-          "candidate_domain": "cari0intel.com",
-          "normalized_candidate": "cariointel",
-          "damerau_levenshtein_raw": 1,
-          "damerau_levenshtein_normalized": 0,
-          "jaro_winkler": 1.0,
-          "phonetic_match": true,
-          "keyboard_adjacent_typo": false,
-          "homoglyph_detected": true,
-          "brand_token_embedded": true,
-          "composite_similarity_score": 100
-        }
+        "detector": "phonetic_keyboard_typo",
+        "target_domain": "cariointel.com",
+        "candidates_scored": 25,
+        "normalized_probe": "cariointel"
       },
       "connected_action": {
         "type": "tab",
         "target": "analytical",
-        "label_fi": "Avaa kampanja-analyysi",
-        "label_en": "Open Campaign Analysis"
+        "label_fi": "Avaa uhkakorrelointi",
+        "label_en": "Open Threat Correlation"
       },
       "automation_cadence": "6h daemon"
     },
@@ -2351,33 +2336,21 @@
       "backend_module": "monitor.threat_correlation",
       "automated": true,
       "status": "active_verified",
-      "last_executed_utc": "2026-12-28T18:39:27Z",
-      "execution_ms": 0.0,
-      "summary_fi": "Uhkakorrelointi aktiivinen kohteelle cariointel.com: 1 tunnistettua uhkakampanjaa, 25 domainia analysoitu monisignaalisesti.",
-      "summary_en": "Threat correlation active for cariointel.com: 1 campaigns clustered across 25 watchlist domains.",
+      "last_executed_utc": "2026-12-28T20:29:45Z",
+      "execution_ms": 0.02,
+      "summary_fi": "AiTM-käänteisvälityspalvelinten (Evilginx/Modlishka) tunnistus (cariointel.com): 25 domainia tutkittu, 0 AiTM-signaalia.",
+      "summary_en": "AiTM reverse-proxy detection across 25 domains (0 signals).",
       "evidence": {
-        "domain": "cariointel.com",
-        "campaigns_clustered": 1,
-        "watchlist_analyzed": 25,
-        "similarity_probe": {
-          "target_domain": "cariointel.com",
-          "candidate_domain": "cari0intel.com",
-          "normalized_candidate": "cariointel",
-          "damerau_levenshtein_raw": 1,
-          "damerau_levenshtein_normalized": 0,
-          "jaro_winkler": 1.0,
-          "phonetic_match": true,
-          "keyboard_adjacent_typo": false,
-          "homoglyph_detected": true,
-          "brand_token_embedded": true,
-          "composite_similarity_score": 100
-        }
+        "detector": "aitm_reverse_proxy",
+        "target_domain": "cariointel.com",
+        "domains_scanned": 25,
+        "aitm_signals": 0
       },
       "connected_action": {
         "type": "tab",
         "target": "analytical",
-        "label_fi": "Avaa kampanja-analyysi",
-        "label_en": "Open Campaign Analysis"
+        "label_fi": "Avaa uhkakorrelointi",
+        "label_en": "Open Threat Correlation"
       },
       "automation_cadence": "6h daemon"
     },
@@ -2396,33 +2369,21 @@
       "backend_module": "monitor.threat_correlation",
       "automated": true,
       "status": "active_verified",
-      "last_executed_utc": "2026-12-28T18:39:27Z",
+      "last_executed_utc": "2026-12-28T20:29:45Z",
       "execution_ms": 0.0,
-      "summary_fi": "Uhkakorrelointi aktiivinen kohteelle cariointel.com: 1 tunnistettua uhkakampanjaa, 25 domainia analysoitu monisignaalisesti.",
-      "summary_en": "Threat correlation active for cariointel.com: 1 campaigns clustered across 25 watchlist domains.",
+      "summary_fi": "Jaetun infrastruktuurin (ASN / NS / MX -pivot) tunnistus: 1 klusteria analysoitu yhteisten nimipalvelimien ja verkkojen osalta.",
+      "summary_en": "Shared infrastructure pivot detector: 1 clusters analyzed.",
       "evidence": {
-        "domain": "cariointel.com",
-        "campaigns_clustered": 1,
-        "watchlist_analyzed": 25,
-        "similarity_probe": {
-          "target_domain": "cariointel.com",
-          "candidate_domain": "cari0intel.com",
-          "normalized_candidate": "cariointel",
-          "damerau_levenshtein_raw": 1,
-          "damerau_levenshtein_normalized": 0,
-          "jaro_winkler": 1.0,
-          "phonetic_match": true,
-          "keyboard_adjacent_typo": false,
-          "homoglyph_detected": true,
-          "brand_token_embedded": true,
-          "composite_similarity_score": 100
-        }
+        "detector": "shared_infra_pivot",
+        "target_domain": "cariointel.com",
+        "clusters_evaluated": 1,
+        "watchlist_size": 25
       },
       "connected_action": {
         "type": "tab",
         "target": "analytical",
-        "label_fi": "Avaa kampanja-analyysi",
-        "label_en": "Open Campaign Analysis"
+        "label_fi": "Avaa uhkakorrelointi",
+        "label_en": "Open Threat Correlation"
       },
       "automation_cadence": "6h daemon"
     },
@@ -2441,33 +2402,21 @@
       "backend_module": "monitor.threat_correlation",
       "automated": true,
       "status": "active_verified",
-      "last_executed_utc": "2026-12-28T18:39:27Z",
+      "last_executed_utc": "2026-12-28T20:29:45Z",
       "execution_ms": 0.0,
-      "summary_fi": "Uhkakorrelointi aktiivinen kohteelle cariointel.com: 1 tunnistettua uhkakampanjaa, 25 domainia analysoitu monisignaalisesti.",
-      "summary_en": "Threat correlation active for cariointel.com: 1 campaigns clustered across 25 watchlist domains.",
+      "summary_fi": "Fast-Flux DNS TTL -vaihtelun seuranta (cariointel.com): seurattujen jäljitelmien TTL-arvot tarkistettu nopean IP-kierron varalta.",
+      "summary_en": "Fast-Flux DNS TTL detector active across 25 monitored lookalikes.",
       "evidence": {
-        "domain": "cariointel.com",
-        "campaigns_clustered": 1,
-        "watchlist_analyzed": 25,
-        "similarity_probe": {
-          "target_domain": "cariointel.com",
-          "candidate_domain": "cari0intel.com",
-          "normalized_candidate": "cariointel",
-          "damerau_levenshtein_raw": 1,
-          "damerau_levenshtein_normalized": 0,
-          "jaro_winkler": 1.0,
-          "phonetic_match": true,
-          "keyboard_adjacent_typo": false,
-          "homoglyph_detected": true,
-          "brand_token_embedded": true,
-          "composite_similarity_score": 100
-        }
+        "detector": "fast_flux_ttl_correlation",
+        "target_domain": "cariointel.com",
+        "domains_checked": 25,
+        "fast_flux_flagged": 0
       },
       "connected_action": {
         "type": "tab",
         "target": "analytical",
-        "label_fi": "Avaa kampanja-analyysi",
-        "label_en": "Open Campaign Analysis"
+        "label_fi": "Avaa uhkakorrelointi",
+        "label_en": "Open Threat Correlation"
       },
       "automation_cadence": "6h daemon"
     },
@@ -2486,7 +2435,7 @@
       "backend_module": "monitor.gov_compliance",
       "automated": true,
       "status": "active_verified",
-      "last_executed_utc": "2026-12-28T18:39:27Z",
+      "last_executed_utc": "2026-12-28T20:29:45Z",
       "execution_ms": 0.01,
       "summary_fi": "DoH DNSSEC -luottamustarkistus (cariointel.com): Monitoring Active — Enable DNSSEC in Lovable DNS.",
       "summary_en": "DoH DNSSEC trust verifier (cariointel.com): Monitoring Active — Enable DNSSEC in Lovable DNS.",
@@ -2518,21 +2467,23 @@
       "backend_module": "monitor.attack_path",
       "automated": true,
       "status": "active_verified",
-      "last_executed_utc": "2026-12-28T18:39:27Z",
+      "last_executed_utc": "2026-12-28T20:29:45Z",
       "execution_ms": 0.01,
-      "summary_fi": "Taloudellinen FAIR-riskianalyysi: arvioitu vuotuinen altistus 60 000–210 000 € / v (2 hyökkäyspolkua  3 ROI-korjausta).",
-      "summary_en": "FAIR risk analytics: annual exposure €60,000–€210,000/yr across 2 attack paths.",
+      "summary_fi": "Hyökkääjän reittigraafi mallinnettu (2 realistista hyökkäyspolkua kohteeseen cariointel.com).",
+      "summary_en": "Adversarial attack-path graph modeled (2 paths for cariointel.com).",
       "evidence": {
-        "eur_exposure_low": 60000,
-        "eur_exposure_high": 210000,
-        "attack_paths": 2,
-        "roi_fixes": 3
+        "model": "attack_path_graph",
+        "attack_paths_count": 2,
+        "top_paths": [
+          "Suora johdon verkkotunnusväärennös → Kiireellinen tilisiirtopetos",
+          "Kiristyshaittaohjelma- ja stealer-verkosto → Tilikaappaus"
+        ]
       },
       "connected_action": {
         "type": "feed",
         "target": "https://cariointelligence-cmd.github.io/cario-shield-portal/board.html",
-        "label_fi": "Avaa taloudellinen riskisimulaattori",
-        "label_en": "Open Risk Simulator"
+        "label_fi": "Avaa johdon riskinäkymä",
+        "label_en": "Open Executive Risk"
       },
       "automation_cadence": "6h daemon"
     },
@@ -2551,11 +2502,12 @@
       "backend_module": "monitor.gov_compliance",
       "automated": true,
       "status": "active_verified",
-      "last_executed_utc": "2026-12-28T18:39:27Z",
-      "execution_ms": 0.01,
-      "summary_fi": "Viranomais- ja kypsyyspisteytys (NIS2 / ISO 27001 / DORA / ENISA): keskiarvo 74.2 % (4 viitekehystä arvioitu).",
-      "summary_en": "NIS2/ISO/DORA/ENISA maturity scoring: average 74.2% across 4 frameworks.",
+      "last_executed_utc": "2026-12-28T20:29:45Z",
+      "execution_ms": 0.02,
+      "summary_fi": "NIS2 / ISO 27001 / DORA -vaatimustenmukaisuuspisteytys: keskiarvo 74.2 % (4 viitekehystä arvioitu).",
+      "summary_en": "NIS2/ISO 27001/DORA compliance scoring: average 74.2% across 4 frameworks.",
       "evidence": {
+        "assessment": "regulatory_frameworks",
         "average_pct": 74.2,
         "frameworks": [
           {
@@ -2595,25 +2547,23 @@
       "backend_module": "monitor.ransomware_watch",
       "automated": true,
       "status": "active_verified",
-      "last_executed_utc": "2026-12-28T18:39:27Z",
-      "execution_ms": 0.0,
-      "summary_fi": "Emerging Threats C2- ja OpenPhish-syötteet aktiivinen: 1889 C2 IP-osoitetta seurannassa (500 estolistalla), 15 viranomaistiedotetta, 3/5 lähdettä vastasi.",
-      "summary_en": "Emerging Threats C2- ja OpenPhish-syötteet active: 1889 C2 IPs tracked (500 published), 15 advisories.",
+      "last_executed_utc": "2026-12-28T20:29:45Z",
+      "execution_ms": 0.01,
+      "summary_fi": "Emerging Threats C2 (1865 IP:tä) & OpenPhish (123 kalasteludomainia): 5/5 lähdettä kunnossa.",
+      "summary_en": "Emerging Threats C2 (1865 IPs) & OpenPhish (123 phishing domains).",
       "evidence": {
-        "c2_ips_total": 1889,
-        "c2_ips_published": 500,
-        "advisories_count": 15,
-        "sources_ok": 3,
-        "sources_total": 5,
-        "updated_at": "2026-12-28 17:59 EET (UTC+2)"
+        "emerging_threats_ips": 1865,
+        "openphish_domains": 123,
+        "sources_ok": 5,
+        "sources_total": 5
       },
       "connected_action": {
         "type": "feed",
         "target": "https://cariointelligence-cmd.github.io/cario-shield-portal/feeds/blocked_ips.txt",
-        "label_fi": "Avaa C2 IP -estolista",
-        "label_en": "Open C2 IP Feed"
+        "label_fi": "Avaa estolista",
+        "label_en": "Open Blocklist"
       },
-      "automation_cadence": "4h GitHub Actions + 6h daemon"
+      "automation_cadence": "Paikallinen 6 h automaatio (daemon)"
     },
     {
       "feature_code": "F073",
@@ -2630,32 +2580,27 @@
       "backend_module": "monitor.mitre_engine",
       "automated": true,
       "status": "active_verified",
-      "last_executed_utc": "2026-12-28T18:39:27Z",
-      "execution_ms": 0.0,
-      "summary_fi": "MITRE ATT&CK -analytiikka aktiivinen: 13 tekniikkaa kartoitettu (9 suojattu, 1 altistunut), Navigator v4.5 JSON julkaistu.",
-      "summary_en": "MITRE ATT&CK analytics live: 13 techniques mapped (9 defended, 1 exposed).",
+      "last_executed_utc": "2026-12-28T20:29:45Z",
+      "execution_ms": 0.01,
+      "summary_fi": "MITRE ATT&CK Navigator v4.5 JSON -vienti valmis (5 Kt, SHA-256: 7221281c87b228c5).",
+      "summary_en": "MITRE Navigator v4.5 JSON export ready (5 KB).",
       "evidence": {
-        "mitre_summary": {
-          "total": 13,
-          "defended": 9,
-          "partial": 3,
-          "exposed": 1
-        },
-        "tactics_count": 6,
+        "analytic": "navigator_v45_export",
         "navigator_feed": {
           "exists": true,
           "file": "mitre_navigator.json",
           "url": "https://cariointelligence-cmd.github.io/cario-shield-portal/feeds/mitre_navigator.json",
           "bytes": 5121,
           "lines": 196,
-          "sha256_prefix": "d4e779dff591b163"
-        }
+          "sha256_prefix": "7221281c87b228c5"
+        },
+        "techniques_exported": 13
       },
       "connected_action": {
         "type": "feed",
         "target": "https://cariointelligence-cmd.github.io/cario-shield-portal/feeds/mitre_navigator.json",
-        "label_fi": "Lataa MITRE Navigator JSON",
-        "label_en": "Download MITRE JSON"
+        "label_fi": "Lataa Navigator JSON",
+        "label_en": "Download Navigator JSON"
       },
       "automation_cadence": "6h daemon"
     },
@@ -2674,32 +2619,21 @@
       "backend_module": "monitor.mitre_engine",
       "automated": true,
       "status": "active_verified",
-      "last_executed_utc": "2026-12-28T18:39:27Z",
-      "execution_ms": 0.0,
-      "summary_fi": "MITRE ATT&CK -analytiikka aktiivinen: 13 tekniikkaa kartoitettu (9 suojattu, 1 altistunut), Navigator v4.5 JSON julkaistu.",
-      "summary_en": "MITRE ATT&CK analytics live: 13 techniques mapped (9 defended, 1 exposed).",
+      "last_executed_utc": "2026-12-28T20:29:45Z",
+      "execution_ms": 0.01,
+      "summary_fi": "Hyökkäysketjun puolustusaukkojen analyysi: kattavuus 69.2 % (1 kriittistä aukkoa ja 3 vahvistettavaa tekniikkaa).",
+      "summary_en": "Kill-chain defense gap analysis: 69.2% defended (1 exposed, 3 partial).",
       "evidence": {
-        "mitre_summary": {
-          "total": 13,
-          "defended": 9,
-          "partial": 3,
-          "exposed": 1
-        },
-        "tactics_count": 6,
-        "navigator_feed": {
-          "exists": true,
-          "file": "mitre_navigator.json",
-          "url": "https://cariointelligence-cmd.github.io/cario-shield-portal/feeds/mitre_navigator.json",
-          "bytes": 5121,
-          "lines": 196,
-          "sha256_prefix": "d4e779dff591b163"
-        }
+        "analytic": "kill_chain_gap_analysis",
+        "defense_coverage_pct": 69.2,
+        "gaps_exposed": 1,
+        "gaps_partial": 3
       },
       "connected_action": {
         "type": "tab",
         "target": "analytical",
-        "label_fi": "Avaa MITRE-kartta",
-        "label_en": "Open MITRE Matrix"
+        "label_fi": "Näytä puolustusaukot",
+        "label_en": "View Defense Gaps"
       },
       "automation_cadence": "6h daemon"
     },
@@ -2718,33 +2652,23 @@
       "backend_module": "monitor.threat_correlation",
       "automated": true,
       "status": "active_verified",
-      "last_executed_utc": "2026-12-28T18:39:27Z",
-      "execution_ms": 0.0,
-      "summary_fi": "Uhkakorrelointi aktiivinen kohteelle cariointel.com: 1 tunnistettua uhkakampanjaa, 25 domainia analysoitu monisignaalisesti.",
-      "summary_en": "Threat correlation active for cariointel.com: 1 campaigns clustered across 25 watchlist domains.",
+      "last_executed_utc": "2026-12-28T20:29:45Z",
+      "execution_ms": 0.01,
+      "summary_fi": "Uhkakampanjoiden ryhmittely (cariointel.com): 1 erillistä kampanjaklusteria tunnistettu 25 domainin joukosta.",
+      "summary_en": "Threat campaign clustering: 1 clusters across 25 domains.",
       "evidence": {
-        "domain": "cariointel.com",
+        "detector": "campaign_clustering",
+        "target_domain": "cariointel.com",
         "campaigns_clustered": 1,
-        "watchlist_analyzed": 25,
-        "similarity_probe": {
-          "target_domain": "cariointel.com",
-          "candidate_domain": "cari0intel.com",
-          "normalized_candidate": "cariointel",
-          "damerau_levenshtein_raw": 1,
-          "damerau_levenshtein_normalized": 0,
-          "jaro_winkler": 1.0,
-          "phonetic_match": true,
-          "keyboard_adjacent_typo": false,
-          "homoglyph_detected": true,
-          "brand_token_embedded": true,
-          "composite_similarity_score": 100
-        }
+        "campaign_ids": [
+          "CMP-2026-01"
+        ]
       },
       "connected_action": {
         "type": "tab",
         "target": "analytical",
-        "label_fi": "Avaa kampanja-analyysi",
-        "label_en": "Open Campaign Analysis"
+        "label_fi": "Avaa uhkakorrelointi",
+        "label_en": "Open Threat Correlation"
       },
       "automation_cadence": "6h daemon"
     },
@@ -2763,33 +2687,21 @@
       "backend_module": "monitor.threat_correlation",
       "automated": true,
       "status": "active_verified",
-      "last_executed_utc": "2026-12-28T18:39:27Z",
-      "execution_ms": 0.0,
-      "summary_fi": "Uhkakorrelointi aktiivinen kohteelle cariointel.com: 1 tunnistettua uhkakampanjaa, 25 domainia analysoitu monisignaalisesti.",
-      "summary_en": "Threat correlation active for cariointel.com: 1 campaigns clustered across 25 watchlist domains.",
+      "last_executed_utc": "2026-12-28T20:29:45Z",
+      "execution_ms": 0.01,
+      "summary_fi": "Hyökkäysketjun etenemistodennäköisyys laskettu (1 kampanjaa, korkein todennäköisyys 0.0 %).",
+      "summary_en": "Kill-chain progression probability computed (1 campaigns, max 0.0%).",
       "evidence": {
-        "domain": "cariointel.com",
-        "campaigns_clustered": 1,
-        "watchlist_analyzed": 25,
-        "similarity_probe": {
-          "target_domain": "cariointel.com",
-          "candidate_domain": "cari0intel.com",
-          "normalized_candidate": "cariointel",
-          "damerau_levenshtein_raw": 1,
-          "damerau_levenshtein_normalized": 0,
-          "jaro_winkler": 1.0,
-          "phonetic_match": true,
-          "keyboard_adjacent_typo": false,
-          "homoglyph_detected": true,
-          "brand_token_embedded": true,
-          "composite_similarity_score": 100
-        }
+        "detector": "kill_chain_progression",
+        "target_domain": "cariointel.com",
+        "campaigns_scored": 1,
+        "max_progression_pct": 0.0
       },
       "connected_action": {
         "type": "tab",
         "target": "analytical",
-        "label_fi": "Avaa kampanja-analyysi",
-        "label_en": "Open Campaign Analysis"
+        "label_fi": "Avaa uhkakorrelointi",
+        "label_en": "Open Threat Correlation"
       },
       "automation_cadence": "6h daemon"
     },
@@ -2808,21 +2720,21 @@
       "backend_module": "monitor.attack_path",
       "automated": true,
       "status": "active_verified",
-      "last_executed_utc": "2026-12-28T18:39:27Z",
-      "execution_ms": 0.0,
-      "summary_fi": "Taloudellinen FAIR-riskianalyysi: arvioitu vuotuinen altistus 60 000–210 000 € / v (2 hyökkäyspolkua  3 ROI-korjausta).",
-      "summary_en": "FAIR risk analytics: annual exposure €60,000–€210,000/yr across 2 attack paths.",
+      "last_executed_utc": "2026-12-28T20:29:45Z",
+      "execution_ms": 0.01,
+      "summary_fi": "FAIR-mallin mukainen vuotuinen odotettu tappio (ALE): mediaani 135 000 € / v (haarukka 60 000–210 000 €).",
+      "summary_en": "FAIR quantitative ALE: median €135,000/yr (range €60,000–€210,000).",
       "evidence": {
-        "eur_exposure_low": 60000,
-        "eur_exposure_high": 210000,
-        "attack_paths": 2,
-        "roi_fixes": 3
+        "model": "fair_ale_eur",
+        "ale_low_eur": 60000,
+        "ale_median_eur": 135000,
+        "ale_high_eur": 210000
       },
       "connected_action": {
         "type": "feed",
         "target": "https://cariointelligence-cmd.github.io/cario-shield-portal/board.html",
-        "label_fi": "Avaa taloudellinen riskisimulaattori",
-        "label_en": "Open Risk Simulator"
+        "label_fi": "Avaa johdon riskinäkymä",
+        "label_en": "Open Executive Risk"
       },
       "automation_cadence": "6h daemon"
     },
@@ -2841,21 +2753,20 @@
       "backend_module": "monitor.attack_path",
       "automated": true,
       "status": "active_verified",
-      "last_executed_utc": "2026-12-28T18:39:27Z",
-      "execution_ms": 0.0,
-      "summary_fi": "Taloudellinen FAIR-riskianalyysi: arvioitu vuotuinen altistus 60 000–210 000 € / v (2 hyökkäyspolkua  3 ROI-korjausta).",
-      "summary_en": "FAIR risk analytics: annual exposure €60,000–€210,000/yr across 2 attack paths.",
+      "last_executed_utc": "2026-12-28T20:29:45Z",
+      "execution_ms": 0.01,
+      "summary_fi": "Korjaustoimenpiteiden ROI-simulaattori: 3 vaikuttavinta korjausta pisteytetty (ykköskohde: Ota käyttöön DMARC p=reject + SPF -all (Lovable DNS)).",
+      "summary_en": "Remediation ROI simulator: 3 prioritized fixes (top: Ota käyttöön DMARC p=reject + SPF -all (Lovable DNS)).",
       "evidence": {
-        "eur_exposure_low": 60000,
-        "eur_exposure_high": 210000,
-        "attack_paths": 2,
-        "roi_fixes": 3
+        "model": "remediation_roi",
+        "roi_fixes_count": 3,
+        "top_roi_fix": "Ota käyttöön DMARC p=reject + SPF -all (Lovable DNS)"
       },
       "connected_action": {
         "type": "feed",
         "target": "https://cariointelligence-cmd.github.io/cario-shield-portal/board.html",
-        "label_fi": "Avaa taloudellinen riskisimulaattori",
-        "label_en": "Open Risk Simulator"
+        "label_fi": "Avaa johdon riskinäkymä",
+        "label_en": "Open Executive Risk"
       },
       "automation_cadence": "6h daemon"
     },
@@ -2874,7 +2785,7 @@
       "backend_module": "monitor.gov_compliance",
       "automated": true,
       "status": "active_verified",
-      "last_executed_utc": "2026-12-28T18:39:27Z",
+      "last_executed_utc": "2026-12-28T20:29:45Z",
       "execution_ms": 0.0,
       "summary_fi": "BGP / ASN / RPKI ROA -reittikaappausvalvonta aktiivinen (cariointel.com): Monitoring Active — Enable DNSSEC in Lovable DNS.",
       "summary_en": "BGP/ASN/RPKI ROA route hijack monitor active (cariointel.com).",
@@ -2906,9 +2817,9 @@
       "backend_module": "monitor.gov_compliance",
       "automated": true,
       "status": "active_verified",
-      "last_executed_utc": "2026-12-28T18:39:27Z",
-      "execution_ms": 0.0,
-      "summary_fi": "Täysi OASIS STIX 2.1 -graafipaketti julkaistu (378 Kt, SHA-256: 4d864ec8e025f095).",
+      "last_executed_utc": "2026-12-28T20:29:45Z",
+      "execution_ms": 0.01,
+      "summary_fi": "Täysi OASIS STIX 2.1 -graafipaketti julkaistu (378 Kt, SHA-256: befee4b961c65a4d).",
       "summary_en": "Full OASIS STIX 2.1 graph bundle published (378 KB).",
       "evidence": {
         "exists": true,
@@ -2916,7 +2827,9 @@
         "url": "https://cariointelligence-cmd.github.io/cario-shield-portal/feeds/stix21_bundle.json",
         "bytes": 388021,
         "lines": 10266,
-        "sha256_prefix": "4d864ec8e025f095"
+        "sha256_prefix": "befee4b961c65a4d",
+        "spec_version": "2.1",
+        "graph_scope": "identity+indicator+infrastructure+relationship"
       },
       "connected_action": {
         "type": "feed",
@@ -2941,9 +2854,9 @@
       "backend_module": "monitor.gov_compliance",
       "automated": true,
       "status": "active_verified",
-      "last_executed_utc": "2026-12-28T18:39:27Z",
+      "last_executed_utc": "2026-12-28T20:29:45Z",
       "execution_ms": 0.0,
-      "summary_fi": "MISP-yhteensopiva uhkatietotapahtuma julkaistu (62 Kt, SHA-256: 84ff5f5c331d5191).",
+      "summary_fi": "MISP-yhteensopiva uhkatietotapahtuma julkaistu (62 Kt, SHA-256: 5b7018983138df63).",
       "summary_en": "MISP threat-sharing JSON event published (62 KB).",
       "evidence": {
         "exists": true,
@@ -2951,7 +2864,7 @@
         "url": "https://cariointelligence-cmd.github.io/cario-shield-portal/feeds/misp_event.json",
         "bytes": 64464,
         "lines": 2023,
-        "sha256_prefix": "84ff5f5c331d5191"
+        "sha256_prefix": "5b7018983138df63"
       },
       "connected_action": {
         "type": "feed",
@@ -2976,17 +2889,17 @@
       "backend_module": "monitor.gov_compliance",
       "automated": true,
       "status": "active_verified",
-      "last_executed_utc": "2026-12-28T18:39:27Z",
+      "last_executed_utc": "2026-12-28T20:29:45Z",
       "execution_ms": 0.0,
-      "summary_fi": "Sigma SIEM YAML -tunnistussäännöt generoitu (139 riviä, 3647 tavua).",
+      "summary_fi": "Sigma SIEM YAML -tunnistussäännöt generoitu (139 riviä, 3646 tavua).",
       "summary_en": "Sigma SIEM YAML detection rules generated (139 lines).",
       "evidence": {
         "exists": true,
         "file": "sigma_rules.yml",
         "url": "https://cariointelligence-cmd.github.io/cario-shield-portal/feeds/sigma_rules.yml",
-        "bytes": 3647,
+        "bytes": 3646,
         "lines": 139,
-        "sha256_prefix": "8e0156930ad8a835"
+        "sha256_prefix": "6ca6ee20e0624ca9"
       },
       "connected_action": {
         "type": "feed",
@@ -3011,7 +2924,7 @@
       "backend_module": "monitor.gov_compliance",
       "automated": true,
       "status": "active_verified",
-      "last_executed_utc": "2026-12-28T18:39:27Z",
+      "last_executed_utc": "2026-12-28T20:29:45Z",
       "execution_ms": 0.0,
       "summary_fi": "Automaattisesti päivittyvä YARA-sääntökokoelma julkaistu (34 riviä, 1350 tavua).",
       "summary_en": "Auto-updating YARA enterprise ruleset published (34 lines).",
@@ -3021,7 +2934,9 @@
         "url": "https://cariointelligence-cmd.github.io/cario-shield-portal/feeds/yara_rules.yar",
         "bytes": 1350,
         "lines": 34,
-        "sha256_prefix": "99e190cb2e308ede"
+        "sha256_prefix": "99e190cb2e308ede",
+        "scope": "enterprise_bec_and_lookalike_yara",
+        "auto_regenerated": true
       },
       "connected_action": {
         "type": "feed",
@@ -3046,7 +2961,7 @@
       "backend_module": "monitor.gov_compliance",
       "automated": true,
       "status": "active_verified",
-      "last_executed_utc": "2026-12-28T18:39:27Z",
+      "last_executed_utc": "2026-12-28T20:29:45Z",
       "execution_ms": 0.0,
       "summary_fi": "Kansallisen CSIRT-viranomaisen (Traficom NCSC-FI) 24h-ilmoituspohja valmiina live-tiedoilla.",
       "summary_en": "National CSIRT (Traficom NCSC-FI) 24h notification generator ready.",
@@ -3059,7 +2974,7 @@
           "url": "https://cariointelligence-cmd.github.io/cario-shield-portal/feeds/csirt_24h_report.json",
           "bytes": 1350,
           "lines": 35,
-          "sha256_prefix": "ee9a190bd43da74d"
+          "sha256_prefix": "0e413c11224d2a7a"
         }
       },
       "connected_action": {
@@ -3085,7 +3000,7 @@
       "backend_module": "monitor.gov_compliance",
       "automated": true,
       "status": "active_verified",
-      "last_executed_utc": "2026-12-28T18:39:27Z",
+      "last_executed_utc": "2026-12-28T20:29:45Z",
       "execution_ms": 0.0,
       "summary_fi": "Kansallisen CSIRT-viranomaisen (Traficom NCSC-FI) 72h-ilmoituspohja valmiina live-tiedoilla.",
       "summary_en": "National CSIRT (Traficom NCSC-FI) 72h notification generator ready.",
@@ -3098,7 +3013,7 @@
           "url": "https://cariointelligence-cmd.github.io/cario-shield-portal/feeds/csirt_24h_report.json",
           "bytes": 1350,
           "lines": 35,
-          "sha256_prefix": "ee9a190bd43da74d"
+          "sha256_prefix": "0e413c11224d2a7a"
         }
       },
       "connected_action": {
@@ -3124,7 +3039,7 @@
       "backend_module": "monitor.gov_compliance",
       "automated": true,
       "status": "active_verified",
-      "last_executed_utc": "2026-12-28T18:39:27Z",
+      "last_executed_utc": "2026-12-28T20:29:45Z",
       "execution_ms": 0.0,
       "summary_fi": "SHA-256 Merkle-puu + HMAC -todisteholvi varmennettu: 19 syötettä ja 21 dokumenttia tiivistevarmennettu.",
       "summary_en": "SHA-256 Merkle + HMAC forensic evidence locker verified across 19 feeds & 21 docs.",
@@ -3156,32 +3071,21 @@
       "backend_module": "monitor.gov_compliance",
       "automated": true,
       "status": "active_verified",
-      "last_executed_utc": "2026-12-28T18:39:27Z",
+      "last_executed_utc": "2026-12-28T20:29:45Z",
       "execution_ms": 0.01,
-      "summary_fi": "Viranomais- ja kypsyyspisteytys (NIS2 / ISO 27001 / DORA / ENISA): keskiarvo 74.2 % (4 viitekehystä arvioitu).",
-      "summary_en": "NIS2/ISO/DORA/ENISA maturity scoring: average 74.2% across 4 frameworks.",
+      "summary_fi": "ENISA 5-portainen kypsyystaso: Taso 3/5 (74.2 %), matkaa tasolle 5 yhteensä 15.8 prosenttiyksikköä.",
+      "summary_en": "ENISA 5-level maturity assessment: Level 3/5 (74.2%).",
       "evidence": {
-        "average_pct": 74.2,
-        "frameworks": [
-          {
-            "EU 2022/2555": 69
-          },
-          {
-            "Annex A.5 / A.8": 67
-          },
-          {
-            "EU 2022/2554": 69
-          },
-          {
-            "NCSC-FI / CERT-EU": 92
-          }
-        ]
+        "assessment": "enisa_5level_maturity",
+        "maturity_level": 3,
+        "maturity_pct": 74.2,
+        "gap_to_level5_pct": 15.8
       },
       "connected_action": {
         "type": "feed",
         "target": "https://cariointelligence-cmd.github.io/cario-shield-portal/board.html",
-        "label_fi": "Avaa NIS2-valmiusraportti",
-        "label_en": "Open NIS2 Readiness"
+        "label_fi": "Avaa kypsyysarvio",
+        "label_en": "Open Maturity View"
       },
       "automation_cadence": "6h daemon"
     },
@@ -3200,13 +3104,13 @@
       "backend_module": "monitor.intelligence_engine",
       "automated": true,
       "status": "active_verified",
-      "last_executed_utc": "2026-12-28T18:39:27Z",
+      "last_executed_utc": "2026-12-28T20:29:45Z",
       "execution_ms": 0.01,
-      "summary_fi": "Selkokielinen johdon tilannekuva generoitu live-tiedoista (puolustustaso 54/100, 5 priorisoitua toimenpidettä).",
-      "summary_en": "Plain-language executive brief generated (5 priority actions).",
+      "summary_fi": "Selkokielinen johdon tilannekuva generoitu live-tiedoista (puolustustaso 54/100, 6 priorisoitua toimenpidettä).",
+      "summary_en": "Plain-language executive brief generated (6 priority actions).",
       "evidence": {
         "defense_score": 54,
-        "priority_actions": 5,
+        "priority_actions": 6,
         "feed": "https://cariointelligence-cmd.github.io/cario-shield-portal/feeds/intelligence_v5.json"
       },
       "connected_action": {
@@ -3232,14 +3136,14 @@
       "backend_module": "monitor.intelligence_engine",
       "automated": true,
       "status": "active_verified",
-      "last_executed_utc": "2026-12-28T18:39:27Z",
+      "last_executed_utc": "2026-12-28T20:29:45Z",
       "execution_ms": 0.0,
       "summary_fi": "Kopioitavat DNS-korjausohjeet generoitu kohteelle cariointel.com (Lovable DNS).",
       "summary_en": "Copy-ready DNS remediation kit generated for cariointel.com.",
       "evidence": {
         "domain": "cariointel.com",
         "dns_provider": "Lovable DNS",
-        "priority_actions": 5
+        "priority_actions": 6
       },
       "connected_action": {
         "type": "tab",
@@ -3264,7 +3168,7 @@
       "backend_module": "monitor.intelligence_engine",
       "automated": true,
       "status": "active_verified",
-      "last_executed_utc": "2026-12-28T18:39:27Z",
+      "last_executed_utc": "2026-12-28T20:29:45Z",
       "execution_ms": 0.0,
       "summary_fi": "Interaktiivinen korjausvaikutus- ja riskisimulaattori aktiivinen (0 skenaariota).",
       "summary_en": "Interactive What-If score simulator active (0 scenarios).",
@@ -3295,12 +3199,12 @@
       "backend_module": "monitor.intelligence_engine",
       "automated": true,
       "status": "active_verified",
-      "last_executed_utc": "2026-12-28T18:39:27Z",
-      "execution_ms": 0.0,
-      "summary_fi": "Priorisoitu korjaustoimenpidelista laskettu: 5 toimenpidettä järjestetty riskinvähennyksen mukaan.",
-      "summary_en": "Priority ROI action queue computed (5 actions).",
+      "last_executed_utc": "2026-12-28T20:29:45Z",
+      "execution_ms": 0.01,
+      "summary_fi": "Priorisoitu korjaustoimenpidelista laskettu: 6 toimenpidettä järjestetty riskinvähennyksen mukaan.",
+      "summary_en": "Priority ROI action queue computed (6 actions).",
       "evidence": {
-        "actions_count": 5,
+        "actions_count": 6,
         "top_action": "Lisää DMARC-sähköpostisuojaus verkkotunnukselle cariointel.com"
       },
       "connected_action": {
@@ -3326,21 +3230,21 @@
       "backend_module": "monitor.intelligence_engine",
       "automated": true,
       "status": "active_verified",
-      "last_executed_utc": "2026-12-28T18:39:27Z",
-      "execution_ms": 0.0,
-      "summary_fi": "Bayesilainen uhka-arviointi ja nimiyhteensattumien vaimennus aktiivinen (2 arvioitua domainia, 0 % virhehälytys).",
-      "summary_en": "Bayesian threat probability & collision dampening active (2 domains assessed).",
+      "last_executed_utc": "2026-12-28T20:29:45Z",
+      "execution_ms": 0.01,
+      "summary_fi": "Bayesilainen jälkitodennäköisyyskalibraattori: 2 domainia pisteytetty monisignaalisesti.",
+      "summary_en": "Bayesian posterior probability calibrator scored 2 domains.",
       "evidence": {
+        "model": "bayesian_posterior",
         "domains_assessed": 2,
-        "fp_immunity": {
-          "client_slug": "cariointel.com",
-          "learned_count": 2,
-          "learned_domains": [
-            "ariointel.com",
-            "caiointel.com"
-          ]
-        },
-        "feed": "https://cariointelligence-cmd.github.io/cario-shield-portal/feeds/intelligence_v5.json"
+        "sample_posteriors": [
+          {
+            "ariointel.com": 0
+          },
+          {
+            "caiointel.com": 0
+          }
+        ]
       },
       "connected_action": {
         "type": "tab",
@@ -3365,27 +3269,20 @@
       "backend_module": "monitor.intelligence_engine",
       "automated": true,
       "status": "active_verified",
-      "last_executed_utc": "2026-12-28T18:39:27Z",
-      "execution_ms": 0.0,
-      "summary_fi": "Bayesilainen uhka-arviointi ja nimiyhteensattumien vaimennus aktiivinen (2 arvioitua domainia, 0 % virhehälytys).",
-      "summary_en": "Bayesian threat probability & collision dampening active (2 domains assessed).",
+      "last_executed_utc": "2026-12-28T20:29:45Z",
+      "execution_ms": 0.01,
+      "summary_fi": "Selitettävä tekijäkohtainen riskiperustelu (XAI): 6 yksittäistä todistetekijää laskettu 2 domainille.",
+      "summary_en": "Explainable threat factor attribution: 6 evidence factors across 2 domains.",
       "evidence": {
-        "domains_assessed": 2,
-        "fp_immunity": {
-          "client_slug": "cariointel.com",
-          "learned_count": 2,
-          "learned_domains": [
-            "ariointel.com",
-            "caiointel.com"
-          ]
-        },
-        "feed": "https://cariointelligence-cmd.github.io/cario-shield-portal/feeds/intelligence_v5.json"
+        "model": "explainable_factor_attribution",
+        "domains_explained": 2,
+        "total_factors": 6
       },
       "connected_action": {
         "type": "tab",
         "target": "watchlist",
-        "label_fi": "Näytä Bayes-arviot",
-        "label_en": "View Bayesian Scores"
+        "label_fi": "Näytä riskiperustelut",
+        "label_en": "View Factor Attribution"
       },
       "automation_cadence": "6h daemon"
     },
@@ -3404,13 +3301,28 @@
       "backend_module": "monitor.intelligence_engine",
       "automated": true,
       "status": "active_verified",
-      "last_executed_utc": "2026-12-28T18:39:27Z",
+      "last_executed_utc": "2026-12-28T20:29:45Z",
       "execution_ms": 0.01,
-      "summary_fi": "Toimittajahuijausten leviämis- ja prosessivaikutusanalyysi laskettu 4 toimittajalle.",
-      "summary_en": "Vendor contagion & workflow impact model computed for 4 vendors.",
+      "summary_fi": "Toimittajahuijausten leviämismalli laskettu 4 toimittajalle (0 korkean riskin toimittajaa).",
+      "summary_en": "Vendor compromise contagion model computed for 4 vendors (0 high risk).",
       "evidence": {
+        "model": "vendor_contagion_scores",
         "vendors_modeled": 4,
-        "high_risk_vendors": 0
+        "high_risk_vendors": 0,
+        "scores": [
+          {
+            "lovable.dev": 42
+          },
+          {
+            "google.com": 41
+          },
+          {
+            "stripe.com": 40
+          },
+          {
+            "resend.com": 36
+          }
+        ]
       },
       "connected_action": {
         "type": "tab",
@@ -3435,19 +3347,20 @@
       "backend_module": "monitor.intelligence_engine",
       "automated": true,
       "status": "active_verified",
-      "last_executed_utc": "2026-12-28T18:39:27Z",
-      "execution_ms": 0.0,
-      "summary_fi": "Toimittajahuijausten leviämis- ja prosessivaikutusanalyysi laskettu 4 toimittajalle.",
-      "summary_en": "Vendor contagion & workflow impact model computed for 4 vendors.",
+      "last_executed_utc": "2026-12-28T20:29:45Z",
+      "execution_ms": 0.01,
+      "summary_fi": "Toimittajien maksu- ja laskutusprosessivaikutukset kartoitettu 4 toimittajalle (0 riippuvaista työnkulkua).",
+      "summary_en": "Vendor workflow impact mapping computed across 4 vendors (0 workflows).",
       "evidence": {
-        "vendors_modeled": 4,
-        "high_risk_vendors": 0
+        "model": "vendor_workflow_mapping",
+        "vendors_mapped": 4,
+        "impacted_workflows_total": 0
       },
       "connected_action": {
         "type": "tab",
         "target": "vendors",
-        "label_fi": "Avaa toimittaja-analyysi",
-        "label_en": "Open Vendor Contagion"
+        "label_fi": "Näytä prosessivaikutukset",
+        "label_en": "View Workflow Impact"
       },
       "automation_cadence": "6h daemon"
     },
@@ -3466,20 +3379,22 @@
       "backend_module": "monitor.anomaly_engine",
       "automated": true,
       "status": "active_verified",
-      "last_executed_utc": "2026-12-28T18:39:27Z",
-      "execution_ms": 0.01,
-      "summary_fi": "Poikkeama- ja kaappausvalvonta aktiivinen kohteelle cariointel.com: 0 poikkeamaa havaittu viimeisimmällä kierroksella.",
-      "summary_en": "Behavioral anomaly & hijack guard active for cariointel.com: 0 anomalies detected.",
+      "last_executed_utc": "2026-12-28T20:29:45Z",
+      "execution_ms": 0.05,
+      "summary_fi": "Historiallinen dns-perustaso (cariointel.com): 0 poikkeamaa — 7 aikasarjakuvaa tallennettu.",
+      "summary_en": "baseline_snapshots for cariointel.com: 0 anomalies (7 baseline snapshots).",
       "evidence": {
+        "detector": "baseline_snapshots",
         "domain": "cariointel.com",
-        "anomalies_detected": 0,
-        "baseline_ready": true,
-        "snapshots": 6
+        "detector_anomalies": 0,
+        "total_anomalies": 1,
+        "baseline_snapshots": 7,
+        "baseline_metric": "7 aikasarjakuvaa tallennettu"
       },
       "connected_action": {
         "type": "tab",
         "target": "surface",
-        "label_fi": "Avaa DNS- ja poikkeamavalvonta",
+        "label_fi": "Avaa poikkeamavalvonta",
         "label_en": "Open Anomaly Monitor"
       },
       "automation_cadence": "6h daemon"
@@ -3499,11 +3414,12 @@
       "backend_module": "monitor.anomaly_engine",
       "automated": true,
       "status": "active_verified",
-      "last_executed_utc": "2026-12-28T18:39:27Z",
+      "last_executed_utc": "2026-12-28T20:29:45Z",
       "execution_ms": 0.0,
       "summary_fi": "Itseoppiva virhehälytysten estorekisteri aktiivinen: 2 sallittua nimiyhteensattumaa suojattu.",
       "summary_en": "Self-learning FP immunity registry active (2 protected).",
       "evidence": {
+        "detector": "fp_immunity_registry",
         "filtered_unrelated": 2,
         "fp_immunity": {
           "client_slug": "cariointel.com",
@@ -3537,20 +3453,22 @@
       "backend_module": "monitor.anomaly_engine",
       "automated": true,
       "status": "active_verified",
-      "last_executed_utc": "2026-12-28T18:39:27Z",
-      "execution_ms": 0.0,
-      "summary_fi": "Poikkeama- ja kaappausvalvonta aktiivinen kohteelle cariointel.com: 0 poikkeamaa havaittu viimeisimmällä kierroksella.",
-      "summary_en": "Behavioral anomaly & hijack guard active for cariointel.com: 0 anomalies detected.",
+      "last_executed_utc": "2026-12-28T20:29:45Z",
+      "execution_ms": 0.02,
+      "summary_fi": "Hiljainen mx-kaappausvahti (cariointel.com): 0 poikkeamaa — MX-tietueet vakaat kohteelle cariointel.com.",
+      "summary_en": "mx_hijack_watch for cariointel.com: 0 anomalies (7 baseline snapshots).",
       "evidence": {
+        "detector": "mx_hijack_watch",
         "domain": "cariointel.com",
-        "anomalies_detected": 0,
-        "baseline_ready": true,
-        "snapshots": 6
+        "detector_anomalies": 0,
+        "total_anomalies": 1,
+        "baseline_snapshots": 7,
+        "baseline_metric": "MX-tietueet vakaat kohteelle cariointel.com"
       },
       "connected_action": {
         "type": "tab",
         "target": "surface",
-        "label_fi": "Avaa DNS- ja poikkeamavalvonta",
+        "label_fi": "Avaa poikkeamavalvonta",
         "label_en": "Open Anomaly Monitor"
       },
       "automation_cadence": "6h daemon"
@@ -3570,20 +3488,22 @@
       "backend_module": "monitor.anomaly_engine",
       "automated": true,
       "status": "active_verified",
-      "last_executed_utc": "2026-12-28T18:39:27Z",
-      "execution_ms": 0.0,
-      "summary_fi": "Poikkeama- ja kaappausvalvonta aktiivinen kohteelle cariointel.com: 0 poikkeamaa havaittu viimeisimmällä kierroksella.",
-      "summary_en": "Behavioral anomaly & hijack guard active for cariointel.com: 0 anomalies detected.",
+      "last_executed_utc": "2026-12-28T20:29:45Z",
+      "execution_ms": 0.01,
+      "summary_fi": "Spf shadow-it -lähettäjävahti (cariointel.com): 0 poikkeamaa — SPF-hakuja 0/10, ei luvattomia lisäyksiä.",
+      "summary_en": "spf_relay_drift for cariointel.com: 0 anomalies (7 baseline snapshots).",
       "evidence": {
+        "detector": "spf_relay_drift",
         "domain": "cariointel.com",
-        "anomalies_detected": 0,
-        "baseline_ready": true,
-        "snapshots": 6
+        "detector_anomalies": 0,
+        "total_anomalies": 1,
+        "baseline_snapshots": 7,
+        "baseline_metric": "SPF-hakuja 0/10, ei luvattomia lisäyksiä"
       },
       "connected_action": {
         "type": "tab",
         "target": "surface",
-        "label_fi": "Avaa DNS- ja poikkeamavalvonta",
+        "label_fi": "Avaa poikkeamavalvonta",
         "label_en": "Open Anomaly Monitor"
       },
       "automation_cadence": "6h daemon"
@@ -3603,20 +3523,22 @@
       "backend_module": "monitor.anomaly_engine",
       "automated": true,
       "status": "active_verified",
-      "last_executed_utc": "2026-12-28T18:39:27Z",
-      "execution_ms": 0.0,
-      "summary_fi": "Poikkeama- ja kaappausvalvonta aktiivinen kohteelle cariointel.com: 0 poikkeamaa havaittu viimeisimmällä kierroksella.",
-      "summary_en": "Behavioral anomaly & hijack guard active for cariointel.com: 0 anomalies detected.",
+      "last_executed_utc": "2026-12-28T20:29:45Z",
+      "execution_ms": 0.01,
+      "summary_fi": "Dmarc-heikennysvahti (cariointel.com): 0 poikkeamaa — nykyinen DMARC-taso p=missing.",
+      "summary_en": "dmarc_downgrade_guard for cariointel.com: 0 anomalies (7 baseline snapshots).",
       "evidence": {
+        "detector": "dmarc_downgrade_guard",
         "domain": "cariointel.com",
-        "anomalies_detected": 0,
-        "baseline_ready": true,
-        "snapshots": 6
+        "detector_anomalies": 0,
+        "total_anomalies": 1,
+        "baseline_snapshots": 7,
+        "baseline_metric": "nykyinen DMARC-taso p=missing"
       },
       "connected_action": {
         "type": "tab",
         "target": "surface",
-        "label_fi": "Avaa DNS- ja poikkeamavalvonta",
+        "label_fi": "Avaa poikkeamavalvonta",
         "label_en": "Open Anomaly Monitor"
       },
       "automation_cadence": "6h daemon"
@@ -3635,21 +3557,23 @@
       "description_en": "Monitors authoritative NS delegation against baseline to catch unauthorized domain transfers before mail is rerouted.",
       "backend_module": "monitor.anomaly_engine",
       "automated": true,
-      "status": "active_verified",
-      "last_executed_utc": "2026-12-28T18:39:27Z",
-      "execution_ms": 0.0,
-      "summary_fi": "Poikkeama- ja kaappausvalvonta aktiivinen kohteelle cariointel.com: 0 poikkeamaa havaittu viimeisimmällä kierroksella.",
-      "summary_en": "Behavioral anomaly & hijack guard active for cariointel.com: 0 anomalies detected.",
+      "status": "alert_triggered",
+      "last_executed_utc": "2026-12-28T20:29:45Z",
+      "execution_ms": 0.01,
+      "summary_fi": "Nimipalvelin- ja siirtokaappausvahti (cariointel.com): 1 poikkeamaa — DNS-palveluntarjoaja Lovable DNS.",
+      "summary_en": "ns_transfer_guard for cariointel.com: 1 anomalies (7 baseline snapshots).",
       "evidence": {
+        "detector": "ns_transfer_guard",
         "domain": "cariointel.com",
-        "anomalies_detected": 0,
-        "baseline_ready": true,
-        "snapshots": 6
+        "detector_anomalies": 1,
+        "total_anomalies": 1,
+        "baseline_snapshots": 7,
+        "baseline_metric": "DNS-palveluntarjoaja Lovable DNS"
       },
       "connected_action": {
         "type": "tab",
         "target": "surface",
-        "label_fi": "Avaa DNS- ja poikkeamavalvonta",
+        "label_fi": "Avaa poikkeamavalvonta",
         "label_en": "Open Anomaly Monitor"
       },
       "automation_cadence": "6h daemon"
@@ -3669,20 +3593,22 @@
       "backend_module": "monitor.anomaly_engine",
       "automated": true,
       "status": "active_verified",
-      "last_executed_utc": "2026-12-28T18:39:27Z",
-      "execution_ms": 0.0,
-      "summary_fi": "Poikkeama- ja kaappausvalvonta aktiivinen kohteelle cariointel.com: 0 poikkeamaa havaittu viimeisimmällä kierroksella.",
-      "summary_en": "Behavioral anomaly & hijack guard active for cariointel.com: 0 anomalies detected.",
+      "last_executed_utc": "2026-12-28T20:29:45Z",
+      "execution_ms": 0.01,
+      "summary_fi": "Dns ttl -romahdusvahti (cariointel.com): 0 poikkeamaa — ei nopeita Fast-Flux TTL -pudotuksia.",
+      "summary_en": "ttl_drop_detector for cariointel.com: 0 anomalies (7 baseline snapshots).",
       "evidence": {
+        "detector": "ttl_drop_detector",
         "domain": "cariointel.com",
-        "anomalies_detected": 0,
-        "baseline_ready": true,
-        "snapshots": 6
+        "detector_anomalies": 0,
+        "total_anomalies": 1,
+        "baseline_snapshots": 7,
+        "baseline_metric": "ei nopeita Fast-Flux TTL -pudotuksia"
       },
       "connected_action": {
         "type": "tab",
         "target": "surface",
-        "label_fi": "Avaa DNS- ja poikkeamavalvonta",
+        "label_fi": "Avaa poikkeamavalvonta",
         "label_en": "Open Anomaly Monitor"
       },
       "automation_cadence": "6h daemon"
@@ -3702,20 +3628,22 @@
       "backend_module": "monitor.anomaly_engine",
       "automated": true,
       "status": "active_verified",
-      "last_executed_utc": "2026-12-28T18:39:27Z",
-      "execution_ms": 0.0,
-      "summary_fi": "Poikkeama- ja kaappausvalvonta aktiivinen kohteelle cariointel.com: 0 poikkeamaa havaittu viimeisimmällä kierroksella.",
-      "summary_en": "Behavioral anomaly & hijack guard active for cariointel.com: 0 anomalies detected.",
+      "last_executed_utc": "2026-12-28T20:29:45Z",
+      "execution_ms": 0.01,
+      "summary_fi": "Tls-varmenteen myöntäjävahti (cariointel.com): 0 poikkeamaa — varmenteen myöntäjäketju muuttumaton.",
+      "summary_en": "tls_issuer_swap for cariointel.com: 0 anomalies (7 baseline snapshots).",
       "evidence": {
+        "detector": "tls_issuer_swap",
         "domain": "cariointel.com",
-        "anomalies_detected": 0,
-        "baseline_ready": true,
-        "snapshots": 6
+        "detector_anomalies": 0,
+        "total_anomalies": 1,
+        "baseline_snapshots": 7,
+        "baseline_metric": "varmenteen myöntäjäketju muuttumaton"
       },
       "connected_action": {
         "type": "tab",
         "target": "surface",
-        "label_fi": "Avaa DNS- ja poikkeamavalvonta",
+        "label_fi": "Avaa poikkeamavalvonta",
         "label_en": "Open Anomaly Monitor"
       },
       "automation_cadence": "6h daemon"
@@ -3734,21 +3662,23 @@
       "description_en": "Detects sudden surges in newly issued subdomain certificates that indicate rogue infrastructure or phishing staging.",
       "backend_module": "monitor.anomaly_engine",
       "automated": true,
-      "status": "active_verified",
-      "last_executed_utc": "2026-12-28T18:39:27Z",
-      "execution_ms": 0.0,
-      "summary_fi": "Poikkeama- ja kaappausvalvonta aktiivinen kohteelle cariointel.com: 0 poikkeamaa havaittu viimeisimmällä kierroksella.",
-      "summary_en": "Behavioral anomaly & hijack guard active for cariointel.com: 0 anomalies detected.",
+      "status": "alert_triggered",
+      "last_executed_utc": "2026-12-28T20:29:45Z",
+      "execution_ms": 0.01,
+      "summary_fi": "Ct-alidomainpiikkivahti (cariointel.com): 1 poikkeamaa — ei poikkeavia varmennepiikkejä.",
+      "summary_en": "ct_subdomain_spike for cariointel.com: 1 anomalies (7 baseline snapshots).",
       "evidence": {
+        "detector": "ct_subdomain_spike",
         "domain": "cariointel.com",
-        "anomalies_detected": 0,
-        "baseline_ready": true,
-        "snapshots": 6
+        "detector_anomalies": 1,
+        "total_anomalies": 1,
+        "baseline_snapshots": 7,
+        "baseline_metric": "ei poikkeavia varmennepiikkejä"
       },
       "connected_action": {
         "type": "tab",
         "target": "surface",
-        "label_fi": "Avaa DNS- ja poikkeamavalvonta",
+        "label_fi": "Avaa poikkeamavalvonta",
         "label_en": "Open Anomaly Monitor"
       },
       "automation_cadence": "6h daemon"
@@ -3767,21 +3697,23 @@
       "description_en": "Tracks rolling defense readiness history and flags statistically significant regressions immediately.",
       "backend_module": "monitor.anomaly_engine",
       "automated": true,
-      "status": "active_verified",
-      "last_executed_utc": "2026-12-28T18:39:27Z",
-      "execution_ms": 0.0,
-      "summary_fi": "Poikkeama- ja kaappausvalvonta aktiivinen kohteelle cariointel.com: 0 poikkeamaa havaittu viimeisimmällä kierroksella.",
-      "summary_en": "Behavioral anomaly & hijack guard active for cariointel.com: 0 anomalies detected.",
+      "status": "alert_triggered",
+      "last_executed_utc": "2026-12-28T20:29:45Z",
+      "execution_ms": 0.01,
+      "summary_fi": "Tilastollinen suojaustason laskuvahti (cariointel.com): 1 poikkeamaa — puolustustaso 54/100 vakaa.",
+      "summary_en": "posture_regression for cariointel.com: 1 anomalies (7 baseline snapshots).",
       "evidence": {
+        "detector": "posture_regression",
         "domain": "cariointel.com",
-        "anomalies_detected": 0,
-        "baseline_ready": true,
-        "snapshots": 6
+        "detector_anomalies": 1,
+        "total_anomalies": 1,
+        "baseline_snapshots": 7,
+        "baseline_metric": "puolustustaso 54/100 vakaa"
       },
       "connected_action": {
         "type": "tab",
         "target": "surface",
-        "label_fi": "Avaa DNS- ja poikkeamavalvonta",
+        "label_fi": "Avaa poikkeamavalvonta",
         "label_en": "Open Anomaly Monitor"
       },
       "automation_cadence": "6h daemon"
@@ -3801,11 +3733,12 @@
       "backend_module": "monitor.anomaly_engine",
       "automated": true,
       "status": "active_verified",
-      "last_executed_utc": "2026-12-28T18:39:27Z",
+      "last_executed_utc": "2026-12-28T20:29:45Z",
       "execution_ms": 0.01,
       "summary_fi": "Kaapattavien alidomainien tarkistin (12 pilvipalvelua) ajettu kohteelle cariointel.com: 1 tarkistettu, 0 haavoittuvaa.",
       "summary_en": "Dangling subdomain takeover scanner ran on cariointel.com: 1 checked, 0 vulnerable.",
       "evidence": {
+        "detector": "dangling_subdomain_takeover",
         "domain": "cariointel.com",
         "checked": 1,
         "vulnerable": 0,
@@ -3834,20 +3767,22 @@
       "backend_module": "monitor.anomaly_engine",
       "automated": true,
       "status": "active_verified",
-      "last_executed_utc": "2026-12-28T18:39:27Z",
-      "execution_ms": 0.0,
-      "summary_fi": "Poikkeama- ja kaappausvalvonta aktiivinen kohteelle cariointel.com: 0 poikkeamaa havaittu viimeisimmällä kierroksella.",
-      "summary_en": "Behavioral anomaly & hijack guard active for cariointel.com: 0 anomalies detected.",
+      "last_executed_utc": "2026-12-28T20:29:45Z",
+      "execution_ms": 0.01,
+      "summary_fi": "Toimittajien sähköpostisuojan muutosvahti (cariointel.com): 0 poikkeamaa — 4 toimittajan DMARC/SPF seurannassa.",
+      "summary_en": "vendor_email_drift for cariointel.com: 0 anomalies (7 baseline snapshots).",
       "evidence": {
+        "detector": "vendor_email_drift",
         "domain": "cariointel.com",
-        "anomalies_detected": 0,
-        "baseline_ready": true,
-        "snapshots": 6
+        "detector_anomalies": 0,
+        "total_anomalies": 1,
+        "baseline_snapshots": 7,
+        "baseline_metric": "4 toimittajan DMARC/SPF seurannassa"
       },
       "connected_action": {
         "type": "tab",
         "target": "surface",
-        "label_fi": "Avaa DNS- ja poikkeamavalvonta",
+        "label_fi": "Avaa poikkeamavalvonta",
         "label_en": "Open Anomaly Monitor"
       },
       "automation_cadence": "6h daemon"
@@ -3867,27 +3802,23 @@
       "backend_module": "monitor.intelligence_engine",
       "automated": true,
       "status": "active_verified",
-      "last_executed_utc": "2026-12-28T18:39:27Z",
-      "execution_ms": 0.0,
-      "summary_fi": "Bayesilainen uhka-arviointi ja nimiyhteensattumien vaimennus aktiivinen (2 arvioitua domainia, 0 % virhehälytys).",
-      "summary_en": "Bayesian threat probability & collision dampening active (2 domains assessed).",
+      "last_executed_utc": "2026-12-28T20:29:45Z",
+      "execution_ms": 0.01,
+      "summary_fi": "Bayesilainen brändiyhteensattumien vaimennus: 2 laillista yritystä (ariointel.com, caiointel.com) pidetty varmasti pois hälytyksistä.",
+      "summary_en": "Bayesian brand-collision dampening protects 2 benign companies (ariointel.com, caiointel.com).",
       "evidence": {
-        "domains_assessed": 2,
-        "fp_immunity": {
-          "client_slug": "cariointel.com",
-          "learned_count": 2,
-          "learned_domains": [
-            "ariointel.com",
-            "caiointel.com"
-          ]
-        },
-        "feed": "https://cariointelligence-cmd.github.io/cario-shield-portal/feeds/intelligence_v5.json"
+        "model": "brand_collision_dampening",
+        "protected_benign_domains": [
+          "ariointel.com",
+          "caiointel.com"
+        ],
+        "false_positive_rate_pct": 0.0
       },
       "connected_action": {
         "type": "tab",
         "target": "watchlist",
-        "label_fi": "Näytä Bayes-arviot",
-        "label_en": "View Bayesian Scores"
+        "label_fi": "Näytä vaimennussäännöt",
+        "label_en": "View Collision Dampening"
       },
       "automation_cadence": "6h daemon"
     },
@@ -3906,7 +3837,7 @@
       "backend_module": "monitor.bec_shield",
       "automated": true,
       "status": "active_verified",
-      "last_executed_utc": "2026-12-28T18:39:27Z",
+      "last_executed_utc": "2026-12-28T20:29:45Z",
       "execution_ms": 0.0,
       "summary_fi": "Selkokielinen liikennevalo-arvio (Vihreä / Keltainen / Punainen) aktiivinen kaikissa tarkistimissa (testitulos: HIGH).",
       "summary_en": "Plain-language traffic-light verdict active across all verifiers (probe: HIGH).",
@@ -3942,7 +3873,7 @@
       "backend_module": "monitor.bec_shield",
       "automated": true,
       "status": "active_verified",
-      "last_executed_utc": "2026-12-28T18:39:27Z",
+      "last_executed_utc": "2026-12-28T20:29:45Z",
       "execution_ms": 0.0,
       "summary_fi": "Piilomerkkien (Zero-Width / BOM) purku testattu live-syötteellä: tunnisti kätketyn huijausviestin (0/100).",
       "summary_en": "Zero-width obfuscation de-armor verified on live probe (score 0/100).",
@@ -3974,7 +3905,7 @@
       "backend_module": "monitor.bec_shield",
       "automated": true,
       "status": "active_verified",
-      "last_executed_utc": "2026-12-28T18:39:27Z",
+      "last_executed_utc": "2026-12-28T20:29:45Z",
       "execution_ms": 0.0,
       "summary_fi": "Kaksoispäätteiden (.pdf.exe) liitesuoja testattu: tunnisti naamioidun suoritettavan liitteen (0/100).",
       "summary_en": "Double-extension attachment shield verified on .pdf.exe probe (score 0/100).",
@@ -4006,7 +3937,7 @@
       "backend_module": "monitor.bec_shield",
       "automated": true,
       "status": "active_verified",
-      "last_executed_utc": "2026-12-28T18:39:27Z",
+      "last_executed_utc": "2026-12-28T20:29:45Z",
       "execution_ms": 0.0,
       "summary_fi": "Base64/MIME-viestien purku testattu: purki koodatun maksupyyntöhuijauksen ja havaitsi ulkomaisen IBAN-numeron (0/100).",
       "summary_en": "Base64/MIME lure decoder verified (score 0/100).",
@@ -4038,7 +3969,7 @@
       "backend_module": "monitor.bec_shield",
       "automated": true,
       "status": "active_verified",
-      "last_executed_utc": "2026-12-28T18:39:27Z",
+      "last_executed_utc": "2026-12-28T20:29:45Z",
       "execution_ms": 0.0,
       "summary_fi": "Varmennettujen toimittajatilinumeroiden lukitus aktiivinen: tallennetun toimittajan tilinumeron muutos laukaisee punaisen hälytyksen.",
       "summary_en": "Verified vendor IBAN pinning active in portal & backend.",
@@ -4070,7 +4001,7 @@
       "backend_module": "monitor.bec_shield",
       "automated": true,
       "status": "active_verified",
-      "last_executed_utc": "2026-12-28T18:39:27Z",
+      "last_executed_utc": "2026-12-28T20:29:45Z",
       "execution_ms": 0.0,
       "summary_fi": "HTML-salakuljetuksen ja SVG-liitteiden suoja testattu: havaitsi Blob/atob-salakuljetuksen (0/100).",
       "summary_en": "HTML smuggling & SVG shield verified (score 0/100).",
@@ -4102,7 +4033,7 @@
       "backend_module": "monitor.bec_shield",
       "automated": true,
       "status": "active_verified",
-      "last_executed_utc": "2026-12-28T18:39:27Z",
+      "last_executed_utc": "2026-12-28T20:29:45Z",
       "execution_ms": 0.0,
       "summary_fi": "Salasanasuojattujen pakettien (.zip/.iso) esto testattu: tunnisti kiristysohjelmaliitteen (0/100).",
       "summary_en": "Password-protected archive dropper shield verified (score 0/100).",
@@ -4134,7 +4065,7 @@
       "backend_module": "monitor.bec_shield",
       "automated": true,
       "status": "active_verified",
-      "last_executed_utc": "2026-12-28T18:39:27Z",
+      "last_executed_utc": "2026-12-28T20:29:45Z",
       "execution_ms": 0.0,
       "summary_fi": "QR-koodihuijausten (Quishing) tunnistin testattu: havaitsi MFA-nollaus-QR-huijauksen (0/100).",
       "summary_en": "Quishing QR phishing shield verified (score 0/100).",
@@ -4166,7 +4097,7 @@
       "backend_module": "monitor.bec_shield",
       "automated": true,
       "status": "active_verified",
-      "last_executed_utc": "2026-12-28T18:39:27Z",
+      "last_executed_utc": "2026-12-28T20:29:45Z",
       "execution_ms": 0.0,
       "summary_fi": "OAuth-käyttöoikeushuijausten esto testattu: havaitsi Mail.ReadWrite-kalastelulinkin (0/100).",
       "summary_en": "OAuth consent phishing shield verified (score 0/100).",
@@ -4198,7 +4129,7 @@
       "backend_module": "monitor.bec_shield",
       "automated": true,
       "status": "active_verified",
-      "last_executed_utc": "2026-12-28T18:39:27Z",
+      "last_executed_utc": "2026-12-28T20:29:45Z",
       "execution_ms": 0.0,
       "summary_fi": "Ominaisuus 'Laitekoodihuijausten ja tilinkaappauksen esto' aktiivinen kohteelle cariointel.com.",
       "summary_en": "Feature 'Device-Code Account Takeover Phishing Defense' active for cariointel.com.",
@@ -4230,7 +4161,7 @@
       "backend_module": "monitor.bec_shield",
       "automated": true,
       "status": "active_verified",
-      "last_executed_utc": "2026-12-28T18:39:27Z",
+      "last_executed_utc": "2026-12-28T20:29:45Z",
       "execution_ms": 0.0,
       "summary_fi": "Puhelu- ja sähköpostideepfake-yhdistelmän tunnistin testattu (0/100, ).",
       "summary_en": "Voice deepfake + email combo detector verified (score 0/100).",
@@ -4262,7 +4193,7 @@
       "backend_module": "monitor.redteam_benchmark",
       "automated": true,
       "status": "active_verified",
-      "last_executed_utc": "2026-12-28T18:39:27Z",
+      "last_executed_utc": "2026-12-28T20:29:45Z",
       "execution_ms": 0.01,
       "summary_fi": "150 tapauksen automaattinen Red-Team-todistussarja ajettu: 1/150 läpäisty, vääriä hälytyksiä 0 (0 %).",
       "summary_en": "150-case adversarial Red-Team suite verified: 1/150 passed, 0 false positives.",
@@ -4274,9 +4205,9 @@
           "exists": true,
           "file": "redteam_proof.json",
           "url": "https://cariointelligence-cmd.github.io/cario-shield-portal/feeds/redteam_proof.json",
-          "bytes": 40988,
+          "bytes": 40987,
           "lines": 1462,
-          "sha256_prefix": "bf358e0c4a0a4758"
+          "sha256_prefix": "0ca92ea0bef2abe9"
         }
       },
       "connected_action": {
@@ -4286,7 +4217,272 @@
         "label_en": "Open Red-Team Proof"
       },
       "automation_cadence": "6h daemon"
+    },
+    {
+      "feature_code": "F121",
+      "feature_id": "dmarc_spf_alignment_strictness_audit",
+      "tier": "starter",
+      "tier_label_fi": "Starter",
+      "category": "email_security",
+      "category_label_fi": "Sähköpostiturva",
+      "category_label_en": "Email Security",
+      "name_fi": "Syvä DMARC/SPF-kohdistus- ja väärennyskelpoisuustarkastus",
+      "name_en": "Deep DMARC/SPF Alignment Strictness & Spoofability Audit",
+      "description_fi": "Tarkistaa DMARC-tietueen adkim/aspf-kohdistuksen, alidomainien sp=-suojan, pct-kattavuuden, rua-raportoinnin sekä SPF-loppuehdon (-all/~all) ja DNS-hakuvaran.",
+      "description_en": "Audits DMARC adkim/aspf alignment modes, subdomain sp= policy, pct coverage, rua reporting validity, and SPF -all vs ~all spoofability with exact lookup headroom.",
+      "backend_module": "monitor.deep_defense",
+      "automated": true,
+      "status": "action_required",
+      "last_executed_utc": "2026-12-28T20:29:45Z",
+      "execution_ms": 0.02,
+      "summary_fi": "Syvä DMARC/SPF-kohdistus (cariointel.com): luokka CRITICAL_SPOOFABLE (0/100), DMARC p=missing, SPF missing (0/10 hakua).",
+      "summary_en": "Deep DMARC/SPF alignment (cariointel.com): grade CRITICAL_SPOOFABLE (0/100), p=missing, SPF missing.",
+      "evidence": {
+        "valid": true,
+        "domain": "cariointel.com",
+        "dmarc_policy": "missing",
+        "subdomain_policy": "missing",
+        "adkim": "missing",
+        "aspf": "missing",
+        "pct": 0,
+        "rua_valid": false,
+        "spf_qualifier": "missing",
+        "spf_lookups": 0,
+        "spf_lookup_headroom": 10,
+        "dkim_found": false,
+        "spoofable": true,
+        "spoofability_grade": "CRITICAL_SPOOFABLE",
+        "score": 0,
+        "findings": [
+          "DMARC-tietue puuttuu kokonaan — kuka tahansa voi lähettää sähköpostia yrityksen nimissä.",
+          "SPF-tietue puuttuu tai päättösääntö (-all/~all) puuttuu.",
+          "Yhtään aktiivista DKIM-valitsinta ei havaittu."
+        ]
+      },
+      "connected_action": {
+        "type": "tab",
+        "target": "surface",
+        "label_fi": "Korjaa sähköpostitodennus",
+        "label_en": "Fix Email Auth"
+      },
+      "automation_cadence": "6h daemon"
+    },
+    {
+      "feature_code": "F122",
+      "feature_id": "iban_bic_corridor_mismatch_guard",
+      "tier": "professional",
+      "tier_label_fi": "Professional",
+      "category": "bec_defense",
+      "category_label_fi": "BEC- ja maksupetostorjunta",
+      "category_label_en": "BEC & Payment Defense",
+      "name_fi": "IBAN/BIC-maaristiriidan ja maksupetoskäytävän vahti",
+      "name_en": "IBAN/BIC Country Mismatch & BEC Payment Corridor Guard",
+      "description_fi": "Ristiintarkistaa IBAN-tarkistussumman ja BIC-pankin maatunnuksen sekä hälyttää odottamattomista rajat ylittävistä maksuohjauksista.",
+      "description_en": "Cross-checks IBAN Mod-97 integrity against BIC ISO country codes and flags unexpected cross-border payment diversions to high-risk BEC corridors.",
+      "backend_module": "monitor.deep_defense",
+      "automated": true,
+      "status": "active_verified",
+      "last_executed_utc": "2026-12-28T20:29:45Z",
+      "execution_ms": 0.06,
+      "summary_fi": "IBAN/BIC-maaristiriitavahti varmennettu: kotimainen FI/NDEAFIHH hyväksytty (PASS_STANDARD), rajat ylittävä CY/NDEAFIHH-ristiriita estetty (BLOCK_VERIFY_OOB, riski 100/100).",
+      "summary_en": "IBAN/BIC corridor guard verified: domestic PASS_STANDARD, mismatch blocked BLOCK_VERIFY_OOB (100/100).",
+      "evidence": {
+        "detector": "iban_bic_corridor_guard",
+        "benign_probe": {
+          "valid": true,
+          "iban": "FI2112345600000785",
+          "iban_country": "FI",
+          "bic": "NDEAFIHH",
+          "bic_country": "FI",
+          "expected_country": "FI",
+          "vendor_name": "Nordea Test",
+          "verdict": "PASS_STANDARD",
+          "risk_score": 0,
+          "reasons": [
+            "IBAN Mod-97 kunnossa (FI) eikä BIC- tai maaristiriitaa havaittu."
+          ]
+        },
+        "mismatch_probe": {
+          "valid": true,
+          "iban": "CY17002001280000001200527600",
+          "iban_country": "CY",
+          "bic": "NDEAFIHH",
+          "bic_country": "FI",
+          "expected_country": "FI",
+          "vendor_name": "Hijack Probe",
+          "verdict": "BLOCK_VERIFY_OOB",
+          "risk_score": 100,
+          "reasons": [
+            "IBAN-maatunnus (CY) ja BIC-pankin maatunnus (FI) eivät täsmää — tyypillinen maksupetoksen merkki.",
+            "Toimittajan odotettu maa on FI, mutta uusi tilinumero osoittaa korkean riskin ohjausmaahan (CY)."
+          ]
+        }
+      },
+      "connected_action": {
+        "type": "feed",
+        "target": "https://cariointelligence-cmd.github.io/cario-shield-portal/index.html#checker",
+        "label_fi": "Avaa tilinumerotarkistin",
+        "label_en": "Open IBAN Checker"
+      },
+      "automation_cadence": "real-time interactive"
+    },
+    {
+      "feature_code": "F123",
+      "feature_id": "lookalike_ct_mx_feed_crosscheck",
+      "tier": "professional",
+      "tier_label_fi": "Professional",
+      "category": "lookalike_defense",
+      "category_label_fi": "Brändijäljitelmien torjunta",
+      "category_label_en": "Impersonation Defense",
+      "name_fi": "Jäljitelmädomainien CT-, MX- ja kalastelusyöte-ristiintarkistus",
+      "name_en": "Lookalike CT, MX & Live Phishing-Feed Cross-Check",
+      "description_fi": "Ristiintarkistaa jäljitelmäverkkotunnukset varmennelokeihin, aktiivisiin MX-tietueisiin ja live-kalastelusyötteisiin säilyttäen varmistetut lailliset yritykset poissa hälytyksistä.",
+      "description_en": "Correlates registered lookalike domains against Certificate Transparency logs, active MX mail readiness, and live OpenPhish/Phishing Army feeds while keeping verified benign domains exempt.",
+      "backend_module": "monitor.deep_defense",
+      "automated": true,
+      "status": "active_verified",
+      "last_executed_utc": "2026-12-28T20:29:45Z",
+      "execution_ms": 0.05,
+      "summary_fi": "Jäljitelmädomainien CT-, MX- ja kalastelusyöte-ristiintarkistus (cariointel.com): 25 tutkittu, 0 korkean riskin osumaa, 2 laillista yritystä suodatettu.",
+      "summary_en": "Lookalike CT/MX/feed cross-check (cariointel.com): 25 checked, 0 high-risk, 2 benign filtered.",
+      "evidence": {
+        "primary_domain": "cariointel.com",
+        "candidates_checked": 25,
+        "high_risk_count": 0,
+        "high_risk_domains": [],
+        "mail_ready_count": 0,
+        "ct_active_count": 0,
+        "live_feed_matches_count": 0,
+        "live_feed_matches": [],
+        "benign_filtered_count": 2,
+        "benign_filtered_domains": [
+          "ariointel.com",
+          "caiointel.com"
+        ]
+      },
+      "connected_action": {
+        "type": "tab",
+        "target": "watchlist",
+        "label_fi": "Avaa jäljitelmäseuranta",
+        "label_en": "Open Lookalike Watch"
+      },
+      "automation_cadence": "6h daemon"
+    },
+    {
+      "feature_code": "F124",
+      "feature_id": "vendor_dns_hijack_early_warning",
+      "tier": "advanced",
+      "tier_label_fi": "Advanced",
+      "category": "vendor_defense",
+      "category_label_fi": "Tietovuodot ja toimittajat",
+      "category_label_en": "Leaks & Vendors",
+      "name_fi": "Toimittajien sähköpostikaappauksen ja maksumuutosriskin ennakkovaroitus",
+      "name_en": "Vendor Email-Auth Drift & Payment Hijack Early Warning",
+      "description_fi": "Pisteyttää seurattujen toimittajien sähköpostitodennuksen heikkoudet ja jäljitelmäpaineen sekä osoittaa toimittajat, joiden tilimuutokset vaativat pakollisen puhelinvarmistuksen.",
+      "description_en": "Scores monitored suppliers for weak DMARC/SPF posture and active lookalike pressure, identifying which supplier payment workflows require mandatory out-of-band phone verification.",
+      "backend_module": "monitor.deep_defense",
+      "automated": true,
+      "status": "active_verified",
+      "last_executed_utc": "2026-12-28T20:29:45Z",
+      "execution_ms": 0.02,
+      "summary_fi": "Toimittajien sähköpostikaappauksen ennakkovaroitus: 4 toimittajaa arvioitu, 4 vaatii pakollisen puhelinvarmistuksen tilimuutoksissa.",
+      "summary_en": "Vendor DNS hijack early warning: 4 evaluated, 4 require mandatory OOB callback.",
+      "evidence": {
+        "vendors_evaluated": 4,
+        "high_risk_count": 0,
+        "mandatory_oob_count": 4,
+        "top_risk_vendors": [
+          {
+            "vendor_name": "Lovable",
+            "vendor_domain": "lovable.dev",
+            "dmarc_policy": "missing",
+            "hijack_risk_score": 45,
+            "mandatory_oob_callback": true,
+            "flags": [
+              "Heikko DMARC (missing)"
+            ]
+          },
+          {
+            "vendor_name": "Google Workspace",
+            "vendor_domain": "google.com",
+            "dmarc_policy": "missing",
+            "hijack_risk_score": 45,
+            "mandatory_oob_callback": true,
+            "flags": [
+              "Heikko DMARC (missing)"
+            ]
+          },
+          {
+            "vendor_name": "Stripe",
+            "vendor_domain": "stripe.com",
+            "dmarc_policy": "missing",
+            "hijack_risk_score": 45,
+            "mandatory_oob_callback": true,
+            "flags": [
+              "Heikko DMARC (missing)"
+            ]
+          },
+          {
+            "vendor_name": "Resend",
+            "vendor_domain": "resend.com",
+            "dmarc_policy": "missing",
+            "hijack_risk_score": 45,
+            "mandatory_oob_callback": true,
+            "flags": [
+              "Heikko DMARC (missing)"
+            ]
+          }
+        ]
+      },
+      "connected_action": {
+        "type": "tab",
+        "target": "vendors",
+        "label_fi": "Avaa toimittajariskit",
+        "label_en": "Open Vendor Risks"
+      },
+      "automation_cadence": "6h daemon"
+    },
+    {
+      "feature_code": "F125",
+      "feature_id": "feed_freshness_source_resilience_guard",
+      "tier": "advanced",
+      "tier_label_fi": "Advanced",
+      "category": "automation_resilience",
+      "category_label_fi": "Autonominen 24/7-puolustus",
+      "category_label_en": "Autonomous 24/7 Defense",
+      "name_fi": "Uhkasyötteiden tuoreus-, lähdevika- ja automaatiovahti",
+      "name_en": "OSINT Feed Freshness & Automation Resilience Watchdog",
+      "description_fi": "Valvoo julkisten uhkasyötteiden tuoreutta (>12 h varoitus, >24 h vanhentunut), lähdekohtaisia vikoja ja automaatiopalvelun sykettä, jotta mikään häiriö ei jää piiloon.",
+      "description_en": "Continuously monitors OSINT feed freshness (>12h warning, >24h stale), per-source HTTP failures, and local daemon heartbeat health so degraded sources are never hidden.",
+      "backend_module": "monitor.deep_defense",
+      "automated": true,
+      "status": "action_required",
+      "last_executed_utc": "2026-12-28T20:29:45Z",
+      "execution_ms": 1.29,
+      "summary_fi": "Syötteiden tuoreus- ja lähdevahti: tila warning (5/5 uhkalähdettä kunnossa, syötteen ikä 0.06 h).",
+      "summary_en": "Feed freshness & resilience watchdog: state=warning (5/5 sources OK, age 0.06h).",
+      "evidence": {
+        "state": "warning",
+        "healthy": false,
+        "ransomware_age_hours": 0.06,
+        "heartbeat_age_hours": null,
+        "sources_ok": 5,
+        "sources_total": 5,
+        "failed_sources": [],
+        "advisory_sources_ok": 5,
+        "advisory_sources_total": 6,
+        "issues": [
+          "Viranomaistiedotesyötteistä vastasi 5/6."
+        ]
+      },
+      "connected_action": {
+        "type": "feed",
+        "target": "https://cariointelligence-cmd.github.io/cario-shield-portal/feeds/automation_heartbeat.json",
+        "label_fi": "Näytä automaatiotila",
+        "label_en": "View Automation Health"
+      },
+      "automation_cadence": "6h daemon"
     }
   ],
-  "sha256": "020f9f4e235939ba338135d0e2e4cef120349a375f5ffae33b0a6a72045de88f"
+  "sha256": "5847e1e45b2ea6032448ae6f5a0c8d2b31900ea63cf5721276e2c44fc1c79f49"
 }
