@@ -2,7 +2,7 @@
   "active": true,
   "schedule": "4h (GitHub Actions 24/7) + 6h (Local Daemon)",
   "last_scan": "2026-12-28 17:35 EET (UTC+2)",
-  "next_scan": "2026-12-28 22:48 EET (UTC+2)",
+  "next_scan": "2026-12-29 00:39 EET (UTC+2)",
   "total_scans": 20,
   "sources_ok": 5,
   "sources_total": 6,
@@ -146,5 +146,5 @@
       "relevance": "BEC / Identity / Email"
     }
   ],
-  "updated_at_utc": "2026-12-28T16:56:09Z"
+  "updated_at_utc": "2026-12-28T18:39:27Z"
 }
