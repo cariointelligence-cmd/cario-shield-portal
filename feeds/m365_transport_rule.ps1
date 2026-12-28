@@ -1,5 +1,5 @@
 # CARIO Shield Auto-Blocker v2 - Idempotent Exchange Online Transport Rule
-# Client: CARIO Intelligence Oy (cariointel.com) | Tier: ADVANCED | Generated: 2026-12-28T15:35:51Z
+# Client: CARIO Intelligence Oy (cariointel.com) | Tier: ADVANCED | Generated: 2026-12-28T16:01:30Z
 # Safe to re-run repeatedly: updates existing rule if present, otherwise creates it.
 # Prerequisite: Install-Module ExchangeOnlineManagement; Connect-ExchangeOnline
 

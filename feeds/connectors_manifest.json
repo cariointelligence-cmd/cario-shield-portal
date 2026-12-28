@@ -1,6 +1,6 @@
 {
   "schema_version": "2.0",
-  "generated_at": "2026-12-28T15:35:51Z",
+  "generated_at": "2026-12-28T16:01:30Z",
   "primary_domain": "cariointel.com",
   "tier": "advanced",
   "sha256": "95bee449bb439dfe48e83e88f51748471c33709b8c9b70efc7e3bdf85ad762a0",
@@ -9,6 +9,8 @@
   "connectors": [
     {
       "id": "google_workspace",
+      "display_name_en": "Google Workspace",
+      "display_name_fi": "Google Workspace",
       "platform": "Google Workspace",
       "min_tier": "starter",
       "enabled": true,
@@ -20,6 +22,8 @@
     },
     {
       "id": "firewall_domain_edl",
+      "display_name_en": "Firewall Domain Blocklist (EDL)",
+      "display_name_fi": "Palomuurin domain-estolista (EDL)",
       "platform": "Firewall EDL / Pi-hole / NextDNS (Domains)",
       "min_tier": "starter",
       "enabled": true,
@@ -31,6 +35,8 @@
     },
     {
       "id": "m365_exchange_online",
+      "display_name_en": "Microsoft 365 Exchange",
+      "display_name_fi": "Microsoft 365 Exchange",
       "platform": "Microsoft 365 Exchange Online (Idempotent PowerShell)",
       "min_tier": "professional",
       "enabled": true,
@@ -42,6 +48,8 @@
     },
     {
       "id": "m365_defender_tab",
+      "display_name_en": "Microsoft Defender",
+      "display_name_fi": "Microsoft Defender",
       "platform": "Microsoft Defender for Office 365 (Tenant Allow/Block List)",
       "min_tier": "professional",
       "enabled": true,
@@ -53,6 +61,8 @@
     },
     {
       "id": "cloudflare_gateway_csv",
+      "display_name_en": "Cloudflare Zero Trust",
+      "display_name_fi": "Cloudflare Zero Trust",
       "platform": "Cloudflare Zero Trust Gateway (CSV)",
       "min_tier": "professional",
       "enabled": true,
@@ -64,6 +74,8 @@
     },
     {
       "id": "dns_rpz",
+      "display_name_en": "DNS Sinkhole (RPZ)",
+      "display_name_fi": "DNS-suodatus (RPZ)",
       "platform": "DNS Response Policy Zone (BIND / Unbound / AdGuard)",
       "min_tier": "professional",
       "enabled": true,
@@ -75,6 +87,8 @@
     },
     {
       "id": "firewall_c2_ip_edl",
+      "display_name_en": "Live C2 IP Blocklist (EDL)",
+      "display_name_fi": "Reaaliaikainen C2 IP-estolista",
       "platform": "Ransomware & APT C2 IP EDL (Palo Alto / Fortinet / pfSense)",
       "min_tier": "advanced",
       "enabled": true,
@@ -86,6 +100,8 @@
     },
     {
       "id": "cloudflare_api_sync",
+      "display_name_en": "Cloudflare Automated Sync",
+      "display_name_fi": "Cloudflare-automaattisynkronointi",
       "platform": "Cloudflare Zero Trust 1-Command API Sync",
       "min_tier": "advanced",
       "enabled": true,
@@ -97,6 +113,8 @@
     },
     {
       "id": "stix21_siem_soar",
+      "display_name_en": "SIEM / SOAR (STIX 2.1)",
+      "display_name_fi": "SIEM / SOAR (STIX 2.1)",
       "platform": "Enterprise SIEM / SOAR (STIX 2.1 - Sentinel, Splunk, QRadar, Wazuh)",
       "min_tier": "advanced",
       "enabled": true,

@@ -1,0 +1,533 @@
+{
+  "schema_version": "5.0",
+  "generated_at": "2026-12-28T16:01:32Z",
+  "company_legal_name": "CARIO Intelligence Oy",
+  "primary_domain": "cariointel.com",
+  "country": "FI",
+  "industry": "B2B SaaS, AI & Cyber Defense",
+  "fp_immunity": {
+    "client_slug": "cariointel.com",
+    "learned_count": 2,
+    "learned_domains": [
+      "ariointel.com",
+      "caiointel.com"
+    ]
+  },
+  "bayesian_assessments": [
+    {
+      "domain": "ariointel.com",
+      "prior_probability_pct": 16.1,
+      "posterior_probability_pct": 0.1,
+      "credible_interval_90_pct": [
+        0.1,
+        0.1
+      ],
+      "confidence": "high",
+      "verdict": "BENIGN_OR_LOW_RISK",
+      "log_odds": -15.501,
+      "factors_count": 3,
+      "factors": [
+        {
+          "signal": "allowlist_immunity",
+          "llr": -7.5,
+          "direction": "decrease",
+          "label_en": "Confirmed allowlisted / FP-immune entity",
+          "label_fi": "Varmistettu sallittu / virhehälytysvapaa kohde",
+          "explanation_en": "Explicitly learned as safe in the client's False-Positive Immunity registry.",
+          "explanation_fi": "Tallennettu pysyvästi turvalliseksi asiakkaan virhehälytyssuojaan."
+        },
+        {
+          "signal": "brand_collision_unrelated",
+          "llr": -5.5,
+          "direction": "decrease",
+          "label_en": "Unrelated legitimate business (brand-name collision)",
+          "label_fi": "Erillinen laillinen yritys (nimiyhteensattuma)",
+          "explanation_en": "Verified independent organization in an unrelated industry; strongly dampened to prevent false alerts.",
+          "explanation_fi": "Varmistettu erillinen yritys eri toimialalla; riski vaimennettu väärien hälytysten estämiseksi."
+        },
+        {
+          "signal": "reg_age_established",
+          "llr": -0.85,
+          "direction": "decrease",
+          "label_en": "Established domain (>1 year old)",
+          "label_fi": "Vakiintunut verkkotunnus (>1 vuosi)",
+          "explanation_en": "Long-standing registration lowers the likelihood of a disposable phishing domain.",
+          "explanation_fi": "Pitkä rekisteröintihistoria pienentää kertakäyttöisen huijausdomainin todennäköisyyttä."
+        }
+      ],
+      "recommended_action_en": "No action required; suppressed to prevent false alarms.",
+      "recommended_action_fi": "Ei toimenpiteitä; vaimennettu virhehälytysten estämiseksi.",
+      "explanation_en": "Posterior attack probability is 0.1% (90% CI: 0.1%–0.1%, high confidence), driven by: Confirmed allowlisted / FP-immune entity, Unrelated legitimate business (brand-name collision), Established domain (>1 year old).",
+      "explanation_fi": "Arvioitu hyökkäystodennäköisyys on 0.1% (90 % luottamusväli 0.1%–0.1%, luotettavuus: {'high': 'korkea', 'medium': 'keskitaso', 'low': 'matala'}.get(confidence, confidence)). Pääsyyt: Varmistettu sallittu / virhehälytysvapaa kohde, Erillinen laillinen yritys (nimiyhteensattuma), Vakiintunut verkkotunnus (>1 vuosi)."
+    },
+    {
+      "domain": "caiointel.com",
+      "prior_probability_pct": 16.1,
+      "posterior_probability_pct": 0.1,
+      "credible_interval_90_pct": [
+        0.1,
+        0.1
+      ],
+      "confidence": "high",
+      "verdict": "BENIGN_OR_LOW_RISK",
+      "log_odds": -15.501,
+      "factors_count": 3,
+      "factors": [
+        {
+          "signal": "allowlist_immunity",
+          "llr": -7.5,
+          "direction": "decrease",
+          "label_en": "Confirmed allowlisted / FP-immune entity",
+          "label_fi": "Varmistettu sallittu / virhehälytysvapaa kohde",
+          "explanation_en": "Explicitly learned as safe in the client's False-Positive Immunity registry.",
+          "explanation_fi": "Tallennettu pysyvästi turvalliseksi asiakkaan virhehälytyssuojaan."
+        },
+        {
+          "signal": "brand_collision_unrelated",
+          "llr": -5.5,
+          "direction": "decrease",
+          "label_en": "Unrelated legitimate business (brand-name collision)",
+          "label_fi": "Erillinen laillinen yritys (nimiyhteensattuma)",
+          "explanation_en": "Verified independent organization in an unrelated industry; strongly dampened to prevent false alerts.",
+          "explanation_fi": "Varmistettu erillinen yritys eri toimialalla; riski vaimennettu väärien hälytysten estämiseksi."
+        },
+        {
+          "signal": "reg_age_established",
+          "llr": -0.85,
+          "direction": "decrease",
+          "label_en": "Established domain (>1 year old)",
+          "label_fi": "Vakiintunut verkkotunnus (>1 vuosi)",
+          "explanation_en": "Long-standing registration lowers the likelihood of a disposable phishing domain.",
+          "explanation_fi": "Pitkä rekisteröintihistoria pienentää kertakäyttöisen huijausdomainin todennäköisyyttä."
+        }
+      ],
+      "recommended_action_en": "No action required; suppressed to prevent false alarms.",
+      "recommended_action_fi": "Ei toimenpiteitä; vaimennettu virhehälytysten estämiseksi.",
+      "explanation_en": "Posterior attack probability is 0.1% (90% CI: 0.1%–0.1%, high confidence), driven by: Confirmed allowlisted / FP-immune entity, Unrelated legitimate business (brand-name collision), Established domain (>1 year old).",
+      "explanation_fi": "Arvioitu hyökkäystodennäköisyys on 0.1% (90 % luottamusväli 0.1%–0.1%, luotettavuus: {'high': 'korkea', 'medium': 'keskitaso', 'low': 'matala'}.get(confidence, confidence)). Pääsyyt: Varmistettu sallittu / virhehälytysvapaa kohde, Erillinen laillinen yritys (nimiyhteensattuma), Vakiintunut verkkotunnus (>1 vuosi)."
+    }
+  ],
+  "priority_action_queue": {
+    "domain": "cariointel.com",
+    "generated_at": "2026-12-28T16:01:32Z",
+    "total_actions": 5,
+    "total_minutes_all": 38,
+    "actions": [
+      {
+        "id": "add_dmarc_reject",
+        "severity": "CRITICAL",
+        "priority_score": 59.9,
+        "exploitability": 0.9,
+        "blast_radius_eur": 95000,
+        "minutes_to_fix": 5,
+        "speed_bonus": 7.0,
+        "title_en": "Publish DMARC Email Anti-Spoofing Record on cariointel.com",
+        "title_fi": "Lisää DMARC-sähköpostisuojaus verkkotunnukselle cariointel.com",
+        "why_en": "Without enforced DMARC, anyone can send forged emails pretending to be CARIO Intelligence Oy's CEO directly from @cariointel.com.",
+        "why_fi": "Ilman DMARC-tietuetta kuka tahansa voi lähettää väärennettyjä toimitusjohtajan sähköposteja suoraan @cariointel.com-osoitteella.",
+        "artifact_type": "DNS_TXT",
+        "copy_ready_artifact": "Type: TXT\nHost / Name: _dmarc.cariointel.com\nValue: v=DMARC1; p=quarantine; sp=reject; rua=mailto:dmarc@cariointel.com; pct=100; adkim=r; aspf=r\nTTL: 3600",
+        "steps_en": [
+          "Open your DNS panel (e.g. Lovable DNS / registrar) for cariointel.com.",
+          "Add a new TXT record with Host '_dmarc' and the exact Value above.",
+          "After 14 days of clean reports, tighten p=quarantine to p=reject."
+        ],
+        "steps_fi": [
+          "Avaa verkkotunnuksen cariointel.com DNS-hallinta (esim. Lovable DNS).",
+          "Lisää uusi TXT-tietue nimellä '_dmarc' ja liitä yllä oleva arvo sellaisenaan.",
+          "Vaihda 14 päivän kuluttua p=quarantine muotoon p=reject täyden suojan saamiseksi."
+        ],
+        "rank": 1
+      },
+      {
+        "id": "enable_autoblocker_mail_gateway",
+        "severity": "HIGH",
+        "priority_score": 42.4,
+        "exploitability": 0.75,
+        "blast_radius_eur": 80750,
+        "minutes_to_fix": 3,
+        "speed_bonus": 7.0,
+        "title_en": "Connect CARIO Shield Auto-Blocker to Google Workspace / Microsoft 365",
+        "title_fi": "Yhdistä CARIO Shield Auto-Blocker Google Workspaceen / Microsoft 365:een",
+        "why_en": "Automatically blocks newly detected lookalike domains and active ransomware C2 infrastructure before mail reaches staff.",
+        "why_fi": "Estää automaattisesti havaitut huijausdomainit ennen kuin ne päätyvät työntekijöiden postilaatikkoon.",
+        "artifact_type": "MAIL_CONNECTOR",
+        "copy_ready_artifact": "Google Workspace: Import feeds/google_workspace_blocklist.csv\nMicrosoft 365: pwsh -File ./feeds/m365_transport_rule.ps1",
+        "steps_en": [
+          "Download the live blocklist from the Portal Connect Hub.",
+          "Import into Google Admin Console or run the M365 PowerShell script."
+        ],
+        "steps_fi": [
+          "Lataa estolista portaalin Yhdistä-osiosta.",
+          "Tuo lista Google Admin Consoleen tai aja M365-skripti."
+        ],
+        "rank": 2
+      },
+      {
+        "id": "enable_oob_payment_codes",
+        "severity": "HIGH",
+        "priority_score": 25.6,
+        "exploitability": 0.8,
+        "blast_radius_eur": 80000,
+        "minutes_to_fix": 10,
+        "speed_bonus": 4.0,
+        "title_en": "Activate Out-of-Band Verification Codes for All Bank & Invoice Changes",
+        "title_fi": "Ota käyttöön kahden kanavan varmistuskoodit tilinumeromuutoksissa",
+        "why_en": "Stops AI voice-clone deepfakes and compromised vendor invoice emails from redirecting wire transfers.",
+        "why_fi": "Pysäyttää tekoälyäänikloonit ja kaapatut toimittajalaskut ennen rahan siirtymistä.",
+        "artifact_type": "FINANCE_SCRIPT",
+        "copy_ready_artifact": "MANDATORY FINANCE RULE: Any payment > €5,000 or IBAN change requires a callback to a pre-registered phone number + current CARIO Shield rotating OOB code.",
+        "steps_en": [
+          "Share the CARIO Shield OOB code card with CEO and Finance/AP.",
+          "Require verbal OOB code match before approving any new IBAN."
+        ],
+        "steps_fi": [
+          "Jaa CARIO Shieldin varmistuskoodikortti johdolle ja taloushallinnolle.",
+          "Vaadi koodin tarkistus puhelimitse ennen uuden tilinumeron hyväksyntää."
+        ],
+        "rank": 3
+      },
+      {
+        "id": "add_caa_record",
+        "severity": "MEDIUM",
+        "priority_score": 9.3,
+        "exploitability": 0.4,
+        "blast_radius_eur": 33250,
+        "minutes_to_fix": 5,
+        "speed_bonus": 7.0,
+        "title_en": "Restrict Certificate Issuance with a DNS CAA Record on cariointel.com",
+        "title_fi": "Rajoita SSL-varmenteiden myöntämistä CAA-tietueella (cariointel.com)",
+        "why_en": "Prevents unauthorized certificate authorities from issuing valid HTTPS certificates for your domain.",
+        "why_fi": "Estää ulkopuolisia tahoja hankkimasta luvattomia HTTPS-varmenteita verkkotunnuksellesi.",
+        "artifact_type": "DNS_CAA",
+        "copy_ready_artifact": "Type: CAA\nHost / Name: @\nValue: 0 issue \"letsencrypt.org\"\nValue: 0 issue \"pki.goog\"",
+        "steps_en": [
+          "Add the CAA records above in your DNS panel."
+        ],
+        "steps_fi": [
+          "Lisää yllä olevat CAA-tietueet DNS-hallintaan."
+        ],
+        "rank": 4
+      },
+      {
+        "id": "add_http_security_headers",
+        "severity": "MEDIUM",
+        "priority_score": 5.7,
+        "exploitability": 0.5,
+        "blast_radius_eur": 38000,
+        "minutes_to_fix": 15,
+        "speed_bonus": 3.0,
+        "title_en": "Add Browser Security Headers on cariointel.com",
+        "title_fi": "Lisää selainturvaotsakkeet (HSTS, CSP) verkkosivulle cariointel.com",
+        "why_en": "Current header protection score is 0/100; adding HSTS & CSP stops clickjacking and script injection.",
+        "why_fi": "Nykyinen otsaketaso on 0/100; HSTS- ja CSP-otsakkeet estävät sivun upotushuijaukset.",
+        "artifact_type": "HTTP_HEADERS",
+        "copy_ready_artifact": "Strict-Transport-Security: max-age=31536000; includeSubDomains; preload\nX-Frame-Options: DENY\nX-Content-Type-Options: nosniff\nReferrer-Policy: strict-origin-when-cross-origin\nContent-Security-Policy: default-src 'self'; frame-ancestors 'none'",
+        "steps_en": [
+          "Add the 5 security headers above to your web host or CDN response rules."
+        ],
+        "steps_fi": [
+          "Lisää yllä olevat 5 turvaotsaketta verkkosivuston tai CDN:n asetuksiin."
+        ],
+        "rank": 5
+      }
+    ]
+  },
+  "what_if_simulator": {
+    "domain": "cariointel.com",
+    "generated_at": "2026-12-28T16:01:32Z",
+    "baseline": {
+      "defense_readiness": 54.0,
+      "bec_risk_score": 46.0,
+      "email_grade": "D",
+      "has_dmarc": false,
+      "dmarc_policy": "missing",
+      "spf_hardfail": false,
+      "has_dkim": true,
+      "ale_likely_eur": 118800
+    },
+    "toggles": [
+      {
+        "id": "add_dmarc_reject",
+        "applicable": true,
+        "title_en": "Add Enforced DMARC Record (p=reject) on cariointel.com",
+        "title_fi": "Lisää DMARC-suojaus (p=reject) verkkotunnukselle cariointel.com",
+        "readiness_gain": 16.0,
+        "ale_reduction_pct": 0.32,
+        "minutes_to_fix": 5,
+        "cost_eur": 0,
+        "sets_dmarc_policy": "reject",
+        "solo_new_readiness": 70.0,
+        "solo_new_bec_risk": 30.0,
+        "solo_new_email_grade": "A",
+        "solo_ale_avoided_eur": 38000
+      },
+      {
+        "id": "tighten_spf_hardfail",
+        "applicable": true,
+        "title_en": "Tighten SPF Policy from ~all to -all",
+        "title_fi": "Tiukenna SPF-tietue tiukkaan estoon (-all)",
+        "readiness_gain": 6.0,
+        "ale_reduction_pct": 0.1,
+        "minutes_to_fix": 5,
+        "cost_eur": 0,
+        "sets_spf_hardfail": true,
+        "solo_new_readiness": 60.0,
+        "solo_new_bec_risk": 40.0,
+        "solo_new_email_grade": "C",
+        "solo_ale_avoided_eur": 11900
+      },
+      {
+        "id": "enable_dnssec",
+        "applicable": true,
+        "title_en": "Enable DNSSEC Cryptographic Domain Signing",
+        "title_fi": "Ota käyttöön DNSSEC-allekirjoitus",
+        "readiness_gain": 5.0,
+        "ale_reduction_pct": 0.08,
+        "minutes_to_fix": 10,
+        "cost_eur": 0,
+        "solo_new_readiness": 59.0,
+        "solo_new_bec_risk": 41.0,
+        "solo_new_email_grade": "D",
+        "solo_ale_avoided_eur": 9500
+      },
+      {
+        "id": "add_http_security_headers",
+        "applicable": true,
+        "title_en": "Deploy HTTP Security Headers (HSTS, CSP, X-Frame-Options)",
+        "title_fi": "Lisää verkkosivun turvaotsakkeet (HSTS, CSP)",
+        "readiness_gain": 6.0,
+        "ale_reduction_pct": 0.07,
+        "minutes_to_fix": 15,
+        "cost_eur": 0,
+        "solo_new_readiness": 60.0,
+        "solo_new_bec_risk": 40.0,
+        "solo_new_email_grade": "D",
+        "solo_ale_avoided_eur": 8300
+      },
+      {
+        "id": "enable_autoblocker_mail_gateway",
+        "applicable": true,
+        "title_en": "Connect Auto-Blocker v2 to Mail Gateway & Firewall",
+        "title_fi": "Kytke Auto-Blocker v2 sähköpostiin ja palomuuriin",
+        "readiness_gain": 9.0,
+        "ale_reduction_pct": 0.24,
+        "minutes_to_fix": 3,
+        "cost_eur": 0,
+        "solo_new_readiness": 63.0,
+        "solo_new_bec_risk": 37.0,
+        "solo_new_email_grade": "D",
+        "solo_ale_avoided_eur": 28500
+      },
+      {
+        "id": "enable_oob_payment_codes",
+        "applicable": true,
+        "title_en": "Activate Dual-Approval & OOB Payment Verification Codes",
+        "title_fi": "Ota käyttöön kahden hyväksyjän ja OOB-koodien maksuprosessi",
+        "readiness_gain": 10.0,
+        "ale_reduction_pct": 0.28,
+        "minutes_to_fix": 10,
+        "cost_eur": 0,
+        "solo_new_readiness": 64.0,
+        "solo_new_bec_risk": 36.0,
+        "solo_new_email_grade": "D",
+        "solo_ale_avoided_eur": 33300
+      }
+    ],
+    "presets": {
+      "quick_wins_15min": {
+        "selected_fixes": [
+          "add_dmarc_reject",
+          "tighten_spf_hardfail",
+          "enable_autoblocker_mail_gateway"
+        ],
+        "selected_count": 3,
+        "baseline_defense_readiness": 54.0,
+        "new_defense_readiness": 85.0,
+        "readiness_delta": 31.0,
+        "baseline_bec_risk": 46.0,
+        "new_bec_risk": 15.0,
+        "baseline_email_grade": "D",
+        "new_email_grade": "A+",
+        "ale_before_eur": 118800,
+        "ale_after_eur": 55300,
+        "ale_avoided_eur": 63500,
+        "ale_reduction_pct": 53.5,
+        "total_minutes_to_fix": 13
+      },
+      "full_hardening": {
+        "selected_fixes": [
+          "add_dmarc_reject",
+          "tighten_spf_hardfail",
+          "enable_dnssec",
+          "add_http_security_headers",
+          "enable_autoblocker_mail_gateway",
+          "enable_oob_payment_codes"
+        ],
+        "selected_count": 6,
+        "baseline_defense_readiness": 54.0,
+        "new_defense_readiness": 98.0,
+        "readiness_delta": 44.0,
+        "baseline_bec_risk": 46.0,
+        "new_bec_risk": 2.0,
+        "baseline_email_grade": "D",
+        "new_email_grade": "A+",
+        "ale_before_eur": 118800,
+        "ale_after_eur": 34000,
+        "ale_avoided_eur": 84800,
+        "ale_reduction_pct": 71.3,
+        "total_minutes_to_fix": 48
+      }
+    }
+  },
+  "vendor_contagion": {
+    "client_domain": "cariointel.com",
+    "generated_at": "2026-12-28T16:01:31Z",
+    "vendors_analyzed": 4,
+    "average_contagion_score": 39.8,
+    "highest_contagion_score": 42,
+    "highest_risk_vendor": "Lovable",
+    "vendors": [
+      {
+        "vendor_name": "Lovable",
+        "vendor_domain": "lovable.dev",
+        "workflow_category": "cloud_hosting_vendor",
+        "workflow_criticality": 68,
+        "email_auth": {
+          "dmarc_policy": "quarantine",
+          "spf_present": true,
+          "mx_count": 5
+        },
+        "active_lookalike_pressure": 0,
+        "contagion_risk_score": 42,
+        "risk_level": "MEDIUM",
+        "affected_internal_process_en": "Web portal hosting, DNS & supplier billing",
+        "affected_internal_process_fi": "Verkkopalvelun ylläpito, DNS ja toimittajalaskutus",
+        "attack_scenario_en": "Impersonated hosting suspension notice or fraudulent renewal invoice.",
+        "attack_scenario_fi": "Väärennetty palvelun sulkemisvaroitus tai tekaistu uusintalasku.",
+        "mitigation_en": "Verify any payment, billing, or admin-access change claiming to be from Lovable via an independent pre-registered channel.",
+        "mitigation_fi": "Varmista kaikki Lovable-nimissä tulevat maksu-, laskutus- ja ylläpitomuutokset aina erillisestä virallisesta kanavasta."
+      },
+      {
+        "vendor_name": "Google Workspace",
+        "vendor_domain": "google.com",
+        "workflow_category": "identity_email_core",
+        "workflow_criticality": 95,
+        "email_auth": {
+          "dmarc_policy": "reject",
+          "spf_present": true,
+          "mx_count": 1
+        },
+        "active_lookalike_pressure": 0,
+        "contagion_risk_score": 41,
+        "risk_level": "MEDIUM",
+        "affected_internal_process_en": "Executive email, SSO login & admin credential control",
+        "affected_internal_process_fi": "Johdon sähköposti, kirjautumistunnukset ja pääkäyttäjäoikeudet",
+        "attack_scenario_en": "AiTM phishing login page capturing CEO/CFO session cookies to launch internal BEC wire fraud.",
+        "attack_scenario_fi": "Kirjautumissivun klooni, jolla kaapataan toimitusjohtajan istunto sisäistä maksuhuijausta varten.",
+        "mitigation_en": "Verify any payment, billing, or admin-access change claiming to be from Google Workspace via an independent pre-registered channel.",
+        "mitigation_fi": "Varmista kaikki Google Workspace-nimissä tulevat maksu-, laskutus- ja ylläpitomuutokset aina erillisestä virallisesta kanavasta."
+      },
+      {
+        "vendor_name": "Stripe",
+        "vendor_domain": "stripe.com",
+        "workflow_category": "payment_processor",
+        "workflow_criticality": 92,
+        "email_auth": {
+          "dmarc_policy": "reject",
+          "spf_present": true,
+          "mx_count": 5
+        },
+        "active_lookalike_pressure": 0,
+        "contagion_risk_score": 40,
+        "risk_level": "MEDIUM",
+        "affected_internal_process_en": "Customer payouts, billing settlements & bank-account changes",
+        "affected_internal_process_fi": "Maksuliikenne, tilitykset ja pankkitilimuutokset",
+        "attack_scenario_en": "Fake settlement hold or payout-account update email tricking Finance into redirecting payouts.",
+        "attack_scenario_fi": "Väärennetty tilityksen jäädytys- tai pankkitilin päivitysviesti taloushallinnolle.",
+        "mitigation_en": "Verify any payment, billing, or admin-access change claiming to be from Stripe via an independent pre-registered channel.",
+        "mitigation_fi": "Varmista kaikki Stripe-nimissä tulevat maksu-, laskutus- ja ylläpitomuutokset aina erillisestä virallisesta kanavasta."
+      },
+      {
+        "vendor_name": "Resend",
+        "vendor_domain": "resend.com",
+        "workflow_category": "transactional_email",
+        "workflow_criticality": 80,
+        "email_auth": {
+          "dmarc_policy": "reject",
+          "spf_present": true,
+          "mx_count": 5
+        },
+        "active_lookalike_pressure": 0,
+        "contagion_risk_score": 36,
+        "risk_level": "MEDIUM",
+        "affected_internal_process_en": "Automated customer invoicing & transactional notifications",
+        "affected_internal_process_fi": "Automaattinen asiakaslaskutus ja sähköposti-ilmoitukset",
+        "attack_scenario_en": "API key compromise or lookalike sending forged invoices to your customers.",
+        "attack_scenario_fi": "API-avaimen vuoto tai väärennettyjen laskujen lähettäminen asiakkaillesi.",
+        "mitigation_en": "Verify any payment, billing, or admin-access change claiming to be from Resend via an independent pre-registered channel.",
+        "mitigation_fi": "Varmista kaikki Resend-nimissä tulevat maksu-, laskutus- ja ylläpitomuutokset aina erillisestä virallisesta kanavasta."
+      }
+    ]
+  },
+  "behavioral_anomaly_drift": {
+    "domain": "cariointel.com",
+    "snapshot_id": 7,
+    "recorded_at": "2026-12-28T16:01:32Z",
+    "baseline_count": 6,
+    "baseline_initialized": false,
+    "anomalies_count": 0,
+    "highest_severity": "NONE",
+    "drift_score": 0,
+    "anomalies": [],
+    "summary_en": "No behavioral drift detected across 6 historical baseline snapshot(s) for cariointel.com.",
+    "summary_fi": "Ei poikkeamia tai salaisia muutoksia 6 historialliseen vertailupisteeseen nähden (cariointel.com)."
+  },
+  "subdomain_takeover_audit": {
+    "domain": "cariointel.com",
+    "checked_at": "2026-12-28T16:01:32Z",
+    "checked_subdomains_count": 8,
+    "vulnerable_count": 0,
+    "highest_severity": "NONE",
+    "findings": [],
+    "clean_subdomains": [
+      "www.cariointel.com",
+      "app.cariointel.com",
+      "portal.cariointel.com",
+      "docs.cariointel.com",
+      "blog.cariointel.com",
+      "mail.cariointel.com",
+      "status.cariointel.com",
+      "shop.cariointel.com"
+    ],
+    "summary_en": "Zero dangling subdomain takeovers detected across 8 checked subdomain(s) of cariointel.com.",
+    "summary_fi": "Ei kaapattavia alidomaineja (8 tarkistettua alidomainia, cariointel.com)."
+  },
+  "executive_brief": {
+    "generated_at": "2026-12-28T16:01:32Z",
+    "en": {
+      "headline": "CARIO Intelligence Oy — Defense Readiness 54.0/100 (Target 98.0/100)",
+      "posture_summary": "Current email & fraud defense readiness for cariointel.com is 54.0/100 (estimated annual exposure €118,800). Completing the top quick fixes takes 48 minutes and avoids an estimated €84,800/year in fraud risk.",
+      "top_3_fixes": [
+        "1. Publish DMARC Email Anti-Spoofing Record on cariointel.com (5 min — protects up to €95,000)",
+        "2. Connect CARIO Shield Auto-Blocker to Google Workspace / Microsoft 365 (3 min — protects up to €80,750)",
+        "3. Activate Out-of-Band Verification Codes for All Bank & Invoice Changes (10 min — protects up to €80,000)"
+      ],
+      "autoblocker_status": "24/7 Auto-Blocker active: 0 impersonation domain(s) and 500 ransomware/botnet servers blocked, with 2 unrelated legitimate companies safely excluded (zero false blocks).",
+      "drift_and_takeover_status": "Behavioral baseline watch: 0 unexpected change(s), 0 dangling subdomain risk(s).",
+      "supply_chain_note": "4 key vendors monitored; highest workflow dependency is Lovable (42/100)."
+    },
+    "fi": {
+      "headline": "CARIO Intelligence Oy — Puolustusvalmius 54.0/100 (Tavoite 98.0/100)",
+      "posture_summary": "Verkkotunnuksen cariointel.com nykyinen suojataso on 54.0/100 (arvioitu vuosittainen talousriski 118 800 €). Suositeltujen parannusten toteuttaminen vie yhteensä 48 minuuttia ja pienentää arvioitua riskiä 84 800 € vuodessa.",
+      "top_3_fixes": [
+        "1. Lisää DMARC-sähköpostisuojaus verkkotunnukselle cariointel.com (5 min — suojaa jopa 95 000 €)",
+        "2. Yhdistä CARIO Shield Auto-Blocker Google Workspaceen / Microsoft 365:een (3 min — suojaa jopa 80 750 €)",
+        "3. Ota käyttöön kahden kanavan varmistuskoodit tilinumeromuutoksissa (10 min — suojaa jopa 80 000 €)"
+      ],
+      "autoblocker_status": "24/7 Auto-Blocker aktiivinen: 0 huijausverkkotunnusta ja 500 kiristysohjelmapalvelinta estetty, 2 erillistä laillista yritystä suojattu virheelliseltä estolta.",
+      "drift_and_takeover_status": "Jatkuva muutosvalvonta: 0 odottamatonta muutosta, 0 alidomain-kaappausriskiä.",
+      "supply_chain_note": "4 tärkeintä toimittajaa valvonnassa; kriittisin riippuvuus on Lovable (42/100)."
+    }
+  }
+}

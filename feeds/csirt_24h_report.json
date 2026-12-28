@@ -1,6 +1,6 @@
 {
   "document_type": "24h_early_warning",
-  "generated_at": "2026-12-28T15:35:51Z",
+  "generated_at": "2026-12-28T16:01:32Z",
   "recipient_csirt": {
     "authority": "Traficom — National Cyber Security Centre Finland (NCSC-FI / Kyberturvallisuuskeskus)",
     "portal": "https://www.kyberturvallisuuskeskus.fi/en/report",
@@ -16,7 +16,7 @@
   },
   "incident": {
     "incident_id": "INC-20261228-CARIOINTEL",
-    "detected_at": "2026-12-28T15:35:51Z",
+    "detected_at": "2026-12-28T16:01:32Z",
     "severity": "MEDIUM",
     "suspected_unlawful_or_malicious": true,
     "cross_border_impact_suspected": false,
@@ -31,5 +31,5 @@
       "Enforced Out-of-Band dual-approval hold on pending wire/IBAN changes"
     ]
   },
-  "chain_of_custody_sha256": "a6861cfe388e7152d14eca85eda61ab3dbe7df30d08531475782e6eee2f763d9"
+  "chain_of_custody_sha256": "d1102fb30e9e779cbae6160b5864f00814a3ca5b6a8e43681be5972a53ce9c59"
 }
