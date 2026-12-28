@@ -1,0 +1,15 @@
+{
+  "schema_version": "1.0",
+  "status": "active",
+  "daemon_pid": 2820077,
+  "last_run_utc": "2026-12-28T18:39:27Z",
+  "next_run_utc": "2026-12-29T00:39:27Z",
+  "interval_seconds": 21600,
+  "schedule_fi": "4 h (GitHub Actions 24/7) + 6 h (paikallinen daemon)",
+  "features_executed": 120,
+  "features_total": 120,
+  "feeds_published": 21,
+  "portal_url": "https://cariointelligence-cmd.github.io/cario-shield-portal/",
+  "company_legal_name": "CARIO Intelligence Oy",
+  "primary_domain": "cariointel.com"
+}
