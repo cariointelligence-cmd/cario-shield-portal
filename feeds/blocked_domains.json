@@ -1,0 +1,182 @@
+{
+  "schema_version": "1.0",
+  "generated_at": "2026-12-28T14:27:04Z",
+  "client": "CARIO Intelligence Oy",
+  "primary_domain": "cariointel.com",
+  "primary_domains": [
+    "cariointel.com"
+  ],
+  "rules": [
+    {
+      "rule_id": "AUTO_BLOCK_CONFIRMED_IMPERSONATION",
+      "name_en": "Confirmed Brand Impersonation Auto-Block",
+      "name_fi": "Varmistetun brändijäljitelmän automaattiesto",
+      "enforcement": "ACTIVE_AUTO_BLOCK",
+      "severity": "CRITICAL",
+      "description_en": "Immediately blocks any lookalike domain classified as CONFIRMED_IMPERSONATION (brand cloning, login form, BEC prefix, or IDN homoglyph).",
+      "description_fi": "Estää automaattisesti jokaisen CONFIRMED_IMPERSONATION-luokitellun huijausverkkotunnuksen (brändijäljittely, kirjautumissivu, BEC-etuliite tai IDN-homoglyfi).",
+      "status": "ACTIVE",
+      "match_count": 0
+    },
+    {
+      "rule_id": "AUTO_BLOCK_ACTIVE_BEC_LOOKALIKE",
+      "name_en": "Active BEC Mail/Credential Lookalike Auto-Block",
+      "name_fi": "Aktiivisen BEC-sähköposti- / kalasteludomainin automaattiesto",
+      "enforcement": "ACTIVE_AUTO_BLOCK",
+      "severity": "CRITICAL",
+      "description_en": "Immediately blocks any SUSPICIOUS_WATCH lookalike domain with active MX + SPF or a credential-harvesting password/login form.",
+      "description_fi": "Estää automaattisesti jokaisen SUSPICIOUS_WATCH-domainin, jolla on aktiivinen MX + SPF -sähköpostikyvykkyys tai salasanakalastelulomake.",
+      "status": "ACTIVE",
+      "match_count": 0
+    },
+    {
+      "rule_id": "AUTO_BLOCK_MALICIOUS_VENDOR_LOOKALIKE",
+      "name_en": "Malicious Vendor Lookalike Auto-Block",
+      "name_fi": "Haitallisen toimittajajäljitelmän automaattiesto",
+      "enforcement": "ACTIVE_AUTO_BLOCK",
+      "severity": "HIGH",
+      "description_en": "Blocks active suspicious/malicious lookalikes of monitored critical vendors (excluding legitimate vendor-owned or allowlisted domains).",
+      "description_fi": "Estää valvottujen kriittisten toimittajien epäilyttävät ja haitalliset jäljitelmäverkkotunnukset (pois lukien toimittajan omat tai sallitut domainit).",
+      "status": "ACTIVE",
+      "match_count": 6
+    },
+    {
+      "rule_id": "AUTO_BLOCK_NEW_DOMAIN_QUARANTINE",
+      "name_en": "Newly Registered Lookalike (<30d) Auto-Quarantine",
+      "name_fi": "Tuoreiden jäljitelmädomainien (<30 pv) automaattikaranteeni",
+      "enforcement": "ACTIVE_QUARANTINE_RULE",
+      "severity": "HIGH",
+      "description_en": "Automatically quarantines mail and flags DNS for newly registered (<30 days) unverified lookalike domains.",
+      "description_fi": "Asettaa alle 30 päivää sitten rekisteröidyt vahvistamattomat jäljitelmädomainit automaattisesti karanteeniin.",
+      "status": "ACTIVE",
+      "match_count": 0
+    },
+    {
+      "rule_id": "AUTO_ENFORCE_UNAUTH_SPOOF",
+      "name_en": "Unauthenticated Spoofed Mail Enforcement (DMARC/SPF)",
+      "name_fi": "Todentamattoman väärennetyn sähköpostin esto (DMARC/SPF)",
+      "enforcement": "ACTIVE_POLICY_RULE",
+      "severity": "HIGH",
+      "description_en": "Enforces quarantine/reject on unauthenticated messages claiming to originate from the client primary domain or executive display names.",
+      "description_fi": "Estää tai asettaa karanteeniin todentamattomat viestit, jotka yrittävät esiintyä organisaation verkkotunnuksen tai johdon nimissä.",
+      "status": "ACTIVE",
+      "match_count": 1
+    }
+  ],
+  "summary": {
+    "total_blocked": 6,
+    "client_impersonation_blocked": 0,
+    "vendor_impersonation_blocked": 6,
+    "filtered_unrelated_count": 2,
+    "active_rules_count": 5
+  },
+  "blocked_domains": [
+    {
+      "domain": "resen.com",
+      "rule_id": "AUTO_BLOCK_MALICIOUS_VENDOR_LOOKALIKE",
+      "category": "vendor_impersonation",
+      "severity": "CRITICAL",
+      "reason": "Suspicious active lookalike of monitored vendor Resend (resend.com)",
+      "first_blocked_at": "2026-12-28T12:53:17Z",
+      "evidence": {
+        "vendor_name": "Resend",
+        "vendor_domain": "resend.com",
+        "alert_type": "VENDOR_ACTIVE_LOOKALIKE",
+        "changes": [
+          "active vendor lookalike: resen.com (MX mx1.mailchannels.net, mx2.mailchannels.net; live website)"
+        ]
+      }
+    },
+    {
+      "domain": "vercel.eu",
+      "rule_id": "AUTO_BLOCK_MALICIOUS_VENDOR_LOOKALIKE",
+      "category": "vendor_impersonation",
+      "severity": "CRITICAL",
+      "reason": "Suspicious active lookalike of monitored vendor Vercel (vercel.com)",
+      "first_blocked_at": "2026-12-28T12:52:31Z",
+      "evidence": {
+        "vendor_name": "Vercel",
+        "vendor_domain": "vercel.com",
+        "alert_type": "VENDOR_ACTIVE_LOOKALIKE",
+        "changes": [
+          "active vendor lookalike: vercel.eu (MX mx00.ionos.de, mx01.ionos.de; live website)"
+        ]
+      }
+    },
+    {
+      "domain": "vercel.net",
+      "rule_id": "AUTO_BLOCK_MALICIOUS_VENDOR_LOOKALIKE",
+      "category": "vendor_impersonation",
+      "severity": "CRITICAL",
+      "reason": "Suspicious active lookalike of monitored vendor Vercel (vercel.com)",
+      "first_blocked_at": "2026-12-28T12:52:31Z",
+      "evidence": {
+        "vendor_name": "Vercel",
+        "vendor_domain": "vercel.com",
+        "alert_type": "VENDOR_ACTIVE_LOOKALIKE",
+        "changes": [
+          "active vendor lookalike: vercel.net (MX mx00.ionos.fr, mx01.ionos.fr; live website)"
+        ]
+      }
+    },
+    {
+      "domain": "billing-google.com",
+      "rule_id": "AUTO_BLOCK_MALICIOUS_VENDOR_LOOKALIKE",
+      "category": "vendor_impersonation",
+      "severity": "HIGH",
+      "reason": "Suspicious active lookalike of monitored vendor Google Workspace (google.com)",
+      "first_blocked_at": "2026-12-28T12:52:24Z",
+      "evidence": {
+        "vendor_name": "Google Workspace",
+        "vendor_domain": "google.com",
+        "alert_type": "VENDOR_ACTIVE_LOOKALIKE",
+        "changes": [
+          "active vendor lookalike: billing-google.com (live website)"
+        ]
+      }
+    },
+    {
+      "domain": "resend.net",
+      "rule_id": "AUTO_BLOCK_MALICIOUS_VENDOR_LOOKALIKE",
+      "category": "vendor_impersonation",
+      "severity": "HIGH",
+      "reason": "Suspicious active lookalike of monitored vendor Resend (resend.com)",
+      "first_blocked_at": "2026-12-28T12:53:17Z",
+      "evidence": {
+        "vendor_name": "Resend",
+        "vendor_domain": "resend.com",
+        "alert_type": "VENDOR_ACTIVE_LOOKALIKE",
+        "changes": [
+          "active vendor lookalike: resend.net (live website)"
+        ]
+      }
+    },
+    {
+      "domain": "strip.com",
+      "rule_id": "AUTO_BLOCK_MALICIOUS_VENDOR_LOOKALIKE",
+      "category": "vendor_impersonation",
+      "severity": "HIGH",
+      "reason": "Suspicious active lookalike of monitored vendor Stripe (stripe.com)",
+      "first_blocked_at": "2026-12-28T12:53:09Z",
+      "evidence": {
+        "vendor_name": "Stripe",
+        "vendor_domain": "stripe.com",
+        "alert_type": "VENDOR_ACTIVE_LOOKALIKE",
+        "changes": [
+          "active vendor lookalike: strip.com (live website)"
+        ]
+      }
+    }
+  ],
+  "filtered_unrelated_domains": [
+    {
+      "domain": "ariointel.com",
+      "reason": "Unrelated aviation analytics company (ArioIntel | Flight Data Analysis, registered 2024) — auto-filtered"
+    },
+    {
+      "domain": "caiointel.com",
+      "reason": "Unrelated Brazilian AI cost intelligence company (CAIO — Inteligência de custo de IA) — auto-filtered"
+    }
+  ],
+  "sha256": "f1e40716c4efa9151a9750a8290d15de344b4a5868aeb810655fa7c73944619c"
+}

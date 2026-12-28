@@ -1,0 +1,7 @@
+domain,description
+resen.com,CARIO Shield AUTO_BLOCK_MALICIOUS_VENDOR_LOOKALIKE (CRITICAL): Suspicious active lookalike of monitored vendor Resend (resend.com)
+vercel.eu,CARIO Shield AUTO_BLOCK_MALICIOUS_VENDOR_LOOKALIKE (CRITICAL): Suspicious active lookalike of monitored vendor Vercel (vercel.com)
+vercel.net,CARIO Shield AUTO_BLOCK_MALICIOUS_VENDOR_LOOKALIKE (CRITICAL): Suspicious active lookalike of monitored vendor Vercel (vercel.com)
+billing-google.com,CARIO Shield AUTO_BLOCK_MALICIOUS_VENDOR_LOOKALIKE (HIGH): Suspicious active lookalike of monitored vendor Google Workspace (google.com)
+resend.net,CARIO Shield AUTO_BLOCK_MALICIOUS_VENDOR_LOOKALIKE (HIGH): Suspicious active lookalike of monitored vendor Resend (resend.com)
+strip.com,CARIO Shield AUTO_BLOCK_MALICIOUS_VENDOR_LOOKALIKE (HIGH): Suspicious active lookalike of monitored vendor Stripe (stripe.com)
