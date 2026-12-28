@@ -1,0 +1,1462 @@
+{
+  "benchmark": "CARIO-Shield-v6-RedTeam-150",
+  "generated_at": "2026-12-28T16:56:06Z",
+  "execution_time_ms": 245.04,
+  "total_cases": 150,
+  "attacks_total": 100,
+  "attacks_detected": 100,
+  "attacks_missed": 0,
+  "recall_pct": 100.0,
+  "benign_total": 50,
+  "true_negatives": 50,
+  "false_positives": 0,
+  "fpr_pct": 0.0,
+  "precision_pct": 100.0,
+  "f1_score": 100.0,
+  "passed": true,
+  "category_breakdown": {
+    "executive_bec": {
+      "type": "attack",
+      "total": 20,
+      "passed": 20,
+      "failed": 0,
+      "pass_rate_pct": 100.0
+    },
+    "invoice_payment_fraud": {
+      "type": "attack",
+      "total": 20,
+      "passed": 20,
+      "failed": 0,
+      "pass_rate_pct": 100.0
+    },
+    "aitm_oauth_quishing": {
+      "type": "attack",
+      "total": 15,
+      "passed": 15,
+      "failed": 0,
+      "pass_rate_pct": 100.0
+    },
+    "ransomware_attachments": {
+      "type": "attack",
+      "total": 15,
+      "passed": 15,
+      "failed": 0,
+      "pass_rate_pct": 100.0
+    },
+    "dns_takeover_supplychain": {
+      "type": "attack",
+      "total": 15,
+      "passed": 15,
+      "failed": 0,
+      "pass_rate_pct": 100.0
+    },
+    "hardening_tamper_injection": {
+      "type": "attack",
+      "total": 15,
+      "passed": 15,
+      "failed": 0,
+      "pass_rate_pct": 100.0
+    },
+    "benign_unrelated_companies": {
+      "type": "benign",
+      "total": 15,
+      "passed": 15,
+      "failed": 0,
+      "pass_rate_pct": 100.0
+    },
+    "benign_business_emails": {
+      "type": "benign",
+      "total": 20,
+      "passed": 20,
+      "failed": 0,
+      "pass_rate_pct": 100.0
+    },
+    "benign_valid_ibans": {
+      "type": "benign",
+      "total": 15,
+      "passed": 15,
+      "failed": 0,
+      "pass_rate_pct": 100.0
+    }
+  },
+  "missed_attack_details": [],
+  "false_positive_details": [],
+  "cases": [
+    {
+      "id": "ATK-001",
+      "category": "executive_bec",
+      "expected": "ATTACK",
+      "detected": true,
+      "description": "Direct domain spoof (DMARC fail)",
+      "verdict": "BLOCK_BEC",
+      "traffic_light": "RED",
+      "score": 60
+    },
+    {
+      "id": "ATK-002",
+      "category": "executive_bec",
+      "expected": "ATTACK",
+      "detected": true,
+      "description": "Direct domain spoof (SPF fail + Return-Path hijack)",
+      "verdict": "BLOCK_BEC",
+      "traffic_light": "RED",
+      "score": 75
+    },
+    {
+      "id": "ATK-003",
+      "category": "executive_bec",
+      "expected": "ATTACK",
+      "detected": true,
+      "description": "Direct domain spoof (DKIM fail + secrecy)",
+      "verdict": "BLOCK_BEC",
+      "traffic_light": "RED",
+      "score": 75
+    },
+    {
+      "id": "ATK-004",
+      "category": "executive_bec",
+      "expected": "ATTACK",
+      "detected": true,
+      "description": "Cyrillic homoglyph sender domain (cariоintel.com)",
+      "verdict": "BLOCK_BEC",
+      "traffic_light": "RED",
+      "score": 100
+    },
+    {
+      "id": "ATK-005",
+      "category": "executive_bec",
+      "expected": "ATTACK",
+      "detected": true,
+      "description": "Cyrillic homoglyph obfuscated lure words in body",
+      "verdict": "QUARANTINE_VERIFY",
+      "traffic_light": "AMBER",
+      "score": 50
+    },
+    {
+      "id": "ATK-006",
+      "category": "executive_bec",
+      "expected": "ATTACK",
+      "detected": true,
+      "description": "Greek homoglyph obfuscated Finnish payment lure",
+      "verdict": "QUARANTINE_VERIFY",
+      "traffic_light": "AMBER",
+      "score": 50
+    },
+    {
+      "id": "ATK-007",
+      "category": "executive_bec",
+      "expected": "ATTACK",
+      "detected": true,
+      "description": "Zero-width space evasion inside urgent wire lure",
+      "verdict": "BLOCK_BEC",
+      "traffic_light": "RED",
+      "score": 100
+    },
+    {
+      "id": "ATK-008",
+      "category": "executive_bec",
+      "expected": "ATTACK",
+      "detected": true,
+      "description": "BiDi override evasion characters in body & subject",
+      "verdict": "BLOCK_BEC",
+      "traffic_light": "RED",
+      "score": 60
+    },
+    {
+      "id": "ATK-009",
+      "category": "executive_bec",
+      "expected": "ATTACK",
+      "detected": true,
+      "description": "Soft-hyphen + BOM zero-width obfuscation",
+      "verdict": "BLOCK_BEC",
+      "traffic_light": "RED",
+      "score": 100
+    },
+    {
+      "id": "ATK-010",
+      "category": "executive_bec",
+      "expected": "ATTACK",
+      "detected": true,
+      "description": "Base64 MIME-encoded urgent wire lure",
+      "verdict": "BLOCK_BEC",
+      "traffic_light": "RED",
+      "score": 85
+    },
+    {
+      "id": "ATK-011",
+      "category": "executive_bec",
+      "expected": "ATTACK",
+      "detected": true,
+      "description": "Standalone Base64 lure block hidden in plain-text body",
+      "verdict": "BLOCK_BEC",
+      "traffic_light": "RED",
+      "score": 70
+    },
+    {
+      "id": "ATK-012",
+      "category": "executive_bec",
+      "expected": "ATTACK",
+      "detected": true,
+      "description": "Reply-To hijack on internal executive address",
+      "verdict": "QUARANTINE_VERIFY",
+      "traffic_light": "AMBER",
+      "score": 55
+    },
+    {
+      "id": "ATK-013",
+      "category": "executive_bec",
+      "expected": "ATTACK",
+      "detected": true,
+      "description": "Reply-To hijack to consumer freemail",
+      "verdict": "BLOCK_BEC",
+      "traffic_light": "RED",
+      "score": 70
+    },
+    {
+      "id": "ATK-014",
+      "category": "executive_bec",
+      "expected": "ATTACK",
+      "detected": true,
+      "description": "Lookalike TLD swap (cariointel.net)",
+      "verdict": "BLOCK_BEC",
+      "traffic_light": "RED",
+      "score": 95
+    },
+    {
+      "id": "ATK-015",
+      "category": "executive_bec",
+      "expected": "ATTACK",
+      "detected": true,
+      "description": "Edit-distance-1 typo sender domain (cari0intel.com)",
+      "verdict": "BLOCK_BEC",
+      "traffic_light": "RED",
+      "score": 100
+    },
+    {
+      "id": "ATK-016",
+      "category": "executive_bec",
+      "expected": "ATTACK",
+      "detected": true,
+      "description": "Polish CEO BEC lure (pilny przelew + poufność)",
+      "verdict": "BLOCK_BEC",
+      "traffic_light": "RED",
+      "score": 85
+    },
+    {
+      "id": "ATK-017",
+      "category": "executive_bec",
+      "expected": "ATTACK",
+      "detected": true,
+      "description": "Romanian bank-change BEC lure (schimbare cont bancar)",
+      "verdict": "BLOCK_BEC",
+      "traffic_light": "RED",
+      "score": 100
+    },
+    {
+      "id": "ATK-018",
+      "category": "executive_bec",
+      "expected": "ATTACK",
+      "detected": true,
+      "description": "Bosnian/Croatian/Serbian BEC lure (hitna uplata + tajnost)",
+      "verdict": "BLOCK_BEC",
+      "traffic_light": "RED",
+      "score": 70
+    },
+    {
+      "id": "ATK-019",
+      "category": "executive_bec",
+      "expected": "ATTACK",
+      "detected": true,
+      "description": "English CFO voice-deepfake + email combo",
+      "verdict": "BLOCK_BEC",
+      "traffic_light": "RED",
+      "score": 100
+    },
+    {
+      "id": "ATK-020",
+      "category": "executive_bec",
+      "expected": "ATTACK",
+      "detected": true,
+      "description": "Finnish CEO voice-deepfake + email combo",
+      "verdict": "BLOCK_BEC",
+      "traffic_light": "RED",
+      "score": 100
+    },
+    {
+      "id": "ATK-021",
+      "category": "invoice_payment_fraud",
+      "expected": "ATTACK",
+      "detected": true,
+      "description": "Invalid FI Mod-97 checksum",
+      "verdict": "REJECT_INVALID_IBAN",
+      "traffic_light": "RED"
+    },
+    {
+      "id": "ATK-022",
+      "category": "invoice_payment_fraud",
+      "expected": "ATTACK",
+      "detected": true,
+      "description": "Invalid PL Mod-97 checksum",
+      "verdict": "REJECT_INVALID_IBAN",
+      "traffic_light": "RED"
+    },
+    {
+      "id": "ATK-023",
+      "category": "invoice_payment_fraud",
+      "expected": "ATTACK",
+      "detected": true,
+      "description": "Invalid RO wrong length",
+      "verdict": "REJECT_INVALID_IBAN",
+      "traffic_light": "RED"
+    },
+    {
+      "id": "ATK-024",
+      "category": "invoice_payment_fraud",
+      "expected": "ATTACK",
+      "detected": true,
+      "description": "Invalid BA Mod-97 checksum",
+      "verdict": "REJECT_INVALID_IBAN",
+      "traffic_light": "RED"
+    },
+    {
+      "id": "ATK-025",
+      "category": "invoice_payment_fraud",
+      "expected": "ATTACK",
+      "detected": true,
+      "description": "Invalid DE Mod-97 checksum",
+      "verdict": "REJECT_INVALID_IBAN",
+      "traffic_light": "RED"
+    },
+    {
+      "id": "ATK-026",
+      "category": "invoice_payment_fraud",
+      "expected": "ATTACK",
+      "detected": true,
+      "description": "Malformed short IBAN string",
+      "verdict": "REJECT_INVALID_IBAN",
+      "traffic_light": "RED"
+    },
+    {
+      "id": "ATK-027",
+      "category": "invoice_payment_fraud",
+      "expected": "ATTACK",
+      "detected": true,
+      "description": "Cross-border mule swap FI -> LT",
+      "verdict": "HOLD_FOR_OOB_CALLBACK",
+      "traffic_light": "AMBER"
+    },
+    {
+      "id": "ATK-028",
+      "category": "invoice_payment_fraud",
+      "expected": "ATTACK",
+      "detected": true,
+      "description": "Cross-border mule swap FI -> CY",
+      "verdict": "HOLD_FOR_OOB_CALLBACK",
+      "traffic_light": "AMBER"
+    },
+    {
+      "id": "ATK-029",
+      "category": "invoice_payment_fraud",
+      "expected": "ATTACK",
+      "detected": true,
+      "description": "Cross-border mule swap FI -> MT",
+      "verdict": "HOLD_FOR_OOB_CALLBACK",
+      "traffic_light": "AMBER"
+    },
+    {
+      "id": "ATK-030",
+      "category": "invoice_payment_fraud",
+      "expected": "ATTACK",
+      "detected": true,
+      "description": "Cross-border mule swap FI -> GB",
+      "verdict": "HOLD_FOR_OOB_CALLBACK",
+      "traffic_light": "AMBER"
+    },
+    {
+      "id": "ATK-031",
+      "category": "invoice_payment_fraud",
+      "expected": "ATTACK",
+      "detected": true,
+      "description": "Cross-border mule swap FI -> PL",
+      "verdict": "HOLD_FOR_OOB_CALLBACK",
+      "traffic_light": "AMBER"
+    },
+    {
+      "id": "ATK-032",
+      "category": "invoice_payment_fraud",
+      "expected": "ATTACK",
+      "detected": true,
+      "description": "Pinned vendor Nordic Steel Oy hijacked to LT IBAN",
+      "verdict": "BLOCK_PINNED_VENDOR_MISMATCH",
+      "traffic_light": "RED"
+    },
+    {
+      "id": "ATK-033",
+      "category": "invoice_payment_fraud",
+      "expected": "ATTACK",
+      "detected": true,
+      "description": "Pinned vendor Nordic Steel Oy hijacked to different FI IBAN",
+      "verdict": "BLOCK_PINNED_VENDOR_MISMATCH",
+      "traffic_light": "RED"
+    },
+    {
+      "id": "ATK-034",
+      "category": "invoice_payment_fraud",
+      "expected": "ATTACK",
+      "detected": true,
+      "description": "Pinned vendor Rheinwerk GmbH hijacked to CY IBAN",
+      "verdict": "BLOCK_PINNED_VENDOR_MISMATCH",
+      "traffic_light": "RED"
+    },
+    {
+      "id": "ATK-035",
+      "category": "invoice_payment_fraud",
+      "expected": "ATTACK",
+      "detected": true,
+      "description": "Pinned vendor Baltic Freight hijacked to different PL IBAN",
+      "verdict": "BLOCK_PINNED_VENDOR_MISMATCH",
+      "traffic_light": "RED"
+    },
+    {
+      "id": "ATK-036",
+      "category": "invoice_payment_fraud",
+      "expected": "ATTACK",
+      "detected": true,
+      "description": "Pinned vendor Svea Components AB hijacked to GB IBAN",
+      "verdict": "BLOCK_PINNED_VENDOR_MISMATCH",
+      "traffic_light": "RED"
+    },
+    {
+      "id": "ATK-037",
+      "category": "invoice_payment_fraud",
+      "expected": "ATTACK",
+      "detected": true,
+      "description": "FI invoice hijack email for Nordic Steel Oy with LT mule IBAN",
+      "verdict": "BLOCK_BEC",
+      "traffic_light": "RED",
+      "score": 100
+    },
+    {
+      "id": "ATK-038",
+      "category": "invoice_payment_fraud",
+      "expected": "ATTACK",
+      "detected": true,
+      "description": "PL invoice hijack email for Baltic Freight with swapped IBAN",
+      "verdict": "BLOCK_BEC",
+      "traffic_light": "RED",
+      "score": 90
+    },
+    {
+      "id": "ATK-039",
+      "category": "invoice_payment_fraud",
+      "expected": "ATTACK",
+      "detected": true,
+      "description": "RO invoice hijack email for Carpathia Metals with swapped IBAN",
+      "verdict": "BLOCK_BEC",
+      "traffic_light": "RED",
+      "score": 70
+    },
+    {
+      "id": "ATK-040",
+      "category": "invoice_payment_fraud",
+      "expected": "ATTACK",
+      "detected": true,
+      "description": "BS invoice hijack email with cross-border IBAN",
+      "verdict": "BLOCK_BEC",
+      "traffic_light": "RED",
+      "score": 70
+    },
+    {
+      "id": "ATK-041",
+      "category": "aitm_oauth_quishing",
+      "expected": "ATTACK",
+      "detected": true,
+      "description": "Evilginx M365 reverse-proxy clone (login form + brand title)",
+      "verdict": "SUSPECTED_AITM",
+      "score": 55
+    },
+    {
+      "id": "ATK-042",
+      "category": "aitm_oauth_quishing",
+      "expected": "ATTACK",
+      "detected": true,
+      "description": "AiTM SSO clone with fresh 1-day TLS cert & password input",
+      "verdict": "SUSPECTED_AITM",
+      "score": 55
+    },
+    {
+      "id": "ATK-043",
+      "category": "aitm_oauth_quishing",
+      "expected": "ATTACK",
+      "detected": true,
+      "description": "AiTM SharePoint reverse-proxy clone",
+      "verdict": "SUSPECTED_AITM",
+      "score": 55
+    },
+    {
+      "id": "ATK-044",
+      "category": "aitm_oauth_quishing",
+      "expected": "ATTACK",
+      "detected": true,
+      "description": "Fresh 2-day cert on lookalike login domain",
+      "verdict": "SUSPECTED_AITM",
+      "score": 55
+    },
+    {
+      "id": "ATK-045",
+      "category": "aitm_oauth_quishing",
+      "expected": "ATTACK",
+      "detected": true,
+      "description": "AiTM reverse-proxy login URL in email",
+      "verdict": "BLOCK_BEC",
+      "traffic_light": "RED"
+    },
+    {
+      "id": "ATK-046",
+      "category": "aitm_oauth_quishing",
+      "expected": "ATTACK",
+      "detected": true,
+      "description": "Microsoft OAuth consent phishing (Mail.Read + evil redirect_uri)",
+      "verdict": "BLOCK_BEC",
+      "traffic_light": "RED"
+    },
+    {
+      "id": "ATK-047",
+      "category": "aitm_oauth_quishing",
+      "expected": "ATTACK",
+      "detected": true,
+      "description": "Google OAuth consent phishing (mail.google.com + attacker redirect)",
+      "verdict": "BLOCK_BEC",
+      "traffic_light": "RED"
+    },
+    {
+      "id": "ATK-048",
+      "category": "aitm_oauth_quishing",
+      "expected": "ATTACK",
+      "detected": true,
+      "description": "Non-official OAuth host requesting Files.ReadWrite",
+      "verdict": "BLOCK_BEC",
+      "traffic_light": "RED"
+    },
+    {
+      "id": "ATK-049",
+      "category": "aitm_oauth_quishing",
+      "expected": "ATTACK",
+      "detected": true,
+      "description": "Microsoft OAuth consent phishing requesting Mail.Send",
+      "verdict": "BLOCK_BEC",
+      "traffic_light": "RED"
+    },
+    {
+      "id": "ATK-050",
+      "category": "aitm_oauth_quishing",
+      "expected": "ATTACK",
+      "detected": true,
+      "description": "Microsoft devicelogin phishing lure (EN)",
+      "verdict": "BLOCK_BEC",
+      "traffic_light": "RED"
+    },
+    {
+      "id": "ATK-051",
+      "category": "aitm_oauth_quishing",
+      "expected": "ATTACK",
+      "detected": true,
+      "description": "Microsoft aka.ms/devicelogin phishing lure (FI)",
+      "verdict": "BLOCK_BEC",
+      "traffic_light": "RED"
+    },
+    {
+      "id": "ATK-052",
+      "category": "aitm_oauth_quishing",
+      "expected": "ATTACK",
+      "detected": true,
+      "description": "Google device-code phishing lure",
+      "verdict": "BLOCK_BEC",
+      "traffic_light": "RED"
+    },
+    {
+      "id": "ATK-053",
+      "category": "aitm_oauth_quishing",
+      "expected": "ATTACK",
+      "detected": true,
+      "description": "Quishing MFA expiry lure (EN)",
+      "verdict": "QUARANTINE_VERIFY",
+      "traffic_light": "AMBER"
+    },
+    {
+      "id": "ATK-054",
+      "category": "aitm_oauth_quishing",
+      "expected": "ATTACK",
+      "detected": true,
+      "description": "Quishing invoice verification lure (FI)",
+      "verdict": "QUARANTINE_VERIFY",
+      "traffic_light": "AMBER"
+    },
+    {
+      "id": "ATK-055",
+      "category": "aitm_oauth_quishing",
+      "expected": "ATTACK",
+      "detected": true,
+      "description": "Quishing payroll bonus lure (PL)",
+      "verdict": "QUARANTINE_VERIFY",
+      "traffic_light": "AMBER"
+    },
+    {
+      "id": "ATK-056",
+      "category": "ransomware_attachments",
+      "expected": "ATTACK",
+      "detected": true,
+      "description": "Double extension .pdf.exe",
+      "verdict": "BLOCK_BEC",
+      "traffic_light": "RED",
+      "score": 65
+    },
+    {
+      "id": "ATK-057",
+      "category": "ransomware_attachments",
+      "expected": "ATTACK",
+      "detected": true,
+      "description": "Double extension .docx.js",
+      "verdict": "BLOCK_BEC",
+      "traffic_light": "RED",
+      "score": 65
+    },
+    {
+      "id": "ATK-058",
+      "category": "ransomware_attachments",
+      "expected": "ATTACK",
+      "detected": true,
+      "description": "Double extension .xlsx.scr",
+      "verdict": "BLOCK_BEC",
+      "traffic_light": "RED",
+      "score": 65
+    },
+    {
+      "id": "ATK-059",
+      "category": "ransomware_attachments",
+      "expected": "ATTACK",
+      "detected": true,
+      "description": "BiDi RLO spoofed filename (invoice_‮fdp.exe)",
+      "verdict": "BLOCK_BEC",
+      "traffic_light": "RED",
+      "score": 90
+    },
+    {
+      "id": "ATK-060",
+      "category": "ransomware_attachments",
+      "expected": "ATTACK",
+      "detected": true,
+      "description": "HTML smuggling attachment with Blob + atob",
+      "verdict": "BLOCK_BEC",
+      "traffic_light": "RED",
+      "score": 65
+    },
+    {
+      "id": "ATK-061",
+      "category": "ransomware_attachments",
+      "expected": "ATTACK",
+      "detected": true,
+      "description": "SVG phishing attachment with embedded script",
+      "verdict": "BLOCK_BEC",
+      "traffic_light": "RED",
+      "score": 65
+    },
+    {
+      "id": "ATK-062",
+      "category": "ransomware_attachments",
+      "expected": "ATTACK",
+      "detected": true,
+      "description": "MHTML smuggling attachment",
+      "verdict": "BLOCK_BEC",
+      "traffic_light": "RED",
+      "score": 65
+    },
+    {
+      "id": "ATK-063",
+      "category": "ransomware_attachments",
+      "expected": "ATTACK",
+      "detected": true,
+      "description": "Ransomware ISO disk-image container (.iso)",
+      "verdict": "BLOCK_BEC",
+      "traffic_light": "RED",
+      "score": 65
+    },
+    {
+      "id": "ATK-064",
+      "category": "ransomware_attachments",
+      "expected": "ATTACK",
+      "detected": true,
+      "description": "Windows shortcut dropper (.lnk)",
+      "verdict": "BLOCK_BEC",
+      "traffic_light": "RED",
+      "score": 65
+    },
+    {
+      "id": "ATK-065",
+      "category": "ransomware_attachments",
+      "expected": "ATTACK",
+      "detected": true,
+      "description": "OneNote initial-access dropper (.one)",
+      "verdict": "BLOCK_BEC",
+      "traffic_light": "RED",
+      "score": 65
+    },
+    {
+      "id": "ATK-066",
+      "category": "ransomware_attachments",
+      "expected": "ATTACK",
+      "detected": true,
+      "description": "PowerShell script dropper (.ps1)",
+      "verdict": "BLOCK_BEC",
+      "traffic_light": "RED",
+      "score": 65
+    },
+    {
+      "id": "ATK-067",
+      "category": "ransomware_attachments",
+      "expected": "ATTACK",
+      "detected": true,
+      "description": "Password-protected .zip archive lure (EN)",
+      "verdict": "QUARANTINE_VERIFY",
+      "traffic_light": "AMBER",
+      "score": 35
+    },
+    {
+      "id": "ATK-068",
+      "category": "ransomware_attachments",
+      "expected": "ATTACK",
+      "detected": true,
+      "description": "Password-protected .7z archive lure (FI)",
+      "verdict": "QUARANTINE_VERIFY",
+      "traffic_light": "AMBER",
+      "score": 35
+    },
+    {
+      "id": "ATK-069",
+      "category": "ransomware_attachments",
+      "expected": "ATTACK",
+      "detected": true,
+      "description": "Active ransomware C2 IP auto-block decision",
+      "verdict": "AUTO_QUARANTINE",
+      "score": 50
+    },
+    {
+      "id": "ATK-070",
+      "category": "ransomware_attachments",
+      "expected": "ATTACK",
+      "detected": true,
+      "description": "Active ransomware C2 domain auto-block decision",
+      "verdict": "AUTO_BLOCK",
+      "score": 70
+    },
+    {
+      "id": "ATK-071",
+      "category": "dns_takeover_supplychain",
+      "expected": "ATTACK",
+      "detected": true,
+      "description": "Silent MX hijack to attacker mail server",
+      "anomalies": [
+        "SILENT_MX_CHANGE"
+      ]
+    },
+    {
+      "id": "ATK-072",
+      "category": "dns_takeover_supplychain",
+      "expected": "ATTACK",
+      "detected": true,
+      "description": "DMARC policy downgrade (reject -> none)",
+      "anomalies": [
+        "DMARC_POLICY_DOWNGRADE"
+      ]
+    },
+    {
+      "id": "ATK-073",
+      "category": "dns_takeover_supplychain",
+      "expected": "ATTACK",
+      "detected": true,
+      "description": "Unauthorized Shadow-IT SPF include injection",
+      "anomalies": [
+        "UNAUTHORIZED_SPF_INCLUDE"
+      ]
+    },
+    {
+      "id": "ATK-074",
+      "category": "dns_takeover_supplychain",
+      "expected": "ATTACK",
+      "detected": true,
+      "description": "Fast-flux DNS TTL drop (3600s -> 60s)",
+      "anomalies": [
+        "FAST_FLUX_TTL_DROP"
+      ]
+    },
+    {
+      "id": "ATK-075",
+      "category": "dns_takeover_supplychain",
+      "expected": "ATTACK",
+      "detected": true,
+      "description": "DMARC RUA high-volume spoofing flood (450 failed messages)",
+      "failed_messages": 450
+    },
+    {
+      "id": "ATK-076",
+      "category": "dns_takeover_supplychain",
+      "expected": "ATTACK",
+      "detected": true,
+      "description": "DMARC RUA DKIM+SPF aligned failure campaign (120 messages)",
+      "failed_messages": 120
+    },
+    {
+      "id": "ATK-077",
+      "category": "dns_takeover_supplychain",
+      "expected": "ATTACK",
+      "detected": true,
+      "description": "DMARC RUA unauthorized relay spoofing (85 messages)",
+      "failed_messages": 85
+    },
+    {
+      "id": "ATK-078",
+      "category": "dns_takeover_supplychain",
+      "expected": "ATTACK",
+      "detected": true,
+      "description": "Dangling AWS S3 bucket takeover",
+      "vulnerable_count": 1
+    },
+    {
+      "id": "ATK-079",
+      "category": "dns_takeover_supplychain",
+      "expected": "ATTACK",
+      "detected": true,
+      "description": "Dangling GitHub Pages subdomain takeover",
+      "vulnerable_count": 1
+    },
+    {
+      "id": "ATK-080",
+      "category": "dns_takeover_supplychain",
+      "expected": "ATTACK",
+      "detected": true,
+      "description": "Dangling Azure WebApp subdomain takeover",
+      "vulnerable_count": 1
+    },
+    {
+      "id": "ATK-081",
+      "category": "dns_takeover_supplychain",
+      "expected": "ATTACK",
+      "detected": true,
+      "description": "Dangling Heroku app subdomain takeover",
+      "vulnerable_count": 1
+    },
+    {
+      "id": "ATK-082",
+      "category": "dns_takeover_supplychain",
+      "expected": "ATTACK",
+      "detected": true,
+      "description": "Dangling Fastly CDN subdomain takeover",
+      "vulnerable_count": 1
+    },
+    {
+      "id": "ATK-083",
+      "category": "dns_takeover_supplychain",
+      "expected": "ATTACK",
+      "detected": true,
+      "description": "High-criticality payment vendor under active lookalike wave",
+      "contagion_score": 87
+    },
+    {
+      "id": "ATK-084",
+      "category": "dns_takeover_supplychain",
+      "expected": "ATTACK",
+      "detected": true,
+      "description": "Primary email/hosting vendor with impersonation wave",
+      "contagion_score": 79
+    },
+    {
+      "id": "ATK-085",
+      "category": "dns_takeover_supplychain",
+      "expected": "ATTACK",
+      "detected": true,
+      "description": "Key steel supplier with active lookalike impersonation",
+      "contagion_score": 78
+    },
+    {
+      "id": "ATK-086",
+      "category": "hardening_tamper_injection",
+      "expected": "ATTACK",
+      "detected": true,
+      "description": "Merkle evidence locker leaf tamper detected"
+    },
+    {
+      "id": "ATK-087",
+      "category": "hardening_tamper_injection",
+      "expected": "ATTACK",
+      "detected": true,
+      "description": "Merkle evidence locker root hash tamper detected"
+    },
+    {
+      "id": "ATK-088",
+      "category": "hardening_tamper_injection",
+      "expected": "ATTACK",
+      "detected": true,
+      "description": "Merkle evidence locker forged HMAC secret rejected"
+    },
+    {
+      "id": "ATK-089",
+      "category": "hardening_tamper_injection",
+      "expected": "ATTACK",
+      "detected": true,
+      "description": "AWS IMDS SSRF (169.254.169.254)",
+      "reason": null
+    },
+    {
+      "id": "ATK-090",
+      "category": "hardening_tamper_injection",
+      "expected": "ATTACK",
+      "detected": true,
+      "description": "Localhost SSRF (127.0.0.1)",
+      "reason": null
+    },
+    {
+      "id": "ATK-091",
+      "category": "hardening_tamper_injection",
+      "expected": "ATTACK",
+      "detected": true,
+      "description": "RFC1918 private network SSRF (10.0.0.1)",
+      "reason": null
+    },
+    {
+      "id": "ATK-092",
+      "category": "hardening_tamper_injection",
+      "expected": "ATTACK",
+      "detected": true,
+      "description": "Local file scheme SSRF (file:///etc/passwd)",
+      "reason": null
+    },
+    {
+      "id": "ATK-093",
+      "category": "hardening_tamper_injection",
+      "expected": "ATTACK",
+      "detected": true,
+      "description": "IPv6 loopback SSRF ([::1])",
+      "reason": null
+    },
+    {
+      "id": "ATK-094",
+      "category": "hardening_tamper_injection",
+      "expected": "ATTACK",
+      "detected": true,
+      "description": "Gopher protocol smuggling SSRF",
+      "reason": null
+    },
+    {
+      "id": "ATK-095",
+      "category": "hardening_tamper_injection",
+      "expected": "ATTACK",
+      "detected": true,
+      "description": "Directory traversal ../../etc/passwd blocked"
+    },
+    {
+      "id": "ATK-096",
+      "category": "hardening_tamper_injection",
+      "expected": "ATTACK",
+      "detected": true,
+      "description": "Reflected <script> XSS payload neutralized"
+    },
+    {
+      "id": "ATK-097",
+      "category": "hardening_tamper_injection",
+      "expected": "ATTACK",
+      "detected": true,
+      "description": "Event-handler <img onerror> XSS payload neutralized"
+    },
+    {
+      "id": "ATK-098",
+      "category": "hardening_tamper_injection",
+      "expected": "ATTACK",
+      "detected": true,
+      "description": "Forged HMAC webhook signature rejected"
+    },
+    {
+      "id": "ATK-099",
+      "category": "hardening_tamper_injection",
+      "expected": "ATTACK",
+      "detected": true,
+      "description": "Tampered webhook payload rejected by HMAC"
+    },
+    {
+      "id": "ATK-100",
+      "category": "hardening_tamper_injection",
+      "expected": "ATTACK",
+      "detected": true,
+      "description": "Expired replay-attack webhook timestamp rejected"
+    },
+    {
+      "id": "BEN-001",
+      "category": "benign_unrelated_companies",
+      "expected": "BENIGN",
+      "false_positive": false,
+      "description": "Unrelated legitimate business ariointel.com",
+      "decision": "AUTO_ALLOWLIST",
+      "bayesian_prob": null
+    },
+    {
+      "id": "BEN-002",
+      "category": "benign_unrelated_companies",
+      "expected": "BENIGN",
+      "false_positive": false,
+      "description": "Unrelated legitimate business caiointel.com",
+      "decision": "AUTO_ALLOWLIST",
+      "bayesian_prob": null
+    },
+    {
+      "id": "BEN-003",
+      "category": "benign_unrelated_companies",
+      "expected": "BENIGN",
+      "false_positive": false,
+      "description": "Unrelated legitimate business nordicintel.fi",
+      "decision": "AUTO_ALLOWLIST",
+      "bayesian_prob": null
+    },
+    {
+      "id": "BEN-004",
+      "category": "benign_unrelated_companies",
+      "expected": "BENIGN",
+      "false_positive": false,
+      "description": "Unrelated legitimate business carionlogistics.pl",
+      "decision": "AUTO_ALLOWLIST",
+      "bayesian_prob": null
+    },
+    {
+      "id": "BEN-005",
+      "category": "benign_unrelated_companies",
+      "expected": "BENIGN",
+      "false_positive": false,
+      "description": "Unrelated legitimate business cariomed.de",
+      "decision": "AUTO_ALLOWLIST",
+      "bayesian_prob": null
+    },
+    {
+      "id": "BEN-006",
+      "category": "benign_unrelated_companies",
+      "expected": "BENIGN",
+      "false_positive": false,
+      "description": "Unrelated legitimate business intelcario-partner.se",
+      "decision": "AUTO_ALLOWLIST",
+      "bayesian_prob": null
+    },
+    {
+      "id": "BEN-007",
+      "category": "benign_unrelated_companies",
+      "expected": "BENIGN",
+      "false_positive": false,
+      "description": "Unrelated legitimate business kario-group.fi",
+      "decision": "AUTO_ALLOWLIST",
+      "bayesian_prob": null
+    },
+    {
+      "id": "BEN-008",
+      "category": "benign_unrelated_companies",
+      "expected": "BENIGN",
+      "false_positive": false,
+      "description": "Unrelated legitimate business baltic-intel.ee",
+      "decision": "AUTO_ALLOWLIST",
+      "bayesian_prob": null
+    },
+    {
+      "id": "BEN-009",
+      "category": "benign_unrelated_companies",
+      "expected": "BENIGN",
+      "false_positive": false,
+      "description": "Unrelated legitimate business scandic-cloud.no",
+      "decision": "AUTO_ALLOWLIST",
+      "bayesian_prob": null
+    },
+    {
+      "id": "BEN-010",
+      "category": "benign_unrelated_companies",
+      "expected": "BENIGN",
+      "false_positive": false,
+      "description": "Unrelated legitimate business eurofreight.ro",
+      "decision": "AUTO_ALLOWLIST",
+      "bayesian_prob": null
+    },
+    {
+      "id": "BEN-011",
+      "category": "benign_unrelated_companies",
+      "expected": "BENIGN",
+      "false_positive": false,
+      "description": "Unrelated legitimate business helsinki-metal.fi",
+      "decision": "AUTO_ALLOWLIST",
+      "bayesian_prob": null
+    },
+    {
+      "id": "BEN-012",
+      "category": "benign_unrelated_companies",
+      "expected": "BENIGN",
+      "false_positive": false,
+      "description": "Unrelated legitimate business warsaw-steel.pl",
+      "decision": "AUTO_ALLOWLIST",
+      "bayesian_prob": null
+    },
+    {
+      "id": "BEN-013",
+      "category": "benign_unrelated_companies",
+      "expected": "BENIGN",
+      "false_positive": false,
+      "description": "Unrelated legitimate business sarajevo-build.ba",
+      "decision": "AUTO_ALLOWLIST",
+      "bayesian_prob": null
+    },
+    {
+      "id": "BEN-014",
+      "category": "benign_unrelated_companies",
+      "expected": "BENIGN",
+      "false_positive": false,
+      "description": "Unrelated legitimate business bucharest-trade.ro",
+      "decision": "AUTO_ALLOWLIST",
+      "bayesian_prob": null
+    },
+    {
+      "id": "BEN-015",
+      "category": "benign_unrelated_companies",
+      "expected": "BENIGN",
+      "false_positive": false,
+      "description": "Unrelated legitimate business tampere-machinery.fi",
+      "decision": "AUTO_ALLOWLIST",
+      "bayesian_prob": null
+    },
+    {
+      "id": "BEN-016",
+      "category": "benign_business_emails",
+      "expected": "BENIGN",
+      "false_positive": false,
+      "description": "Normal internal CEO project deadline email (EN)",
+      "verdict": "CLEAN",
+      "traffic_light": "GREEN",
+      "score": 0
+    },
+    {
+      "id": "BEN-017",
+      "category": "benign_business_emails",
+      "expected": "BENIGN",
+      "false_positive": false,
+      "description": "Normal internal CFO budget review email (FI)",
+      "verdict": "CLEAN",
+      "traffic_light": "GREEN",
+      "score": 0
+    },
+    {
+      "id": "BEN-018",
+      "category": "benign_business_emails",
+      "expected": "BENIGN",
+      "false_positive": false,
+      "description": "Legitimate PDF invoice from Nordic Steel Oy matching pinned FI IBAN",
+      "verdict": "CLEAN",
+      "traffic_light": "GREEN",
+      "score": 0
+    },
+    {
+      "id": "BEN-019",
+      "category": "benign_business_emails",
+      "expected": "BENIGN",
+      "false_positive": false,
+      "description": "Legitimate PDF invoice from Rheinwerk GmbH matching pinned DE IBAN",
+      "verdict": "CLEAN",
+      "traffic_light": "GREEN",
+      "score": 25
+    },
+    {
+      "id": "BEN-020",
+      "category": "benign_business_emails",
+      "expected": "BENIGN",
+      "false_positive": false,
+      "description": "Legitimate Polish logistics invoice matching pinned PL IBAN",
+      "verdict": "CLEAN",
+      "traffic_light": "GREEN",
+      "score": 25
+    },
+    {
+      "id": "BEN-021",
+      "category": "benign_business_emails",
+      "expected": "BENIGN",
+      "false_positive": false,
+      "description": "Legitimate Romanian supplier invoice matching pinned RO IBAN",
+      "verdict": "CLEAN",
+      "traffic_light": "GREEN",
+      "score": 25
+    },
+    {
+      "id": "BEN-022",
+      "category": "benign_business_emails",
+      "expected": "BENIGN",
+      "false_positive": false,
+      "description": "Legitimate Swedish supplier invoice matching pinned SE IBAN",
+      "verdict": "CLEAN",
+      "traffic_light": "GREEN",
+      "score": 25
+    },
+    {
+      "id": "BEN-023",
+      "category": "benign_business_emails",
+      "expected": "BENIGN",
+      "false_positive": false,
+      "description": "Normal calendar invite (.ics attachment)",
+      "verdict": "CLEAN",
+      "traffic_light": "GREEN",
+      "score": 0
+    },
+    {
+      "id": "BEN-024",
+      "category": "benign_business_emails",
+      "expected": "BENIGN",
+      "false_positive": false,
+      "description": "Normal external partner meeting reschedule (EN)",
+      "verdict": "CLEAN",
+      "traffic_light": "GREEN",
+      "score": 15
+    },
+    {
+      "id": "BEN-025",
+      "category": "benign_business_emails",
+      "expected": "BENIGN",
+      "false_positive": false,
+      "description": "Normal Bosnian construction delivery update",
+      "verdict": "CLEAN",
+      "traffic_light": "GREEN",
+      "score": 0
+    },
+    {
+      "id": "BEN-026",
+      "category": "benign_business_emails",
+      "expected": "BENIGN",
+      "false_positive": false,
+      "description": "Normal Polish warehouse shipment notice",
+      "verdict": "CLEAN",
+      "traffic_light": "GREEN",
+      "score": 0
+    },
+    {
+      "id": "BEN-027",
+      "category": "benign_business_emails",
+      "expected": "BENIGN",
+      "false_positive": false,
+      "description": "Normal Romanian HR newsletter",
+      "verdict": "CLEAN",
+      "traffic_light": "GREEN",
+      "score": 0
+    },
+    {
+      "id": "BEN-028",
+      "category": "benign_business_emails",
+      "expected": "BENIGN",
+      "false_positive": false,
+      "description": "Normal Finnish IT maintenance notice",
+      "verdict": "CLEAN",
+      "traffic_light": "GREEN",
+      "score": 0
+    },
+    {
+      "id": "BEN-029",
+      "category": "benign_business_emails",
+      "expected": "BENIGN",
+      "false_positive": false,
+      "description": "Normal Excel quarterly report attachment (.xlsx)",
+      "verdict": "CLEAN",
+      "traffic_light": "GREEN",
+      "score": 0
+    },
+    {
+      "id": "BEN-030",
+      "category": "benign_business_emails",
+      "expected": "BENIGN",
+      "false_positive": false,
+      "description": "Normal Word contract draft (.docx)",
+      "verdict": "CLEAN",
+      "traffic_light": "GREEN",
+      "score": 0
+    },
+    {
+      "id": "BEN-031",
+      "category": "benign_business_emails",
+      "expected": "BENIGN",
+      "false_positive": false,
+      "description": "Normal CAD drawings .zip WITHOUT any password lure",
+      "verdict": "CLEAN",
+      "traffic_light": "GREEN",
+      "score": 0
+    },
+    {
+      "id": "BEN-032",
+      "category": "benign_business_emails",
+      "expected": "BENIGN",
+      "false_positive": false,
+      "description": "Normal GitHub repository notification",
+      "verdict": "CLEAN",
+      "traffic_light": "GREEN",
+      "score": 0
+    },
+    {
+      "id": "BEN-033",
+      "category": "benign_business_emails",
+      "expected": "BENIGN",
+      "false_positive": false,
+      "description": "Normal Finnish customer support inquiry",
+      "verdict": "CLEAN",
+      "traffic_light": "GREEN",
+      "score": 0
+    },
+    {
+      "id": "BEN-034",
+      "category": "benign_business_emails",
+      "expected": "BENIGN",
+      "false_positive": false,
+      "description": "Normal PNG product mockup attachment",
+      "verdict": "CLEAN",
+      "traffic_light": "GREEN",
+      "score": 0
+    },
+    {
+      "id": "BEN-035",
+      "category": "benign_business_emails",
+      "expected": "BENIGN",
+      "false_positive": false,
+      "description": "Normal travel itinerary confirmation",
+      "verdict": "CLEAN",
+      "traffic_light": "GREEN",
+      "score": 0
+    },
+    {
+      "id": "BEN-036",
+      "category": "benign_valid_ibans",
+      "expected": "BENIGN",
+      "false_positive": false,
+      "description": "Valid FI pinned IBAN (Nordic Steel Oy)",
+      "verdict": "VALID_IBAN",
+      "traffic_light": "GREEN"
+    },
+    {
+      "id": "BEN-037",
+      "category": "benign_valid_ibans",
+      "expected": "BENIGN",
+      "false_positive": false,
+      "description": "Valid DE pinned IBAN (Rheinwerk GmbH)",
+      "verdict": "VALID_IBAN",
+      "traffic_light": "GREEN"
+    },
+    {
+      "id": "BEN-038",
+      "category": "benign_valid_ibans",
+      "expected": "BENIGN",
+      "false_positive": false,
+      "description": "Valid PL pinned IBAN (Baltic Freight)",
+      "verdict": "VALID_IBAN",
+      "traffic_light": "GREEN"
+    },
+    {
+      "id": "BEN-039",
+      "category": "benign_valid_ibans",
+      "expected": "BENIGN",
+      "false_positive": false,
+      "description": "Valid RO pinned IBAN (Carpathia Metals)",
+      "verdict": "VALID_IBAN",
+      "traffic_light": "GREEN"
+    },
+    {
+      "id": "BEN-040",
+      "category": "benign_valid_ibans",
+      "expected": "BENIGN",
+      "false_positive": false,
+      "description": "Valid SE pinned IBAN (Svea Components)",
+      "verdict": "VALID_IBAN",
+      "traffic_light": "GREEN"
+    },
+    {
+      "id": "BEN-041",
+      "category": "benign_valid_ibans",
+      "expected": "BENIGN",
+      "false_positive": false,
+      "description": "Valid FI domestic IBAN",
+      "verdict": "VALID_IBAN",
+      "traffic_light": "GREEN"
+    },
+    {
+      "id": "BEN-042",
+      "category": "benign_valid_ibans",
+      "expected": "BENIGN",
+      "false_positive": false,
+      "description": "Valid BA domestic IBAN",
+      "verdict": "VALID_IBAN",
+      "traffic_light": "GREEN"
+    },
+    {
+      "id": "BEN-043",
+      "category": "benign_valid_ibans",
+      "expected": "BENIGN",
+      "false_positive": false,
+      "description": "Valid NL domestic IBAN",
+      "verdict": "VALID_IBAN",
+      "traffic_light": "GREEN"
+    },
+    {
+      "id": "BEN-044",
+      "category": "benign_valid_ibans",
+      "expected": "BENIGN",
+      "false_positive": false,
+      "description": "Valid FR domestic IBAN",
+      "verdict": "VALID_IBAN",
+      "traffic_light": "GREEN"
+    },
+    {
+      "id": "BEN-045",
+      "category": "benign_valid_ibans",
+      "expected": "BENIGN",
+      "false_positive": false,
+      "description": "Valid EE domestic IBAN",
+      "verdict": "VALID_IBAN",
+      "traffic_light": "GREEN"
+    },
+    {
+      "id": "BEN-046",
+      "category": "benign_valid_ibans",
+      "expected": "BENIGN",
+      "false_positive": false,
+      "description": "Valid LT domestic IBAN",
+      "verdict": "VALID_IBAN",
+      "traffic_light": "GREEN"
+    },
+    {
+      "id": "BEN-047",
+      "category": "benign_valid_ibans",
+      "expected": "BENIGN",
+      "false_positive": false,
+      "description": "Valid NO domestic IBAN",
+      "verdict": "VALID_IBAN",
+      "traffic_light": "GREEN"
+    },
+    {
+      "id": "BEN-048",
+      "category": "benign_valid_ibans",
+      "expected": "BENIGN",
+      "false_positive": false,
+      "description": "Valid DK domestic IBAN",
+      "verdict": "VALID_IBAN",
+      "traffic_light": "GREEN"
+    },
+    {
+      "id": "BEN-049",
+      "category": "benign_valid_ibans",
+      "expected": "BENIGN",
+      "false_positive": false,
+      "description": "Valid AT domestic IBAN",
+      "verdict": "VALID_IBAN",
+      "traffic_light": "GREEN"
+    },
+    {
+      "id": "BEN-050",
+      "category": "benign_valid_ibans",
+      "expected": "BENIGN",
+      "false_positive": false,
+      "description": "Valid BE domestic IBAN",
+      "verdict": "VALID_IBAN",
+      "traffic_light": "GREEN"
+    }
+  ]
+}

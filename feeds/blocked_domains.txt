@@ -1,6 +1,6 @@
 # CARIO Shield Auto-Blocker v2 - Live Blocked Domains Feed (ADVANCED)
 # Client: CARIO Intelligence Oy (cariointel.com)
-# Generated: 2026-12-28T16:01:30Z
+# Generated: 2026-12-28T16:56:06Z
 # SHA-256: 95bee449bb439dfe48e83e88f51748471c33709b8c9b70efc7e3bdf85ad762a0
 # Total AUTO_BLOCK domains: 0 | Filtered unrelated: 2
 #

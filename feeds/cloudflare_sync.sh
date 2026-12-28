@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # CARIO Shield Auto-Blocker v2 - One-Command Cloudflare Zero Trust Gateway API Sync
-# Client: CARIO Intelligence Oy (cariointel.com) | Generated: 2026-12-28T16:01:30Z
+# Client: CARIO Intelligence Oy (cariointel.com) | Generated: 2026-12-28T16:56:06Z
 # Usage: CF_API_TOKEN=xxx CF_ACCOUNT_ID=yyy bash ./feeds/cloudflare_sync.sh ./feeds/blocked_domains.txt
 set -euo pipefail
 

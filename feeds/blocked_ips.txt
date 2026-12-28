@@ -1,5 +1,5 @@
 # CARIO Shield Auto-Blocker v2 - Live Ransomware & APT C2 IP Blocklist (EDL)
-# Client: CARIO Intelligence Oy (cariointel.com) | Generated: 2026-12-28T16:01:30Z
+# Client: CARIO Intelligence Oy (cariointel.com) | Generated: 2026-12-28T16:56:06Z
 # Sources: abuse.ch Feodo Tracker, ThreatFox, URLhaus (active verified public C2 IPs)
 # Total IPs: 500
 #
