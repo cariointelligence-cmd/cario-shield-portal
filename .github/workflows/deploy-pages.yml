@@ -18,22 +18,17 @@ jobs:
     steps:
       - name: Checkout
         uses: actions/checkout@v4
-      - name: Assemble static site and decode PDF deliverables
+      - name: Assemble static site
         run: |
-          mkdir -p _site/docs _site/feeds
-          cp index.html board.html ops.html operator.html .nojekyll _site/
-          if [ -d feeds ]; then
-            cp -r feeds/* _site/feeds/
-          fi
-          if [ -d docs_b64 ]; then
-            for f in docs_b64/*.pdf.b64; do
-              [ -f "$f" ] || continue
-              base="$(basename "$f" .b64)"
-              base64 -d "$f" > "_site/docs/$base"
-            done
-          fi
-          ls -la _site _site/docs
-      - name: Publish to gh-pages branch (auto-enables GitHub Pages)
+          mkdir -p _site
+          base64 -d release/site.tgz.b64 > /tmp/site.tgz
+          echo "79437b7c5f888df405e124e8505fbca0e35872e5f1eb6e93daa468b7f68470d0  /tmp/site.tgz" | sha256sum -c -
+          tar -xzf /tmp/site.tgz -C _site
+          touch _site/.nojekyll
+          test -f _site/index.html
+          test -f _site/infra.html
+          ls -la _site
+      - name: Publish to gh-pages branch
         run: |
           cd _site
           git init

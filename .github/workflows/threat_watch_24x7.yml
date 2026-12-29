@@ -1,51 +1,10 @@
 name: CARIO Shield 24/7 Automated Threat Watch
 
 on:
-  schedule:
-    - cron: "0 */4 * * *"
   workflow_dispatch:
 
-permissions:
-  contents: write
-
-concurrency:
-  group: "threat-watch-24x7"
-  cancel-in-progress: false
-
 jobs:
-  threat-watch:
+  retired:
     runs-on: ubuntu-latest
     steps:
-      - name: Checkout main
-        uses: actions/checkout@v4
-        with:
-          ref: main
-      - name: Setup Python
-        uses: actions/setup-python@v5
-        with:
-          python-version: "3.11"
-      - name: Run 24/7 Live DNS, EU CERT/CISA Threat Intel & Auto-Blocker Sync
-        run: |
-          python3 scripts/threat_watch_updater.py --feeds-dir feeds --domain cariointel.com
-      - name: Assemble static portal with decoded PDFs and fresh live feeds
-        run: |
-          mkdir -p _site/docs _site/feeds
-          cp index.html board.html ops.html operator.html .nojekyll _site/
-          cp -r feeds/* _site/feeds/
-          if [ -d docs_b64 ]; then
-            for f in docs_b64/*.pdf.b64; do
-              [ -f "$f" ] || continue
-              base="$(basename "$f" .b64)"
-              base64 -d "$f" > "_site/docs/$base"
-            done
-          fi
-      - name: Publish updated 24/7 Threat Watch & Auto-Blocker feeds to gh-pages
-        run: |
-          cd _site
-          git init
-          git config user.name "CARIO Shield 24/7 Watch"
-          git config user.email "general@cariointel.com"
-          git checkout -b gh-pages
-          git add -A
-          git commit -m "24/7 Threat Watch auto-update ($(date -u +%Y-%m-%dT%H:%M:%SZ))"
-          git push --force "https://x-access-token:${{ secrets.GITHUB_TOKEN }}@github.com/${{ github.repository }}.git" gh-pages
+      - run: echo "Retired. The portal is published by the deploy workflow."
